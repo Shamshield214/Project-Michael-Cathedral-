@@ -1,0 +1,5 @@
+Package {
+    name: "binder"
+    version: "0.1.0"
+    entry: "binder.main"
+}

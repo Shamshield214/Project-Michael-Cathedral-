@@ -1,0 +1,203 @@
+{
+  "scriptSyntax": 17,
+  "numerical": [
+    {
+      "name": "3D wave · refinement and invariants",
+      "error": 0,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "3D heat · refinement and invariants",
+      "error": 0,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "3D em3 · refinement and invariants",
+      "error": 0,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "sound · peak error",
+      "error": 3.5496216011648984e-8,
+      "tol": 0.000002,
+      "pass": true
+    },
+    {
+      "name": "sound · relative energy error",
+      "error": -7.842742943964254e-7,
+      "tol": 0.000002,
+      "pass": true
+    },
+    {
+      "name": "alfven · peak error",
+      "error": 1.618305414674559e-8,
+      "tol": 0.000002,
+      "pass": true
+    },
+    {
+      "name": "alfven · relative energy error",
+      "error": -1.3967644951762281e-7,
+      "tol": 0.000002,
+      "pass": true
+    },
+    {
+      "name": "Coupled energy · relative drift",
+      "error": -0.00012542547200433685,
+      "tol": 0.0005,
+      "pass": true
+    },
+    {
+      "name": "Magnetic divergence",
+      "error": 2.829767868646934e-18,
+      "tol": 1e-11,
+      "pass": true
+    },
+    {
+      "name": "Mean density perturbation",
+      "error": 7.297718236187831e-20,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "name": "Memory written and erased",
+      "error": 0,
+      "tol": 1e-15,
+      "pass": true
+    },
+    {
+      "name": "Fourier peak at 7 cycles",
+      "error": 0,
+      "tol": 0,
+      "pass": true
+    },
+    {
+      "name": "Dye mass · relative drift",
+      "error": -4.6167940111719e-15,
+      "tol": 1e-11,
+      "pass": true
+    },
+    {
+      "name": "Dye reaction · analytic fraction",
+      "error": 6.661338147750939e-16,
+      "tol": 1e-11,
+      "pass": true
+    },
+    {
+      "name": "Dye nonnegativity",
+      "error": 0,
+      "tol": 1e-14,
+      "pass": true
+    },
+    {
+      "name": "Transmission at line center",
+      "error": 0,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "name": "Rayleigh · wavelength doubled",
+      "error": 0,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "name": "Clear optical path",
+      "error": 0,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "name": "tracer · exact mode",
+      "error": 4.163336342344337e-15,
+      "tol": 1e-10,
+      "pass": true
+    },
+    {
+      "name": "tracer · invariant",
+      "error": -9.893344823930228e-19,
+      "tol": 1e-10,
+      "pass": true
+    },
+    {
+      "name": "packet · exact mode",
+      "error": 5.88418203051333e-15,
+      "tol": 1e-10,
+      "pass": true
+    },
+    {
+      "name": "packet · invariant",
+      "error": -1.1102230246251565e-16,
+      "tol": 1e-10,
+      "pass": true
+    },
+    {
+      "name": "Valve balance · swapped",
+      "error": 0,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "name": "Valve balance · original",
+      "error": 0,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "name": "50/50 · settled reversal",
+      "error": 8.881784197001252e-16,
+      "tol": 1e-11,
+      "pass": true
+    },
+    {
+      "name": "50/50 · empty reversal",
+      "error": 0,
+      "tol": 1e-11,
+      "pass": true
+    },
+    {
+      "name": "50/50 · initial fill term",
+      "error": 1.0547118733938987e-15,
+      "tol": 1e-11,
+      "pass": true
+    },
+    {
+      "name": "Valve clock · integrated exhaust",
+      "error": -8.881784197001252e-16,
+      "tol": 1e-11,
+      "pass": true
+    },
+    {
+      "name": "Valve clock · periodic fill",
+      "error": 5.551115123125783e-17,
+      "tol": 1e-11,
+      "pass": true
+    },
+    {
+      "name": "Dual ports · net density",
+      "error": 3.049318610115481e-20,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "name": "Dual ports · driven response",
+      "error": 0,
+      "tol": 0,
+      "pass": true
+    }
+  ],
+  "studyLabs": {
+    "points": 106,
+    "maxScaledError": 1.2029843998308646e-16,
+    "minDefaultMaxGrid": 954
+  },
+  "transfer": {
+    "perfectFixturePackets": 1200,
+    "actualParticipantRuns": 0,
+    "negativeTests": "passed",
+    "paired": "passed",
+    "ledgerRoundTrip": "passed"
+  }
+}

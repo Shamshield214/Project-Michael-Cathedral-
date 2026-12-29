@@ -1,0 +1,68 @@
+{
+  "bytes": 21677415,
+  "sha256": "c201d2c2abc52e798e3e2a75b58327f72fb6f2d8180198293bb171f3fdc05690",
+  "catalog": [
+    "692f495e98a5edcd46e427ce1130c4a2584d84e549ecd761287c91e68fec4f1b",
+    12478113,
+    226,
+    187,
+    12,
+    4588
+  ],
+  "studyAreas": 120,
+  "zetaHeights": 10000,
+  "texts": {
+    "web": {
+      "source": "eng-web_vpl.txt",
+      "sha256": "1bb33b7f94b54c8dc57a38c6f105672c8757339915c5ff52e9db10e852338b21",
+      "textBytes": 5309786,
+      "gzipBytes": 1617494,
+      "bookCodes": 81,
+      "records": 38058
+    },
+    "kjv": {
+      "source": "eng-kjv_vpl.txt",
+      "sha256": "75924cc273a68e7c890f819df17a3c2ecf70360da0acbbbb57e30b5724c6309a",
+      "textBytes": 5297840,
+      "gzipBytes": 1603259,
+      "bookCodes": 80,
+      "records": 36822
+    },
+    "lxx": {
+      "source": "eng-Brenton_vpl.txt",
+      "sha256": "395f6caf674a6503f236493bb10e71731185823cd27881e1c6b59cf939b9c821",
+      "textBytes": 4199110,
+      "gzipBytes": 1259661,
+      "bookCodes": 52,
+      "records": 28616
+    },
+    "charles": {
+      "source": "charles_blocks.txt",
+      "sha256": "6fbac9633e100cecae63b9824ee2918f546be916febd0b63102623436c9be3f7",
+      "textBytes": 474153,
+      "gzipBytes": 142372,
+      "bookCodes": 2,
+      "records": 1415
+    },
+    "gez": {
+      "source": "gez_blocks.txt",
+      "sha256": "9217a0c6915579f559c5f6f5e7dbd15cb753ea4471cd27fd0c4dcbcbaf56bfd6",
+      "textBytes": 6164782,
+      "gzipBytes": 1248885,
+      "bookCodes": 56,
+      "records": 27126
+    }
+  },
+  "darkMemeFluid": {
+    "bytes": 3530329,
+    "sha256": "cd1dd995275332339bc582d2b7f211621d5128a107a577e8b6cdef86064c3cc3"
+  },
+  "art": {
+    "land.webp": "1d1eb89f904f0e7b34929e26e0a6f9c821619a5ecc6b3c5aa5e3101323fd0db7",
+    "serpent.webp": "cb298d6d0f3ac7150fc36f9d1fbdd69f2aa6d3db07b377df96e46bd021b64f69",
+    "stand.webp": "a1dff1ca840f5f91cb9280eab050a993d3b9f5660418238a813f923b609e6a5c",
+    "dark.webp": "bc64af50572a0ec2bb9a243eaa4fec20f8ba4c932e945231007e396374dc1dd3",
+    "dive.webp": "3f6f8ef41018e1235c245e3eb47b094d7ee42e965afc555bbd717895fb6dcc58",
+    "poses.webp": "2c8b225365635130faf5f73c5bc1c05183629154f07b7e5d74175707fb198dc3"
+  }
+}

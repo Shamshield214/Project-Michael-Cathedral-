@@ -1,0 +1,453 @@
+
+</script>
+<script>let still4=false
+try{still4=localStorage.getItem('pm.still4')==='1'}catch{}
+function motion4(){document.body.classList.toggle('still4',reduce())}
+function before4(path){
+ if(['labs','iris','tune'].includes(main.dataset.path)&&main.querySelector('h1')){
+  last4=[main.querySelector('h1').textContent,...$$('main input,main select').filter(e=>['range','checkbox','number','select-one'].includes(e.type)).map((e,i)=>(e.id||e.getAttribute('aria-label')||e.name||'control '+i)+' = '+(e.type==='checkbox'?e.checked:e.value)),
+   ...$$('#peakcount,#result4,#idesc5,#imass5,#ldesc5,#lmass5,#probe4,#lvalue,#sample4,#ipoint,#istat,#energyline,#xmetrics,#vwarn,#iwarn,.choices [aria-pressed=true]').map(e=>e.textContent)].join('\n').slice(0,4000)
+ }
+ let quiet=path==='support'
+ document.body.classList.toggle('sanctum4',quiet);if(quiet)quietMusic5()
+}
+function after4(path){
+ let o=$('#sentorb');if(o)o.dataset.state=path==='forge'&&(issue4(safeF4(f4)))?'locked':'watch'
+ if(path==='support'||path==='transfer')return
+ mountCrew6(path)
+ if(path==='iris'||path==='labs'){
+  let l=0
+  const signal=ev=>{if(!ev.target.closest('input,select,button,canvas')||performance.now()-l<210)return
+   l=performance.now();let warn=$('#iwarn')||$('#warning')||$('#vwarn')
+   let drift=warn&&/drift|exceed|warning|instability/i.test(warn.textContent)
+   if(o){o.dataset.state=drift?'drift':'query';if(!reduce())o.animate([{filter:'drop-shadow(0 0 14px '+(drift?'#ffbd52':'#50ffb5')+')'},{filter:'drop-shadow(0 0 6px #348bfa)'}],{duration:850})}
+  }
+  main.addEventListener('input',signal);main.addEventListener('click',signal)
+  let end=clean;clean=()=>{main.removeEventListener('input',signal);main.removeEventListener('click',signal);end()}
+ }
+}
+function patrol4(){
+ const orb=$('#sentorb')
+ let mx=-200,my=-200,x=innerWidth-62,y=innerHeight-100,vx=0,vy=0,t=0,old=0
+ document.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true})
+ function roam(now){
+  let mobile=innerWidth<=860,live=orb.dataset.mode==='roam'&&!reduce()&&!mobile&&!orb.hidden
+  if(!live){if(orb.style.pointerEvents)orb.style.removeProperty('pointer-events');if(orb.style.opacity)orb.style.removeProperty('opacity');if(orb.style.left){orb.style.removeProperty('left');orb.style.removeProperty('top');orb.style.removeProperty('transform')}return}
+  if(modal.open||document.hidden||document.body.classList.contains('sanctum4')||$('#threshold03')||orb.matches(':focus-visible')||document.body.classList.contains('linked6'))return
+  const r=orb.offsetWidth/2||35,W=innerWidth,H=innerHeight,bottom=H-r-12,top=Math.min(bottom,118+r),a=r+10,b=W-a
+  let dt=Math.min(.09,(now-old)/1000);old=now;t+=dt*.093
+  let tx=a+(b-a)*(.5+.5*Math.cos(t)),ty=top+(bottom-top)*(.5+.5*Math.sin(2*t+.7))
+  let dx=x-mx,dy=y-my,d=Math.hypot(dx,dy)
+  if(d<158){let f=(158-d)*2.6/Math.max(1,d);tx=x+dx*f;ty=y+dy*f;if(x>=b-2||x<=a+2)ty=y+(y>H/2?-235:235)}
+  let el=document.elementsFromPoint(x,y).find(e=>e!==orb&&!orb.contains(e)&&e.matches('textarea,input,select,button,a,canvas,summary,audio,[contenteditable=true]'))
+  if(d<r+16&&mx>=0&&my>=0)el=el||document.elementsFromPoint(mx,my).find(e=>e!==orb&&!orb.contains(e)&&e.matches('textarea,input,select,button,a,canvas,summary,audio,[contenteditable=true]'))
+  orb.style.pointerEvents=el?'none':'auto'
+  if(!el&&orb.matches(':hover')){orb.style.opacity='1';return}
+  if(el){let rect=el.getBoundingClientRect()
+   let choices=[[rect.left-r-4,y],[rect.right+r+4,y],[x,rect.top-r-4],[x,rect.bottom+r+4]].filter(([i,j])=>i>=a&&i<=b&&j>=top&&j<=bottom)
+   choices.sort((p,q)=>Math.hypot(x-p[0],y-p[1])-Math.hypot(x-q[0],y-q[1]));if(choices.length)[tx,ty]=choices[0]
+  }
+  orb.style.opacity=el||d<90?'.18':'1'
+  vx=core6.iris_drift(vx,Math.max(-220,Math.min(220,(tx-x)*2.6)),dt);vy=core6.iris_drift(vy,Math.max(-185,Math.min(185,(ty-y)*2.6)),dt)
+  x=Math.max(a,Math.min(b,x+vx*dt));y=Math.max(top,Math.min(bottom,y+vy*dt))
+  orb.style.left='0';orb.style.top='0';orb.style.transform='translate3d('+(x-r)+'px,'+(y-r)+'px,0)'
+ }
+ setInterval(()=>{if(!document.hidden)roam(performance.now())},55)
+}
+// Iris 04.2. The shared clock is in simulation time, independent of the audio context.
+const default5={points:[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59],params:[.5,2,false],seed:214,source:'17 primes below 60',order:'original',start:'half',key:'primes'}
+const drive5={kind:'both',gain:.035,period:2.24}
+let noteDraft5=null
+const fmt5=v=>Math.abs(v)<1e-11?'0':v.toFixed(6)
+const names5={reverse:'Reversed',original:'Original',shuffle:'Shuffled',steady:'Settled cycle',half:'Half full',empty:'Empty'}
+const suitable5=i=>[3,33,34,38,63,72,73].includes(i)
+const get5=()=>valveSnapshot4||default5
+function run5(s,order=s.order,start=s.start,seed=s.seed){
+ const [f,tau,swap]=s.params,evalAt=p=>valveRun(s.points,order,seed,f,tau,swap,p)
+ let p0
+ if(typeof start==='number')p0=start
+ else if(start==='steady'&&s.points.length>=2){
+  // One pass is an affine map q_out = R*q_in + b, including uneven duty fractions.
+  const factor=-Math.expm1(-(s.points.at(-1)-s.points[0])/tau)
+  p0=evalAt(0).p/factor
+ }else p0=start==='empty'?0:.5
+ return {...evalAt(p0),initial:p0}
+}
+function compare5(s){
+ return ['half','empty','steady'].map(mode=>{
+  const a=run5(s,'original',mode),b=run5(s,'reverse',mode),c=run5(s,'shuffle',mode)
+  return {mode,a,b,c,d:b.total-a.total}
+ })
+}
+function compareUI5(s){
+ let node=$('#separate5')
+ if(!node)return
+ const ok=s.points.length>=2
+ for(let a of $$('.route5')){a.setAttribute('aria-disabled',!ok);a.tabIndex=ok?0:-1;a.onclick=ev=>{if(!ok)ev.preventDefault()}}
+ $('#table5').disabled=!ok
+ if(!ok){node.textContent='Choose at least two events to form a gap.';return}
+ const results=compare5(s),[first,,steady]=results
+ let changed=Math.abs(steady.d)>1e-10,ends=Math.abs(first.d)>1e-10
+ node.innerHTML=`<div class="vsgrid5"><b>Start</b><b>Original</b><b>Reverse</b><b>Shuffle</b>
+ ${results.map(({mode,a,b,c})=>`<span class="${s.start===mode?'aqua':''}">${names5[mode]}</span><span>${fmt5(a.total)}</span><span>${fmt5(b.total)}</span><span>${fmt5(c.total)}</span>`).join('')}</div>
+ <p>${changed?'Reversing the order still changes the total after repeated cycles.':ends?'The reversal difference comes from the starting and ending conditions. Once each order settles, both pass the same total to numerical precision.':'Both orders have the same settled total to numerical precision.'} ${Math.abs(steady.c.total-steady.a.total)>1e-10?'The seeded shuffle gives a different settled total.':''}</p>
+ <small>Reverse minus original · first pass from ½ <b class="honey">${fmt5(first.d)}</b> · settled <b class="aqua">${fmt5(steady.d)}</b>. Settled starting fills · ${fmt5(steady.a.initial)} and ${fmt5(steady.b.initial)}. Seed ${s.seed}.</small>`
+ $('#table5').onclick=()=>save(['start,order,initial,final,intake,exhaust,balance,split,tau,swap,seed,source,gaps',
+ ...results.flatMap(({mode,a,b,c})=>[a,b,c].map((x,i)=>[mode,['original','reverse','shuffle'][i],x.initial,x.p,x.inflow,x.total,x.balance,...s.params,s.seed,s.source,x.rows.map(r=>r[2]).join(' ')].join(',')))].join('\n'),'Iris_order_controls.csv','text/csv')
+}
+function panel5(){
+ return `<div class="timing5"><div class="row between"><h3>Does the difference last?</h3><button id="table5" class="btn small">Comparison CSV</button></div>
+ <p>Compare the same gaps three ways. Each number is the total exhaust for one pass. A settled cycle starts with exactly what the previous cycle left in the chamber.</p><div id="separate5"></div>
+ <div class="row"><button class="btn small" id="baseline5">Use the 04 settings</button><button class="btn small" id="settle5">Settle 50 / 50</button><button class="btn small" id="asym5">Try 30 / 70</button></div>
+ <div class="row"><a class="route5 btn primary small" href="#iris/coupled/valve">Drive Iris 3D</a><a class="route5 btn small" href="#labs/33/valve">Drive acoustics</a><a class="route5 btn small" href="#forge">Take to Forge</a></div>
+ <small>Transfer the timing, order, split, response time and fill. The three musical pitches stay in the player. The field responds to flow. The soundtrack stays separate.</small>
+ <details><summary>What is special about halfway?</summary><p>With equal intake and exhaust times and one response time, a gap of length g has half-stroke retention s = exp(−g / 2τ). Filling first gives p′ = s²p + s(1−s). Exhaust for that gap is (1−s)² + s(1−s)p.</p>
+ <p>For the full pass, the coefficients linking two gaps are symmetric when the sequence is reversed. For a shared initial fill p₀, the difference is Q₁ − Q₂ = p₀ × (final fill₂ − final fill₁), with 1 for forward and 2 for reverse. Hence the empty-start totals match. Under periodic operation each order begins at its own fixed point. The totals then match, even when the time traces differ.</p>
+ <p>Change the split. The symmetry generally breaks. A shuffle also changes which gaps are adjacent. Compare with shuffled orders before attributing any effect to primes.</p></details></div>`
+}
+function path5(){return location.hash.split('/')[2]==='valve'}
+function ready5(){return get5().points.length>1}
+function settings5(s=get5()){
+ return s.source+' · '+names5[s.order]+' · '+names5[s.start]+' · '+Math.round(s.params[0]*100)+'% · τ '+s.params[1]+(s.params[2]?' · swapped':'')+(s.order==='shuffle'?' · seed '+s.seed:'')
+}
+// Integrate the exact piecewise exponential between two sample times.
+// A matched source and return use the same spatial kernel and opposite signs.
+function pump5(c,s=get5(),config=drive5){
+ if(!s||s.points.length<2)throw Error('Two or more events are required.')
+ const {kind,gain,period}=config
+ const N=Math.max(1,Math.round(period/c.dt)),len=s.points.at(-1)-s.points[0],T=N*c.dt
+ const tau=s.params[1],swap=s.params[2],pt=port5(c.n),xyz=pt.map(p=>p.map(i=>(i+.5)/c.n))
+ let seq=run5(s),rows=seq.rows,j=0,k=0,x=0,p=seq.initial,p0=p,Vin=0,Vout=0,work=0,force=0,turn=0,span=0,duty='Ready',segments=0
+ const hist=[]
+ // Retain each interval even when multiple switches fall in one solver step.
+ function advance(){
+  if(k===N){k=0;turn++;j=0;x=0;seq=run5(s,s.order,p);rows=seq.rows}
+  let left=x,end=(k+1===N)?len:len*(k+1)/N,incoming=0,outgoing=0
+  while(x<end&&j<2*rows.length){
+   let row=rows[j>>1],up=((j&1)===0)!==swap
+   let stop=(j&1)?row[4]-s.points[0]:row[3]-s.points[0]
+   stop=Math.max(x,j===2*rows.length-1?len:Math.min(len,stop))
+   let next=Math.min(end,stop)
+   const transfer=core6.iris_transfer(p,up?1:0,next-x,tau)
+   if(next>x){
+    duty=up?'Intake':'Exhaust'
+    if(up)incoming+=transfer;else outgoing-=transfer
+    p+=transfer;segments++
+   }
+   x=next
+   if(stop<=end)j++
+  }
+  if(Math.abs(x-end)>1e-8||x<left)throw Error('Valve timeline mismatch')
+  k++;Vin+=incoming;Vout+=outgoing
+  force=core6.iris_drive(incoming,outgoing,gain,kind==='exhaust'?1:kind==='intake'?2:0)
+  function source(){
+   const before=c.diag().energy
+   c.inject('pulse',xyz[0],force*.5);c.inject('pulse',xyz[1],-force*.5)
+   work+=core6.iris_pulse(before,c.diag().energy)
+  }
+  if(force)source()
+  c.step()
+  if(force)source()
+  const d=c.diag()
+  hist.push([c.steps,c.t,turn+1,k/N,p,incoming,outgoing,force,d.rms,d.energy,work,p-p0-Vin+Vout])
+  if(hist.length>2048)hist.shift()
+ }
+ function exportTrace(){
+  let info=[s.key,s.order,s.start,...s.params,s.seed,kind,gain,T,c.n,c.dt,s.random?1:0,s.count||10000,s.cut??.35],csv='step,t,cycle,fraction,fill,intake_step,exhaust_step,signed_amplitude,density_rms,energy,source_work,fill_residual,events,order,start,split,tau,swap,seed,drive,strength,period,grid,dt,random_phases,zeros,threshold\n'
+  save(csv+hist.map(row=>row.concat(info).join(',')).join('\n'),'Iris_valve_drive.csv','text/csv')
+ }
+ return {advance,exportTrace,N,pt,hist,T,get info(){return {duty,p,p0,turn,fraction:k/N,Vin,Vout,work,force,residual:p-p0-Vin+Vout,segments}}}
+}
+function port5(n){return [[n/4,n/2,n/2],[3*n/4,n/2,n/2]]}
+function meter5(h,scope){
+ let box=$('#'+scope+'meter5')
+ if(!box)return
+ box.hidden=!h
+ if(!h)return
+ let v=h.info
+ $('#'+scope+'desc5').textContent='Cycle '+(v.turn+1)+' · '+v.duty+' · '+(v.p*100).toFixed(1)+'% full · input '+PM.f(v.Vin)+' · exhaust '+PM.f(v.Vout)
+ $('#'+scope+'bar5').style.width=(100*v.fraction)+'%'
+ $('#'+scope+'mass5').textContent='Fill residual '+PM.f(v.residual)+' · ΔE from drive '+PM.f(v.work)+' · '+h.N+' steps per cycle'
+ $('#'+scope+'save5').disabled=!h.hist.length
+ const cv=$('#'+scope+'chart5'),ctx=cv.getContext('2d'),rows=h.hist.slice(-Math.min(512,h.N*2))
+ ctx.fillStyle='#040c16';ctx.fillRect(0,0,800,144)
+ let high=Math.max(.000001,...rows.map(r=>Math.abs(r[7])))
+ ctx.strokeStyle='#203a4b';ctx.beginPath();ctx.moveTo(0,96);ctx.lineTo(800,96);ctx.stroke()
+ let dx=800/Math.max(48,Math.min(512,h.N*2))
+ ctx.beginPath();ctx.strokeStyle='#f4ce82';ctx.lineWidth=2
+ rows.forEach((r,i)=>{ctx.lineTo(i*dx,56-r[4]*48);ctx.fillStyle=r[7]>=0?'#70d4ff':'#60e2a1';ctx.fillRect(i*dx,96,Math.max(1,dx-.8),-r[7]/high*38)})
+ ctx.stroke()
+}
+function controls5(scope){
+ const sel=(id,title,opts,val)=>`<label>${title}<select id="${scope}${id}5">${opts.map(([k,t])=>'<option value="'+k+'" '+(val==k?'selected':'')+'>'+t+'</option>').join('')}</select></label>`
+ return `<div class="stack valve5" id="${scope}source5">
+ <div class="linebar">
+ ${sel('type','Valve flow',[['both','Both strokes'],['exhaust','Exhaust only'],['intake','Intake only']],drive5.kind)}
+ ${sel('period','Cycle length',[[1.12,'1.12'],[2.24,'2.24'],[4.48,'4.48']],drive5.period)}
+ ${sel('order','Gap order',[['original','Original'],['reverse','Reverse'],['shuffle','Shuffle']],get5().order)}
+ ${sel('start','Starting fill',[['half','Half full'],['steady','Settled cycle'],['empty','Empty']],get5().start)}
+ </div>
+ ${range(scope+'drive5','Drive strength',drive5.gain,0,.06,.005)}
+ <small id="${scope}config5">${esc(settings5())}</small>
+ <div class="row"><a class="btn small" href="#iris/notes/valve">Edit valve timing</a><button class="btn small" id="${scope}save5" disabled>Drive CSV</button></div>
+ <div id="${scope}meter5" hidden><div id="${scope}desc5" class="mono"></div><div class="vrail5"><i id="${scope}bar5"></i></div><canvas id="${scope}chart5" class="wide" width="800" height="144" aria-label="Chamber fill and signed source per step"></canvas>
+ <small>Gold · fill, 0 to 1. Blue · exhaust. Green · intake. Bars use the largest visible absolute input.</small><div id="${scope}mass5" class="mono"></div></div>
+ <details><summary>What is actually connected?</summary>
+ <p>The valve schedule supplies a signed density disturbance to the 3D solver. Exhaust adds it at the first port. Intake removes it. The second port always returns an equal and opposite amount. Both use the same smooth spatial profile, half a box apart in x. The box has zero mean density change from this drive.</p>
+ <p>For each step we integrate the chamber’s exact intake and exhaust across every switch. The signed input is strength × (selected exhaust − selected intake), half before and half after the field update. Opposite impulses within one step can cancel. Choose a longer cycle or smaller time step to check resolution.</p>
+ <p>The chamber repeats, carrying its fill forward. The fluid does not feed back on the chamber. These are model units. This is a small-signal forcing experiment, without physical valve geometry or a calibrated engine. ΔE counts only changes during the drive pulses. Drive CSV keeps the latest 2,048 steps.</p></details></div>`
+}
+function mount5(scope,reset,current){
+ const el=k=>$('#'+scope+k+'5')
+ function update(){
+  drive5.kind=el('type').value;drive5.period=+el('period').value;drive5.gain=+el('drive').value
+  valveSnapshot4={...get5(),order:el('order').value,start:el('start').value}
+  el('config').textContent=settings5();reset()
+ }
+ for(let k of ['order','start','type','period'])el(k).onchange=update
+ el('drive').oninput=update;el('save').onclick=()=>current()?.exportTrace()
+}
+function driven5(n,half){
+ const c=fluxBox(n,214,'still',half)
+ Object.assign(c.p,{bfield:false,heat:false,gravity:false,visc:false,memory:false,sound:true})
+ let h=pump5(c),u=c.read(0)
+ function diagnostics(){return {hi:Math.max(...u),lo:Math.min(...u),inv:c.diag().energy}}
+ return {n,dt:c.dt,h,title:'VALVE · PRESSURE',get u(){return u},get steps(){return c.steps},get t(){return c.t},initial:diagnostics(),diagnostics,step(){h.advance();u=c.read(0)}}
+}
+
+// An independent A/B run. Both boxes start at rest. Only the ordering changes.
+// A settled start is the fixed point of the chamber, never the acoustic cavity.
+function pairControl5(){
+ return `<div class="listen5 stack">
+ <div class="row between"><h3>Same exhaust, different sound?</h3><button id="bothWays5" class="btn small primary">Compare one cycle</button></div>
+ <small>Run the original and reversed order from rest in two 16³ sound boxes. This uses your selected starting fill, stroke choice and time step. Watch the pressure at the first port. Your live cube stays where you left it.</small>
+ <div id="pairMsg5" class="mono" role="status"></div>
+ <div id="pairOut5" hidden><canvas class="wide" id="tracksPlot5" width="864" height="248" aria-label="Pressure versus time at the first port"></canvas>
+ <div class="row between"><small><b class="aqua">Original</b> &nbsp;·&nbsp; <b class="honey">Reversed</b> &nbsp;·&nbsp; same scale</small><button id="pairSave5" class="btn small">Compare CSV</button></div><p id="pairRead5"></p>
+ <small>Settled refers to the chamber. The sound box begins at rest each time. For a resolution check choose Half under Time step, then compare again. Repeat at zero strength for a silent control.</small></div></div>`
+}
+function mountPair5(pause){
+ const go=$('#bothWays5'),msg=$('#pairMsg5'),target=$('#pairOut5')
+ let id=0,task,working=false
+ function stop(){
+  id++;working=false;clearTimeout(task);go.textContent='Compare one cycle';target.hidden=true;msg.textContent=''
+  $('#pairSave5').onclick=null
+ }
+ go.onclick=()=>{
+  if(working){stop();msg.textContent='Comparison stopped.';return}
+  pause();stop();working=true;go.textContent='Cancel'
+  const ticket=id,s={...get5()},half=+$('#time4').value===.5,config={...drive5}
+  const pair=['original','reverse'].map(order=>{
+   const c=fluxBox(16,214,'still',half)
+   Object.assign(c.p,{bfield:false,heat:false,gravity:false,visc:false,memory:false,sound:true})
+   return {c,h:pump5(c,{...s,order},config)}
+  })
+  const N=pair[0].h.N,at=cubeSample(port5(16)[0],16)
+  const trace=[[0,0,0,0,0,0,pair[0].h.info.p,pair[1].h.info.p]]
+  let i=0
+  function run(){
+   if(ticket!==id||!target.isConnected)return
+   let now=performance.now()
+   try{
+    do{
+     i++
+     let point=[i],summary=[]
+     for(let {c,h} of pair){
+      h.advance()
+      if(point.length===1)point.push(c.t)
+      point.push(c.read(0)[at]);summary.push(h.info)
+     }
+     trace.push([...point,...summary.map(v=>v.Vout),...summary.map(v=>v.p)])
+    }while(i<N&&performance.now()-now<13)
+    msg.textContent='Solving both orders · '+i+' / '+N
+    if(i<N){task=setTimeout(run,1);return}
+    finish()
+   }catch{stop();msg.textContent='This run did not finish. Reset and try again.'}
+  }
+  function finish(){
+   const [a,b]=pair,fields=pair.map(x=>x.c.read(0))
+   let delta=Math.max(...fields[0].map((v,k)=>Math.abs(v-fields[1][k]))),scale=Math.max(...trace.map(t=>Math.max(Math.abs(t[2]),Math.abs(t[3]))))
+   let diff=Math.max(...trace.map(t=>Math.abs(t[2]-t[3]))),total=a.h.info.Vout-b.h.info.Vout
+   const peak=Math.max(...fields.map(f=>Math.max(...f.map(Math.abs))))
+   let digits=v=>Math.abs(v)<1e-11?'0':v.toPrecision(6)
+   working=false;go.textContent='Compare one cycle';target.hidden=false
+   msg.textContent='Chamber exhaust · original '+digits(a.h.info.Vout)+' · reversed '+digits(b.h.info.Vout)
+   reactPair6(total,diff,config.gain)
+   $('#pairRead5').textContent=(Math.abs(total)<1e-10?'Equal totals within numerical tolerance. ':'The exhaust totals differ. ')+(diff<1e-10?(config.gain===0?'The control stayed silent. ':'The probe traces agree to numerical precision. '):'The port pressure histories differ. ')+'Largest gap at the probe over time · '+digits(diff)+'. Largest pressure difference across the final grid · '+digits(delta)+'.'+(peak>=.1?' The final peak is outside the small-signal test range.':'')
+   let ctx=$('#tracksPlot5').getContext('2d')
+   ctx.fillStyle='#030d18';ctx.fillRect(0,0,864,248)
+   ctx.font='16px monospace';ctx.fillStyle='#96b6c1'
+   ctx.strokeStyle='#1e3b4d';ctx.lineWidth=1;ctx.setLineDash([])
+   for(let j=0;j<=4;j++){
+    let x=100+j*185;ctx.beginPath();ctx.moveTo(x,18);ctx.lineTo(x,211);ctx.stroke()
+    ctx.textAlign='center';ctx.fillText((j*a.h.T/4).toFixed(2),x,235)
+   }
+   ctx.textAlign='right'
+   for(let j=-1;j<=1;j++){
+    let y=115-j*94;ctx.fillText((j*(scale||1)).toPrecision(3),89,y+5)
+    ctx.beginPath();ctx.moveTo(100,y);ctx.lineTo(840,y);ctx.stroke()
+   }
+   for(let k of [0,1]){
+    ctx.lineWidth=k?2.8:2.35;ctx.strokeStyle=k?'#ffd077':'#64f6e2';ctx.setLineDash(k?[7,4]:[]);ctx.beginPath()
+    for(let row of trace)ctx.lineTo(100+row[0]*740/N,115-row[2+k]*94/(scale||1))
+    ctx.stroke()
+   }
+   ctx.setLineDash([])
+   const meta=[s.key,s.start,...s.params,s.seed,config.kind,config.gain,a.h.T,a.c.dt,delta,s.random?1:0,s.count||10000,s.cut??.35]
+   $('#pairSave5').onclick=()=>save(['step,time,pressure_forward,pressure_reverse,exhaust_forward,exhaust_reverse,fill_forward,fill_reverse,source,start,split,tau,swap,seed,strokes,gain,T,dt,max_final_pressure_difference,random_phases,zeros,threshold',...trace.map(t=>t.concat(meta).join(','))].join('\n'),'Iris_sound_comparison.csv','text/csv')
+  }
+  run()
+ }
+ return stop
+}
+
+// Original music and the two exterior paintings stay local.
+let quietMusic5=()=>{},openMusic5=()=>{},musicStart5=()=>{},musicStop5=()=>{}
+function soundDeck5(){
+ const button=document.createElement('button')
+ button.id='music5';button.className='plain';button.title='Music · Dark Meme Fluid'
+ button.setAttribute('aria-label','Music player')
+ button.innerHTML='<svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 1 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/><path d="M10 11v4m4-6v8"/></svg>'
+ $('header .right').prepend(button)
+ const d=document.createElement('dialog');d.id='queue5';d.className='floating5';d.setAttribute('aria-labelledby','tMusic5')
+ d.innerHTML=`<div class="stack pad"><div class="row between"><span class="mono honey">PROJECT MICHAEL  /  MUSIC</span><button class="plain" id="xMusic5" aria-label="Close music player">✕</button></div>
+ <h2 id="tMusic5">Dark Meme Fluid</h2><small id="by5">Shamshield214 · original entrance music</small>
+ <canvas id="muSpec5" width="840" height="136" aria-hidden="true"></canvas>
+ <audio id="record5" class="full" controls preload="none"></audio>
+ <div class="row between"><button class="btn small primary" id="playMusic5">Play</button><button class="btn small" id="restart5">From the top</button><label><input type="checkbox" id="repeat5"> Loop</label></div>
+ <label>Track<select class="full" id="tracks5"><option>Dark Meme Fluid</option></select></label>
+ <div class="row"><label class="btn small file5">Add music<input id="addSong5" type="file" multiple accept="audio/*"></label><button id="clear5" class="btn small" disabled>Clear added tracks</button></div>
+ <small id="info5" role="status">Choose audio from your phone or computer. Added tracks stay in this tab. Entering the Sanctuary fades the music out.</small>
+ <button class="btn small" id="revisit5">Replay the entrance</button></div>`
+ document.body.append(d)
+ const a=$('#record5'),pick=$('#tracks5'),info=$('#info5'),loop=$('#repeat5'),buttonPlay=$('#playMusic5'),scope=$('#muSpec5'),x=scope.getContext('2d')
+ const songs=[{name:'Dark Meme Fluid'}]
+ let context,level,analyser,bins,url,frame,timer
+ a.volume=.48
+ function prep(){
+  try{
+   if(!context){
+    context=new (window.AudioContext||window.webkitAudioContext)()
+    level=context.createGain();analyser=context.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.82
+    bins=new Uint8Array(analyser.frequencyBinCount)
+    context.createMediaElementSource(a).connect(analyser).connect(level).connect(context.destination)
+   }
+   context.resume().catch(()=>{});if(!timer){level.gain.cancelScheduledValues(context.currentTime);level.gain.setValueAtTime(1,context.currentTime)}
+  }catch{}
+ }
+ function draw(){
+  cancelAnimationFrame(frame)
+  x.fillStyle='#020e19';x.fillRect(0,0,840,136);analyser?.getByteFrequencyData(bins)
+  let grad=x.createLinearGradient(0,0,0,136);grad.addColorStop(0,'#ffcc75');grad.addColorStop(.4,'#79f4dc');grad.addColorStop(1,'#1664af')
+  x.fillStyle=grad
+  for(let i=0;i<140;i++){
+   let h=Math.max(2,(bins?.[Math.floor(Math.pow(490,i/140))]||0)*.49)
+   x.fillRect(i*6,133-h,4,h)
+  }
+  if(!a.paused&&d.open&&!reduce())frame=requestAnimationFrame(draw)
+ }
+ function pickSong(){
+  a.pause();if(url)URL.revokeObjectURL(url)
+  let i=pick.selectedIndex,t=songs[i]
+  if(!i)a.src='data:audio/mpeg;base64,@@PAYLOAD_DARK_MEME_FLUID@@'
+  else a.src=url=URL.createObjectURL(t.file)
+  a.preload='metadata';a.load()
+  $('#tMusic5').textContent=t.name;$('#by5').textContent=i?'From this device':'Shamshield214 · original entrance music'
+  info.textContent='Music continues across rooms and fades in the Sanctuary. Added tracks stay in this tab.'
+  $('#clear5').disabled=songs.length===1
+  draw()
+ }
+ function play(){
+  if(document.body.classList.contains('sanctum4'))return
+  if(!a.hasAttribute('src'))pickSong()
+  clearTimeout(timer);timer=0;prep()
+  return a.play().catch(e=>{if(e.name!=='AbortError')info.textContent='Use the audio controls or choose a supported music file.'})
+ }
+ musicStart5=()=>{if(pick.selectedIndex||!a.hasAttribute('src')){pick.selectedIndex=0;pickSong()}if(a.readyState)a.currentTime=0;play()}
+ musicStop5=()=>{clearTimeout(timer);timer=0;a.pause()}
+ quietMusic5=()=>{
+  if(d.open)d.close()
+  if(a.paused||!level||reduce()){musicStop5();return}
+  const t=context.currentTime
+  level.gain.cancelScheduledValues(t);level.gain.setValueAtTime(level.gain.value,t);level.gain.linearRampToValueAtTime(0,t+1)
+  clearTimeout(timer);timer=setTimeout(musicStop5,1040)
+ }
+ function sync(){const on=!a.paused;button.classList.toggle('playing5',on);buttonPlay.textContent=on?'Pause':'Play';button.title=(on?'Playing · ':'Music · ')+songs[pick.selectedIndex].name;draw()}
+ button.onclick=openMusic5=()=>{if(!a.hasAttribute('src'))pickSong();d.showModal();draw()}
+ $('#xMusic5').onclick=()=>d.close()
+ d.onclose=()=>cancelAnimationFrame(frame)
+ a.onplay=()=>{if(document.body.classList.contains('sanctum4')){a.pause();return}prep();sync()}
+ a.onpause=a.onended=sync
+ a.onerror=()=>{info.textContent='Couldn’t decode this file. Try an MP3 or WAV.'}
+ buttonPlay.onclick=()=>a.paused?play():musicStop5()
+ $('#restart5').onclick=()=>{a.currentTime=0;play()};loop.onchange=()=>a.loop=loop.checked
+ pick.onchange=pickSong
+ $('#addSong5').onchange=e=>{
+  let n=songs.length
+  for(let file of e.target.files){
+   if(!file.type.startsWith('audio/')&&!/\.(mp3|m4a|wav|ogg|aac|flac|opus|webm)$/i.test(file.name))continue
+   let name=file.name.replace(/\.[^.]+$/,'')
+   songs.push({name,file});pick.add(new Option(name))
+  }
+  e.target.value=''
+  if(n===songs.length){info.textContent='Choose an audio file, such as MP3 or WAV.';return}
+  pick.selectedIndex=n;pickSong()
+ }
+ $('#clear5').onclick=()=>{pick.options.length=songs.length=1;pick.selectedIndex=0;pickSong()}
+ $('#revisit5').onclick=()=>{d.close();musicStop5();if(location.hash&&location.hash!=='#home'){window.addEventListener('hashchange',()=>requestAnimationFrame(()=>portal4(true)),{once:true});location.hash='home'}else portal4(true)}
+ document.addEventListener('play',e=>{if(e.target!==a&&e.target.tagName==='AUDIO')musicStop5()},true)
+ document.addEventListener('click',e=>{if(e.target.closest('[data-do=isonic]'))musicStop5()},true)
+}
+function portal4(force=false){
+ if($('#threshold03')||!force&&location.hash&&location.hash!=='#home')return
+ const gate=document.createElement('div');gate.id='threshold03';gate.setAttribute('role','dialog');gate.setAttribute('aria-label','Project Michael entrance')
+ const stages=[['The invitation','Take my hand','Shamshield reaches through the portal'],['The threshold','Step through','Sham waits beside the car at the garage'],['The workshop','Enter the Cathedral','Under the hood in Shamshield’s workshop']]
+ gate.innerHTML=`<button id="enter03" aria-label="Take my hand"><span id="paint5">${exteriors5.map((src,i)=>'<img alt="'+stages[i][2]+'" class="plate5" src="'+src+'">').join('')}</span><span class="portalTint5"></span><span id="embers5"></span><span class="invitation5"><span id="caption5" class="mono"></span><strong id="word5"></strong><span id="pathMark5" aria-hidden="true"><i></i><i></i><i></i></span></span></button>
+ <div class="marque5"><span class="sigil5" aria-hidden="true"></span><span>PROJECT MICHAEL</span></div>
+ <div class="skipRow5"><button id="gateMute5" aria-pressed="true">♫ Sound on</button><button id="skip5">Skip intro ↗</button></div>
+ <div class="trackline5"><button id="backGate5" hidden>← Back</button><span id="songName5">DARK MEME FLUID &nbsp; / &nbsp; SHAMSHIELD214</span></div>`
+ document.body.prepend(gate);document.body.classList.add('waiting4')
+ const btn=$('#enter03'),back=$('#backGate5'),mute=$('#gateMute5'),skip=$('#skip5')
+ const roots=[main,$('header'),$('footer'),$('#sentorb')].filter(Boolean)
+ for(let e of roots)e.inert=true
+ let step=0,sound=true,out=false,until=0
+ const rand=EngineKit.mulberry32(214)
+ if(!reduce())for(let i=0;i<32;i++){
+  let s=document.createElement('i');s.style.cssText='left:'+rand()*99+'%;bottom:'+rand()*84+'%;animation-delay:-'+rand()*7+'s;animation-duration:'+(5+rand()*4)+'s';$('#embers5').append(s)
+ }
+ function show(){
+  gate.dataset.scene=step
+  let [phase,label]=stages[step];btn.setAttribute('aria-label',label)
+  $('#word5').textContent=label;$('#caption5').textContent='0'+(step+1)+'   /   '+phase
+  $$('.plate5').forEach((e,i)=>{e.classList.toggle('present5',i===step);e.setAttribute('aria-hidden',i!==step)})
+  $$('#pathMark5 i').forEach((e,i)=>e.classList.toggle('here5',i===step))
+  back.hidden=!step;btn.focus({preventScroll:true})
+ }
+ function finish(){
+  if(out)return;out=true;window.removeEventListener('hashchange',finish)
+  gate.classList.add('leaving4')
+  const enter=()=>{gate.remove();phaseIn6($('.crew6'));for(let e of roots)e.inert=false;document.body.classList.remove('waiting4');main.focus({preventScroll:true})}
+  if(reduce())enter();else setTimeout(enter,680)
+ }
+ function next(){
+  if(performance.now()<until||out)return
+  until=performance.now()+(reduce()?0:270)
+  if(step===2){finish();return}
+  if(!step&&sound&&$('#record5').paused)musicStart5()
+  step++;show()
+ }
+ btn.onclick=next;skip.onclick=finish
+ mute.onclick=()=>{sound=!sound;mute.textContent=sound?'♫ Sound on':'Sound off';mute.setAttribute('aria-pressed',sound);if(sound)musicStart5();else musicStop5()}
+ back.onclick=()=>{step=Math.max(0,step-1);show()}
+ gate.onkeydown=e=>{
+  if(e.key==='Escape')finish()
+  if(e.key==='ArrowLeft'&&step>0)back.click()
+  if(e.key==='ArrowRight')next()
+  if(e.key==='Tab'){
+   let focus=[btn,mute,skip,...(step?[back]:[])],i=focus.indexOf(document.activeElement)
+   e.preventDefault();focus[(i+(e.shiftKey?-1:1)+focus.length)%focus.length].focus()
+  }
+ }
+ window.addEventListener('hashchange',finish,{once:true});show()
+}
+

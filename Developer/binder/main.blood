@@ -1,0 +1,37 @@
+namespace binder
+
+// The browser needs only this one document, even with its network disconnected.
+fn insert(s: str, label: str, data: [u8]) -> str {
+    std.text.replace(s, label, std.enc.base64_str(data, .Standard))
+}
+
+fn asset(s: str, label: str, path: str) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    let data = std.sys.Fs.read(path)?
+    insert(s, label, data)
+}
+
+pub fn main() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let page = std.sys.Fs.read_text("../web/open.html")?
+    let css = std.sys.Fs.read_text("../web/crew.css")?
+    css = asset(css, "@STAND@", "../web/stand.webp")?
+    css = asset(css, "@LAND@", "../web/land.webp")?
+    css = asset(css, "@DIVE@", "../web/dive.webp")?
+    css = asset(css, "@POSES@", "../web/poses.webp")?
+    css = asset(css, "@DARK@", "../web/dark.webp")?
+    css = asset(css, "@SERPENT@", "../web/serpent.webp")?
+    page.push(css)
+    page.push(std.sys.Fs.read_text("../web/main.html")?)
+    let logic = std.sys.Fs.read_text("../web/companions.js")?
+    page.push(asset(logic, "@IRIS_WASM@", "../iris.wasm")?)
+    page.push(std.sys.Fs.read_text("../web/end.html")?)
+    page.push(std.sys.Fs.read_text("../web/transfer_core.js")?)
+    page.push(std.sys.Fs.read_text("../web/transfer_ui.js")?)
+    page.push(std.sys.Fs.read_text("../web/start.html")?)
+    std.sys.write_text("../Michael_Iris_04_3.html", page)?
+    std.sys.Stdio.write_out("Built Michael_Iris_04_3.html\n")?
+}
+
+test "encodes and inserts a binary resource" {
+    let bytes: [u8] = [65, 66, 67]
+    assert insert("a@ABC@z", "@ABC@", bytes) == "aQUJDz"
+}

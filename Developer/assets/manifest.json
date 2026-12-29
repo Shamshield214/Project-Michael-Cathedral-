@@ -1,0 +1,262 @@
+{
+  "open.html": [
+    {
+      "marker": "@@PAYLOAD_FONT_DISPLAY@@",
+      "size": 81544,
+      "sha256": "bb9bee8e4e492f5ba95c5e99232a3614fa44aeac7a340f42b1bdf582692b3787",
+      "chunks": [
+        {
+          "path": "assets/font-display.woff",
+          "size": 81544,
+          "sha256": "bb9bee8e4e492f5ba95c5e99232a3614fa44aeac7a340f42b1bdf582692b3787"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_FONT_DM@@",
+      "size": 25116,
+      "sha256": "6e5330a6b2c195de8670455682e71368f8884c870d5aab589e65066f5b8fad58",
+      "chunks": [
+        {
+          "path": "assets/font-dm.woff",
+          "size": 25116,
+          "sha256": "6e5330a6b2c195de8670455682e71368f8884c870d5aab589e65066f5b8fad58"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_FONT_DM_BOLD@@",
+      "size": 25232,
+      "sha256": "74424a00d750281d4526b0568898645d524059d18091440d8182fdd4f78f8593",
+      "chunks": [
+        {
+          "path": "assets/font-dm-bold.woff",
+          "size": 25232,
+          "sha256": "74424a00d750281d4526b0568898645d524059d18091440d8182fdd4f78f8593"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_FONT_MONO@@",
+      "size": 22976,
+      "sha256": "ce28d85e3d3ad48197e541d74eb8cf3828723f308fc461c2b9b85ddda6319618",
+      "chunks": [
+        {
+          "path": "assets/font-mono.woff",
+          "size": 22976,
+          "sha256": "ce28d85e3d3ad48197e541d74eb8cf3828723f308fc461c2b9b85ddda6319618"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_FONT_ETHIOPIC@@",
+      "size": 264056,
+      "sha256": "5c9de1d4da96c5aa4801a576de94377e75dd1d3076fc4a60c99d1c0dcbb3bbbe",
+      "chunks": [
+        {
+          "path": "assets/font-ethiopic.woff2",
+          "size": 264056,
+          "sha256": "5c9de1d4da96c5aa4801a576de94377e75dd1d3076fc4a60c99d1c0dcbb3bbbe"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_NAVE@@",
+      "size": 324618,
+      "sha256": "86954be322f2439436c5c95fdba795f12f93d5ac66182d30acf821ef16e9a9e3",
+      "chunks": [
+        {
+          "path": "assets/nave.webp",
+          "size": 324618,
+          "sha256": "86954be322f2439436c5c95fdba795f12f93d5ac66182d30acf821ef16e9a9e3"
+        }
+      ]
+    }
+  ],
+  "main.html": [
+    {
+      "marker": "@@PAYLOAD_CATALOG@@",
+      "size": 3632174,
+      "sha256": "be7f0b8c9aca19ab5584e15261289134073235f362beb430c74f5e172d402c77",
+      "chunks": [
+        {
+          "path": "assets/catalog.gz.part00",
+          "size": 1048576,
+          "sha256": "686206c4bf4c250df71e62f4d89ff66f763944816a05ddd8c45d7a342a5cac3b"
+        },
+        {
+          "path": "assets/catalog.gz.part01",
+          "size": 1048576,
+          "sha256": "b739c0c7d5737b436247aea95420edda51db4ee6a7847669e92713f8c8ca6655"
+        },
+        {
+          "path": "assets/catalog.gz.part02",
+          "size": 1048576,
+          "sha256": "12f3ee04ae442e1c17a7b72c61b144408caee9ebd5349b47ad870ae212dcbda0"
+        },
+        {
+          "path": "assets/catalog.gz.part03",
+          "size": 486446,
+          "sha256": "e318cde25cb6f96a5e754c22c91c7330683351ff4d401a4dc966d1566eff76ce"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_EXTERIOR_GATEWAY@@",
+      "size": 168680,
+      "sha256": "fab5c0f953128bef3f840a932389d56029597012cc3fb8193382ee3f19f3ff7a",
+      "chunks": [
+        {
+          "path": "assets/exterior-gateway.webp",
+          "size": 168680,
+          "sha256": "fab5c0f953128bef3f840a932389d56029597012cc3fb8193382ee3f19f3ff7a"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_EXTERIOR_GATE@@",
+      "size": 175964,
+      "sha256": "8580de9d994bc4b0ed7a4a8e60c58d9e24e1e042f08cd7c8c2ceb5d0fe28f23a",
+      "chunks": [
+        {
+          "path": "assets/exterior-gate.webp",
+          "size": 175964,
+          "sha256": "8580de9d994bc4b0ed7a4a8e60c58d9e24e1e042f08cd7c8c2ceb5d0fe28f23a"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_EXTERIOR_GARAGE@@",
+      "size": 157394,
+      "sha256": "1bf8bb0ecb14089b07c251d0248cba27b5f511538a47ac55aebd34542ec639c5",
+      "chunks": [
+        {
+          "path": "assets/exterior-garage.webp",
+          "size": 157394,
+          "sha256": "1bf8bb0ecb14089b07c251d0248cba27b5f511538a47ac55aebd34542ec639c5"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_SPECTRE@@",
+      "size": 208894,
+      "sha256": "8c26024a7eea83f63f105f8a5c3526fe38665c0bcde62faa3fd49964fdfba368",
+      "chunks": [
+        {
+          "path": "assets/spectre.webp",
+          "size": 208894,
+          "sha256": "8c26024a7eea83f63f105f8a5c3526fe38665c0bcde62faa3fd49964fdfba368"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_SCRIPTURE_WEB@@",
+      "size": 1617494,
+      "sha256": "eb717989ec389348f3b92822927c69795249b717045d090b904259911a01abef",
+      "chunks": [
+        {
+          "path": "assets/scripture-web.gz.part00",
+          "size": 1048576,
+          "sha256": "40a4e7bee96abe2c0a83ccd5d8fd93654cf003c27dc5144219fc4e27cea98b7d"
+        },
+        {
+          "path": "assets/scripture-web.gz.part01",
+          "size": 568918,
+          "sha256": "73cc6288b2c9a1917acf0560f6aaab0e2a4efa85c3d679f955fc0e13292b06d5"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_SCRIPTURE_KJV@@",
+      "size": 1603259,
+      "sha256": "18ec5b91e9b2db26e1bfec3d13b33ca04668f57d4d406acf7693fe8a24fa504f",
+      "chunks": [
+        {
+          "path": "assets/scripture-kjv.gz.part00",
+          "size": 1048576,
+          "sha256": "5e64ee2598cb53ef377bf4095b5659b1aecb699d05da4d86feddf3c412c0da46"
+        },
+        {
+          "path": "assets/scripture-kjv.gz.part01",
+          "size": 554683,
+          "sha256": "4aa3fa1b337a22e18778922ac251956ea91bf7e236bedf8c83c9e276238cc9b5"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_SCRIPTURE_LXX@@",
+      "size": 1259661,
+      "sha256": "64da29698930b34e10859cb5dbec44f84c3915f41cb5571bc5cfbb085c107808",
+      "chunks": [
+        {
+          "path": "assets/scripture-lxx.gz.part00",
+          "size": 1048576,
+          "sha256": "0a8de04c420a4cb3b8dad44d8344d3be176315114e4579b720aaf77a5291d68a"
+        },
+        {
+          "path": "assets/scripture-lxx.gz.part01",
+          "size": 211085,
+          "sha256": "8052c6143571cb37c7ebca3f95b3a06ee7830775e55f61c7da81a6379490e3dc"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_SCRIPTURE_CHARLES@@",
+      "size": 142372,
+      "sha256": "f519e37f0238f1b8b221cea1736720d203a9950ccd6d8dfdd33aea855844acc2",
+      "chunks": [
+        {
+          "path": "assets/scripture-charles.gz",
+          "size": 142372,
+          "sha256": "f519e37f0238f1b8b221cea1736720d203a9950ccd6d8dfdd33aea855844acc2"
+        }
+      ]
+    },
+    {
+      "marker": "@@PAYLOAD_SCRIPTURE_GEEZ@@",
+      "size": 1248885,
+      "sha256": "603782750cccdabc0ec091d8f95c2535f6abe94c35e3d534ad2d785c43b65929",
+      "chunks": [
+        {
+          "path": "assets/scripture-geez.gz.part00",
+          "size": 1048576,
+          "sha256": "7e33921365a489b29161f9614cc03f53623f72ef1f8ee9e722f3e236e08a9c72"
+        },
+        {
+          "path": "assets/scripture-geez.gz.part01",
+          "size": 200309,
+          "sha256": "260a89ba487983fd474754a2894b7358058e3b5ccf5a7796b024832100e5a28a"
+        }
+      ]
+    }
+  ],
+  "end.html": [
+    {
+      "marker": "@@PAYLOAD_DARK_MEME_FLUID@@",
+      "size": 3530329,
+      "sha256": "cd1dd995275332339bc582d2b7f211621d5128a107a577e8b6cdef86064c3cc3",
+      "chunks": [
+        {
+          "path": "assets/dark-meme-fluid.mp3.part00",
+          "size": 1048576,
+          "sha256": "b52372b698ef036b839dfa4e6c1447c11a268ae95aa21c71cd0df1617c6e0bd3"
+        },
+        {
+          "path": "assets/dark-meme-fluid.mp3.part01",
+          "size": 1048576,
+          "sha256": "c6bf6c6e973d9d8a12e2861482cd21e8d54260d507fbc8ca2c4375b43155385a"
+        },
+        {
+          "path": "assets/dark-meme-fluid.mp3.part02",
+          "size": 1048576,
+          "sha256": "2cabac8c6e5851b9415e399eae951c217446086b1b76c1222c3f116d27043318"
+        },
+        {
+          "path": "assets/dark-meme-fluid.mp3.part03",
+          "size": 384601,
+          "sha256": "3b15608edd9f8516acc143072fe77375a4a0c5a10c47b6f78126f3e65c8fc522"
+        }
+      ]
+    }
+  ]
+}

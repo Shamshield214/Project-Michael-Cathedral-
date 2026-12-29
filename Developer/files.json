@@ -1,0 +1,84 @@
+{
+  "filename": "Michael_Iris_04_3.html",
+  "sha256": "c201d2c2abc52e798e3e2a75b58327f72fb6f2d8180198293bb171f3fdc05690",
+  "parts": {
+    "web/open.html": {
+      "offset": 0,
+      "length": 1066540,
+      "base64": false,
+      "sha256": "34f17dd359815e46c42e12abe8d9f7fbd5eb5c7bb08664c526a63e25fbdf1182"
+    },
+    "web/main.html": {
+      "offset": 2490710,
+      "length": 14360843,
+      "base64": false,
+      "sha256": "bdfce145d987827bf530194b1e9901ef3901f71f9c4a6ea62b20d0774ff03723"
+    },
+    "web/end.html": {
+      "offset": 16902189,
+      "length": 4738667,
+      "base64": false,
+      "sha256": "ffcdd364714e7b716c38b74eb1f5fea1d0ad8132fabd0796f8c2832d0bc8d634"
+    },
+    "web/transfer_core.js": {
+      "offset": 21640856,
+      "length": 16590,
+      "base64": false,
+      "sha256": "8b7893b4dca3e55a69e02afbdbe1fa804032cd19ed0417ccf93a75de06f2ca66"
+    },
+    "web/transfer_ui.js": {
+      "offset": 21657446,
+      "length": 19872,
+      "base64": false,
+      "sha256": "815d374a016ec7bc401ab392fa26d5808f2862aeef6e15c1e7fec14e6618079d"
+    },
+    "web/start.html": {
+      "offset": 21677318,
+      "length": 97,
+      "base64": false,
+      "sha256": "a65bf59d8105152cfb08fd683be717d8d5e4f4abba1e8c97e03fa9bdbc3ded88"
+    },
+    "web/stand.webp": {
+      "offset": 1066622,
+      "length": 370912,
+      "base64": true,
+      "sha256": "a1dff1ca840f5f91cb9280eab050a993d3b9f5660418238a813f923b609e6a5c"
+    },
+    "web/land.webp": {
+      "offset": 1437573,
+      "length": 368688,
+      "base64": true,
+      "sha256": "1d1eb89f904f0e7b34929e26e0a6f9c821619a5ecc6b3c5aa5e3101323fd0db7"
+    },
+    "web/dive.webp": {
+      "offset": 1806300,
+      "length": 235232,
+      "base64": true,
+      "sha256": "3f6f8ef41018e1235c245e3eb47b094d7ee42e965afc555bbd717895fb6dcc58"
+    },
+    "web/poses.webp": {
+      "offset": 2041572,
+      "length": 167596,
+      "base64": true,
+      "sha256": "2c8b225365635130faf5f73c5bc1c05183629154f07b7e5d74175707fb198dc3"
+    },
+    "web/dark.webp": {
+      "offset": 2209207,
+      "length": 119824,
+      "base64": true,
+      "sha256": "bc64af50572a0ec2bb9a243eaa4fec20f8ba4c932e945231007e396374dc1dd3"
+    },
+    "web/serpent.webp": {
+      "offset": 2329091,
+      "length": 148496,
+      "base64": true,
+      "sha256": "cb298d6d0f3ac7150fc36f9d1fbdd69f2aa6d3db07b377df96e46bd021b64f69"
+    },
+    "iris.wasm": {
+      "offset": 16851782,
+      "length": 5732,
+      "base64": true,
+      "sha256": "5c0e0b86d74d1f6502f78cadee80a4d7c104ab7a1ec5ee6286cb585feaf1b4d6"
+    }
+  }
+}
