@@ -1,0 +1,47 @@
+name: Iris build and regression
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Developer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reassemble the offline Cathedral and verify payloads
+        run: |
+          python3 assemble.py
+          python3 integrity6.py Michael_Iris_04_3.html > integrity.json
+      - name: Numerical and transfer-controller regression
+        run: node test_transfer.js Michael_Iris_04_3.html
+      - name: Shared orbit input regression
+        run: node test_orbit.js Michael_Iris_04_3.html
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Browser regression for transfer and orbit
+        run: |
+          python test_transfer_browser.py Michael_Iris_04_3.html
+          python test_orbit_browser.py Michael_Iris_04_3.html
+      - name: Preserve development build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iris-04-3-development
+          path: |
+            Developer/Michael_Iris_04_3.html
+            Developer/integrity.json
+          if-no-files-found: warn
+          retention-days: 7

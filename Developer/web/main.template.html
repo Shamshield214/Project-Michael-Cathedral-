@@ -5849,7 +5849,7 @@ let cubeMemory
 function volumeLab(){
  const keep=cubeMemory
  let c=keep?.c||newCube('wave',32,'pair'),pos=keep?.pos||[11,12,13],axis=keep?.axis??2,
- cam=keep?.cam||{yaw:-.39,tilt:.416,scale:1},half=keep?.half||false,paused=!!keep||reduce(),frame,last=-100,drag=null
+ cam=keep?.cam||{yaw:-.39,tilt:.416,scale:1},half=keep?.half||false,paused=!!keep||reduce(),frame,last=-100
  const labels='XYZ',sg=v=>(v>0?'+':'')+v.toFixed(6),q=id=>$('#'+id)
  main.innerHTML=`<div class="limit page irispage">
  ${head('Operation Iris · Three spatial dimensions','Volume lab','Follow a pulse, diffuse heat or solve Maxwell’s equations in vacuum. Drag the cube to rotate it. Select a cell on the slice to locate it in three dimensions.',act('checkcube','Check the math','shield')+button('iris','2D plasma','iris'))}
@@ -5968,9 +5968,8 @@ function volumeLab(){
   if(k.startsWith('v'))draw()
  }
  function rotate(a,b){cam.yaw+=a;cam.tilt=Math.max(-1.48,Math.min(1.48,cam.tilt+b));draw()}
- canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
- canvas.onpointermove=e=>{if(drag){rotate(.009*(e.clientX-drag[0]),.009*(e.clientY-drag[1]));drag=[e.clientX,e.clientY]}}
- canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>drag=null
+ PM.bindOrbit(canvas,rotate)
+ PM.expandOrbit(canvas)
  canvas.onkeydown=slice.onkeydown=e=>{
   const move={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]
   if(!move)return;e.preventDefault()
@@ -6376,12 +6375,50 @@ const PM={
   for(let j=0;j<n;j++){let w=.5-.5*Math.cos(2*Math.PI*j/n);z[2*j]=w*(trace[trace.length-n+j]-mean);sum+=w}
   PM.fft(z,n);return Array.from({length:n/2},(_,j)=>[j/(n*dt),Math.hypot(z[2*j],z[2*j+1])*(j?2:1)/sum])
  },
+ // All projected 3D views share one pointer-capture controller. A secondary
+ // touch, a right click or a lost pointer cannot steal or continue an orbit.
+ bindOrbit(canvas,turn){
+  let drag=null
+  canvas.style.touchAction='none'
+  canvas.onpointerdown=e=>{
+   if(drag||e.isPrimary===false||e.pointerType==='mouse'&&e.button!==0)return
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+   e.preventDefault();canvas.focus({preventScroll:true})
+   try{canvas.setPointerCapture(e.pointerId)}catch{}
+  }
+  canvas.onpointermove=e=>{
+   if(!drag||e.pointerId!==drag.id)return
+   if(e.pointerType==='mouse'&&e.buttons===0){drag=null;return}
+   const dx=(e.clientX-drag.x)*.009,dy=(e.clientY-drag.y)*.009
+   drag.x=e.clientX;drag.y=e.clientY
+   if(dx||dy){e.preventDefault();turn(dx,dy)}
+  }
+  const stop=e=>{if(drag?.id===e.pointerId)drag=null}
+  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=stop
+ },
+ // Keep the original canvas and its solver/camera while expanding the view.
+ // No second canvas or synthetic animation is introduced; Escape restores it.
+ expandOrbit(canvas){
+  const wrap=document.createElement('div'),toggle=document.createElement('button')
+  wrap.className='orbitWrap';wrap.id=canvas.id+'-orbit'
+  toggle.className='btn small orbitToggle';toggle.type='button'
+  toggle.id=canvas.id+'-expand';toggle.textContent='Expand view'
+  toggle.setAttribute('aria-controls',wrap.id);toggle.setAttribute('aria-expanded','false')
+  canvas.before(wrap);wrap.append(canvas,toggle)
+  function set(open){
+   wrap.classList.toggle('orbitExpanded',open)
+   toggle.setAttribute('aria-expanded',String(open))
+   toggle.textContent=open?'Collapse view':'Expand view'
+   if(open)canvas.focus({preventScroll:true});else toggle.focus({preventScroll:true})
+  }
+  toggle.addEventListener('click',()=>set(!wrap.classList.contains('orbitExpanded')))
+  wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.classList.contains('orbitExpanded')){e.preventDefault();set(false)}})
+ },
  frame(canvas,draw){
-  let drag=null;const cam={yaw:-.5,tilt:.46,scale:1}
+  const cam={yaw:-.5,tilt:.46,scale:1}
   function turn(dx,dy){cam.yaw+=dx;cam.tilt=Math.min(1.48,Math.max(-1.48,cam.tilt+dy));draw()}
-  canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
-  canvas.onpointermove=e=>{if(drag){turn((e.clientX-drag[0])*.009,(e.clientY-drag[1])*.009);drag=[e.clientX,e.clientY]}}
-  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>drag=null
+  PM.bindOrbit(canvas,turn)
+  PM.expandOrbit(canvas)
   canvas.onkeydown=e=>{const a={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(a){e.preventDefault();turn(...a)}}
   return cam
  }

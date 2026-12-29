@@ -22,3 +22,9 @@ To recompile with Blood, install the original Blood 0.0.26 toolchain, Clang 19 a
 For a real browser test, install playwright and Chromium, then run `python3 test_transfer_browser.py Michael_Iris_04_3.html`. The prior 04.3 audit reported the local Chromium executable unavailable. The downstream browser tests are distinct from the Node checks.
 
 The experiment's answer key is in the controller. Use a separate fresh session for each participant packet; attach original immutable 04.2 only in condition E. Never treat synthetic test fixtures or model agreement as research outcomes. Review historical archives before sharing outside this private repository.
+
+## First development revision: orbit controls
+
+The exact 04.3 source baseline is preserved by commit `3bea7b6eb21daca9202c64a22624ba47225415f00089e110026a5f49ea74f645`. Subsequent development builds intentionally have a different HTML digest. The development build artifact is not a new signed-off release.
+
+The three 3D routes now share a pointer-capture controller and an expandable view that keeps the same canvas and simulation. Run `node test_orbit.js Michael_Iris_04_3.html` for pointer and keyboard logic; `python test_orbit_browser.py Michael_Iris_04_3.html` runs canvas interaction checks at desktop and phone sizes. Local Node tests passed; real browser rendering is pending because Chromium could not launch in the local runtime. GitHub Actions is configured to run both browser tests in a proper Chromium environment.

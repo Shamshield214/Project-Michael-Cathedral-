@@ -158,3 +158,12 @@
 #irParentLabel[hidden]{display:none}
 @media(max-width:850px){.transferGrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:400px){.transferLab{width:94%;gap:12px}.transferGrid{gap:12px}.transferLab .pad{padding:12px}.transferFields{grid-template-columns:repeat(2,minmax(0,1fr))}.transferTable th,.transferTable td{padding:6px}}
+
+/* Shared projected-volume expansion; camera controls remain attached. */
+.orbitWrap{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.orbitWrap>canvas{display:block;max-width:100%;cursor:grab;touch-action:none}
+.orbitWrap>canvas:active{cursor:grabbing}
+.orbitToggle{justify-self:end;margin:0 8px 6px}
+.orbitWrap.orbitExpanded{position:fixed;inset:0;z-index:45;background:#050b12;padding:12px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;overscroll-behavior:contain}
+.orbitWrap.orbitExpanded>canvas{height:100%!important;width:100%!important;max-height:100%!important;max-width:100%!important;min-height:0;object-fit:contain}
+.orbitExpanded .orbitToggle{justify-self:center;margin:0 0 6px}
