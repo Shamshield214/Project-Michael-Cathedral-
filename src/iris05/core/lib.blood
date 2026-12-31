@@ -1,0 +1,82 @@
+namespace core
+
+// Positive transfer fills the chamber. A closing stroke returns a negative transfer.
+@export("iris_transfer")
+pub fn transfer(fill: f64, target: f64, duration: f64, tau: f64) -> f64 {
+    if duration <= 0.0 || tau <= 0.0 {
+        return 0.0
+    }
+    (fill - target) * std.f64.expm1(-duration / tau)
+}
+
+@export("iris_drive")
+pub fn drive(intake: f64, exhaust: f64, gain: f64, mode: i32) -> f64 {
+    if mode == 1 {
+        return gain * exhaust
+    }
+    if mode == 2 {
+        return -gain * intake
+    }
+    gain * (exhaust - intake)
+}
+
+// The two ports apply balanced impulses with opposite signs.
+@export("iris_pulse")
+pub fn pulse(before: f64, after: f64) -> f64 {
+    after - before
+}
+
+// Exact free relaxation toward a chosen velocity over one animation interval.
+@export("iris_drift")
+pub fn drift(velocity: f64, target: f64, seconds: f64) -> f64 {
+    velocity + transfer(velocity, target, seconds, 0.19)
+}
+
+@export("iris_slope")
+pub fn slope(y0: f64, y1: f64, dx: f64) -> f64 {
+    if dx == 0.0 {
+        return 0.0
+    }
+    (y1 - y0) / dx
+}
+
+// Classify two measured differences independently. Bit 0 = amount, bit 1 = pressure.
+@export("iris_relation")
+pub fn relation(amount: f64, pressure: f64, tolerance: f64) -> i32 {
+    let result: i32 = 0
+    if amount > tolerance || amount < -tolerance {
+        result += 1
+    }
+    if pressure > tolerance || pressure < -tolerance {
+        result += 2
+    }
+    result
+}
+
+test "half life and limiting strokes" {
+    let p = transfer(0.0, 1.0, 0.6931471805599453, 1.0)
+    assert p > 0.499999999999 && p < 0.500000000001
+    assert transfer(0.25, 1.0, 0.0, 2.0) == 0.0
+    assert transfer(0.35, 0.0, 1000.0, 0.1) == -0.35
+    assert transfer(0.35, 1.0, 1.0, 0.0) == 0.0
+}
+
+test "balanced ports" {
+    assert drive(0.25, 0.75, 0.5, 0) == 0.25
+    assert drive(0.25, 0.75, 0.5, 1) == 0.375
+    assert drive(0.25, 0.75, 0.5, 2) == -0.125
+    assert pulse(1.0, 1.25) == 0.25
+}
+
+test "a change of timing can coexist with equal throughput" {
+    assert relation(0.0, 0.007, 0.0000000001) == 2
+    assert relation(-0.1, 0.0, 0.001) == 1
+    assert relation(0.0, 0.0, 0.001) == 0
+    assert relation(-0.1, -0.2, 0.01) == 3
+}
+
+test "movement and secants" {
+    assert drift(0.0, 100.0, 0.0) == 0.0
+    assert drift(0.0, 100.0, 0.10) < 100.0
+    assert slope(8.0, 6.0, 4.0) == -0.5
+}
