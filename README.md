@@ -1,11 +1,11 @@
 # Project-Michael-Cathedral-
 It just is. 
 
-## Iris 05 • Relaxation — work in progress
+## The Cathedral — current integrated build (Iris 05 WIP)
 
-[Download the project ZIP](https://github.com/Shamshield214/Project-Michael-Cathedral-/archive/refs/heads/main.zip) and extract it. Open **index.html** in a current browser. Keep the iris05 folder beside it. To save a single portable HTML, open **Offline.html** from the extracted folder and choose **Save standalone HTML**. No installation or server is needed. The older 04.7 files remain available.
+[Download the project ZIP](https://github.com/Shamshield214/Project-Michael-Cathedral-/archive/refs/heads/main.zip) and extract it. Open **index.html** in a current browser. Keep the iris05 folder beside it. To save a single portable HTML, open **Offline.html** from the extracted folder and choose **Save standalone HTML**. No installation or server is needed. This is the single current Cathedral, including the existing archive, Scripture, studies, thermal contact, R13 and the 3D observatory with relaxation measurements. Older versioned files are historical build inputs, not alternative current releases. Future upgrades belong in this same application.
 
-### What stays together?
+### Iris observatory — what stays together?
 
 Open **Iris 3D → Charged field**. Select a box size and field model before starting. Changing either restarts the simulation. Let a formation develop, then scroll to **What stays together?**. Set Wind to 0 to release what is already on screen. Otherwise the drive runs for the chosen wind time first. Press **Run cycle**. The drive shuts off, the cloud evolves freely under the remaining fields, then the drive returns. The phase lengths use model time.
 
