@@ -8,6 +8,16 @@ It just is.
 
 This file runs offline on its own. It includes the 04.7 Cathedral, music, art, study labs, archive, Scripture, R13, thermal contact and the upgraded Iris 3D observatory. If you saved an earlier copy that says “Missing assets,” replace it with this file.
 
+## Follow the cloud beyond the old walls
+
+Open **Iris 3D → Charged field**. Leave **Open · no wrap** selected. Particles can keep moving past the original cube. Expand the view, then press **Hide** for the whole screen. **Show** brings back the controls. The camera follows the full cloud until you zoom or pan. Choose **Fit all** to follow it again. **Close up** returns to a fixed scale. Check **past 1×** for particles outside the original cube and **in view** for the number currently visible. A changing camera scale can hide expansion, so check the farthest radius too.
+
+**Can the stir reach that far?** Compare **Without interaction** and **With electric interaction** at the same seed and step. Each button replaces the cloud with 500 particles and runs a second copy with the stir off. Direct stirring stops at twice the reach. The graph measures the velocity difference for particles that stayed outside that distance in both copies at every sampled step. When the line rises, the matched particles in the two runs are moving differently. Use **What stays together?** to investigate whether a group survives.
+
+The regular stir has a Gaussian tail. Open space removes wrapping and still allows imposed fields. The optional pair calculation uses softened, instantaneous electrostatics. The static and Maxwell grid choices switch to periodic space. Switching space or solver restarts the run.
+
+**R16 · Vortices** is a separate fluid calculation inside Iris. Choose the vortex pair, press **Run**, then compare peak rotation, energy and the spectrum. To check the math, select **Shear check** and set disturbance to zero. Compare the error with **Half time step**. The fluid repeats across its boundaries. Try width 2 at 16³ and width 4 at 32³ to keep the same cell spacing. A finite grid cannot resolve arbitrarily small features or demonstrate a mathematical singularity.
+
 ## New to a subject?
 
 Open **Labs** and choose any of the 120 studies. You can search by a familiar example such as *cruise control* or *chalk mark*. **Subject 101** opens first. Read the idea and its example, make a prediction, then choose **Show answer** to check your reasoning.
@@ -66,14 +76,14 @@ The WebGL figures wear textures from the original Cathedral artwork. Devices wit
 
 ## Watch a strand break up
 
-Open **Iris 3D → Charged field**. Choose a box size before starting. Pin the stirrer, let the cloud wind up, then find **What stays together?** Set **Wind** to zero to release what you see now. Choose the rest and restart times and press **Run cycle**. Turn off the links and rotate the view to check whether bright spots overlap only from one angle.
+Open **Iris 3D → Charged field**. Use the default open space or select a periodic size to repeat an earlier run. Pin the stirrer, let the cloud wind up, then find **What stays together?** Set **Wind** to zero to release what you see now. Choose the rest and restart times and press **Run cycle**. Turn off the links and rotate the view to check whether bright spots overlap only from one angle.
 
-- **Largest group** counts particles in the biggest connected group of at least three. One thin chain can connect two knots, even across opposite faces of the periodic box.
+- **Largest group** counts particles in the biggest connected group of at least three. One thin chain can connect two knots. Only a periodic run can join particles across opposite faces.
 - **Original links** follows the same nearest neighbors chosen at release. A group can keep its size while its members change. Repeat at several contact distances.
 - **Velocity alignment** measures how similarly partners move. The amber comparison shuffles partners within charge classes. Common forcing and local density can still matter.
 - **Cycle CSV** samples every 0.2 model time units. **Lifetimes CSV** records when half or fewer of the original links remain during rest. A blank means that crossing was never observed. Export before starting a new trial.
 
-Changing box size or field model restarts the run. A larger box also enlarges the grid cells. Releasing the drive leaves the other fields active unless you enable the cutoff for imposed fields. Live feedback can still act. The simulation uses normalized units. Check energy residuals, resolution and step size before interpreting a run. Seed 214 is an example. No outcome is required.
+Changing box size or field model restarts the run. Larger periodic boxes also enlarge the grid cells. Releasing the drive leaves the other fields active unless you enable the cutoff for imposed fields. Live feedback can still act. The simulation uses normalized units. Check energy residuals, resolution and step size before interpreting a run. Seed 214 is an example. No outcome is required.
 
 ## Reading the graphs
 

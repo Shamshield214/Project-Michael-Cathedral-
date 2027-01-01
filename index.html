@@ -1632,6 +1632,44 @@ body.large15{overflow:hidden}
 #obs15 .wkpanel .wkbar :is(button,select,input[type=number]){padding-inline:8px}
 #obs15 .wkpanel .wkbar{gap:5px}
 @media(max-width:460px){#obs15 .wktools select{padding:3px!important;width:39%}.wkline{font-size:11px}#wkKey i{width:35px}}
+#l15far{padding:15px;margin-top:14px}
+#l15far p{line-height:1.58;color:#c1d3df;max-width:95ch}
+#l15far .phaseRow{flex-wrap:wrap}
+#l15far .phaseRow span{font-size:13px;color:#a8bccd}
+#l15gap,#l15far #l15farRead{color:var(--sea)}
+#l15edge{position:absolute;bottom:12px;left:85px;pointer-events:none;font:12px/1.4 Mono,monospace;color:#c1e9e6;text-shadow:0 0 6px #051726;background:#04111bc2;padding:4px 8px;border-radius:6px}
+#obs15 .tools15 button{min-width:34px;width:auto;padding:5px 8px}
+#obs15 #l15quiet{display:none}
+#obs15 .flag15{max-width:calc(100% - 310px)}
+#obs15 .max15 #l15quiet{display:inline-flex}
+#obs15 .max15{position:fixed;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;padding:0;z-index:2147483600}
+#obs15 .max15 .space15{position:absolute;inset:0;min-height:0}
+#obs15 .max15 .foot15{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:96%;width:max-content;gap:8px;border:1px solid #325263;border-radius:13px;background:#04111dd9;padding:6px}
+#obs15 .max15 .tip15{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:15px;margin:0;z-index:2}
+.max15 .tip15 span,.max15.quiet16 :is(.flag15,.foot15,.tip15,#l15edge,#l15legend,#l15probe),#obs15 .max15.quiet16 .tools15 button:not(#l15quiet){display:none}
+#obs15 .max15.quiet16 #l15quiet{opacity:.58}
+.max15 #l15legend,.max15 #l15edge{bottom:76px}
+.max15 #l15probe{bottom:120px}
+.max15 .tools15{top:max(12px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
+.max15 .flag15{top:max(12px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left))}
+@media(max-width:1020px){#obs15 .max15 .tip15{bottom:79px}.max15 #l15legend{bottom:122px}.max15 #l15probe{bottom:161px}}
+@media(max-width:760px){
+ #obs15 .flag15{max-width:96%;top:max(6px,env(safe-area-inset-top));left:5px}
+ #obs15 .tools15{top:calc(max(6px,env(safe-area-inset-top)) + 36px)}
+ #l15edge{font-size:10px;left:auto;right:6px;bottom:38px}
+ #obs15 .max15 .foot15{width:min(96%,410px);gap:4px}
+ #obs15 .max15 .tip15{bottom:calc(108px + env(safe-area-inset-bottom))}
+ .max15 #l15legend{bottom:calc(152px + env(safe-area-inset-bottom))}
+ .max15 #l15edge{bottom:calc(184px + env(safe-area-inset-bottom))}
+ .max15 #l15probe{bottom:calc(218px + env(safe-area-inset-bottom))}
+ #obs15 #l15tools button{padding-inline:5px}
+}
+@media(max-height:490px){
+ #obs15 .max15 #l15edge,.max15 #l15legend{display:none}
+ #obs15 .max15 .tip15{bottom:auto;top:48%;right:max(6px,env(safe-area-inset-right))}
+ #obs15 .max15 #l15probe{bottom:38%}
+ #obs15 .max15 .foot15{padding:3px}
+}
 .opGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(306px,26vw,360px);gap:16px}
 .opLeft,.opBench>*{min-width:0}
 .opGlass{border:1px solid #233e4c;border-radius:15px;background:radial-gradient(ellipse at 54% 45%,#092331,#020b15 72%);overflow:hidden}
@@ -6703,7 +6741,7 @@ const caseMap={pic:[['oscillation','Oscillation'],['twostream','Two streams'],['
 const modeSource={pair:'relax-pair',wave:'wave',charges:'boris',pic:'es-pic',em:'em-pic',em2:'em-pic-2d'}
 const srcFile={pair:'compare',wave:'wave',charges:'plane-wave',pic:'pic',em:'em-pic',em2:'em-pic-2d',swarm:'flows'}
 
-const irisTabs=id=>tabs([['iris/lens','Universe in a box'],['iris/wake','Moving wake'],['iris/coupled','Coupled 3D'],['iris/swarm','Gravity 3D'],['iris/volume','Wave · Heat · EM'],['iris/notes','Prime notes'],['iris/r13','R13 bench'],['iris/inversion','Thermal contact'],['iris','2D plasma'],['iris/swarm2','Explore 2D'],...irisModes.slice(1).map(([k,l])=>['iris/'+k,l])],id)
+const irisTabs=id=>tabs([['iris/lens','Universe in a box'],['iris/wake','Moving wake'],['iris/cascade','R16 · Vortices'],['iris/coupled','Coupled 3D'],['iris/swarm','Gravity 3D'],['iris/volume','Wave · Heat · EM'],['iris/notes','Prime notes'],['iris/r13','R13 bench'],['iris/inversion','Thermal contact'],['iris','2D plasma'],['iris/swarm2','Explore 2D'],...irisModes.slice(1).map(([k,l])=>['iris/'+k,l])],id)
 function fieldScope(canvas,engine,select){
  const swarm=!!engine,box=document.createElement('div')
  box.className='scope'
@@ -6960,6 +6998,7 @@ function wholeField(){
 
 
 function iris(tab='whole'){
+ if(tab==='cascade')return cascade16()
  if(tab==='wake')return openLab()
  if(tab==='periodic')return wakePage()
  if(tab==='lens')return lens15()
@@ -14344,6 +14383,317 @@ function lines8(ctx,c,project,contrast){
 </script>
 <script>let still4=false
 
+// Shared edge-to-edge view. Stay in the tab if native fullscreen is unavailable.
+function expandIris(frame,full,quiet,resize){
+ const state=()=>frame.classList.contains('max15')
+ function hide(v){
+  frame.classList.toggle('quiet16',v)
+  quiet.textContent=v?'Show':'Hide'
+  quiet.setAttribute('aria-label',v?'Show controls':'Hide controls')
+ }
+ function show(v){
+  frame.classList.toggle('max15',v)
+  document.body.classList.toggle('large15',v)
+  full.title=v?'Close expanded view':'Expand view'
+  full.setAttribute('aria-label',full.title)
+  full.innerHTML=icon(v?'close':'expand',17)
+  if(!v)hide(false)
+  resize()
+ }
+ function close(){
+  if(document.fullscreenElement===frame)document.exitFullscreen().catch(()=>{})
+  show(false)
+ }
+ function escape(e){if(e.key==='Escape'&&state())close()}
+ function change(){if(state()&&!document.fullscreenElement)show(false)}
+ document.addEventListener('fullscreenchange',change)
+ document.addEventListener('keydown',escape)
+ full.onclick=()=>{
+  if(state())return close()
+  show(true)
+  try{frame.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{})}catch{}
+ }
+ quiet.onclick=()=>hide(!frame.classList.contains('quiet16'))
+ return ()=>{
+  document.removeEventListener('fullscreenchange',change)
+  document.removeEventListener('keydown',escape)
+  document.body.classList.remove('large15')
+  if(document.fullscreenElement===frame)document.exitFullscreen().catch(()=>{})
+ }
+}
+
+// R16. Unforced, constant-density, periodic 3D Navier–Stokes.
+// Rotational form, Fourier projection, strict componentwise two-thirds filter.
+// The pressure projection removes the gradient from u cross curl u.
+function r16Model(config){
+ const {n,L,nu,start,seed,noise,half}=config,M=n**3,B=2*M,pi=Math.PI,scale=2*pi/L,limit=Math.floor((n-1)/3)
+ const {sin,cos,sqrt,exp,abs,min,max,floor}=Math,vec=()=>[0,1,2].map(()=>new Float64Array(B))
+ const K=vec(),q=new Float64Array(B),state=vec(),stage=vec(),vel=vec(),curl=vec(),rhs=vec(),valid=new Uint8Array(B)
+ const shells=new Float64Array(Math.round(sqrt(3)*limit)+1),rand=EngineKit.mulberry32(seed)
+ const theta=[rand()*2*pi,rand()*2*pi,rand()*2*pi]
+ const s={mode:'r16',side:L,N:1900},a=new Float64Array(s.N*12)
+ function fft(V,back){
+  for(let f of V)for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+   PM.fft(f,n,n*i+n*n*j,1,back)
+  }
+  for(let f of V)for(let i=0;i<n;i++)for(let j=0;j<n;j++)PM.fft(f,n,i+n*n*j,n,back)
+  for(let f of V)for(let i=0;i<n;i++)for(let j=0;j<n;j++)PM.fft(f,n,i+n*j,n*n,back)
+  if(back)for(let f of V)for(let j=0;j<B;j++)f[j]/=M
+ }
+ function project(V){
+  for(let i=0;i<B;i++){
+   if(!valid[i]){V[0][i]=V[1][i]=V[2][i]=0;continue}
+   let x=K[0][i],y=K[1][i],z=K[2][i],d=(x*V[0][i]+y*V[1][i]+z*V[2][i])/q[i]
+   V[0][i]-=x*d;V[1][i]-=y*d;V[2][i]-=z*d
+  }
+ }
+ for(let i=0;i<M;i++){
+  let j=2*i,h=[i%n,floor(i/n)%n,floor(i/n/n)],k=h.map(t=>t<n/2?t:t-n),sq=k.reduce((sum,m)=>sum+m*m,0)
+  valid[j]=valid[j+1]=+(sq>0&&k.every(t=>abs(t)<=limit))
+  q[j]=q[j+1]=sq*scale**2
+  for(let d=0;d<3;d++)K[d][j]=K[d][j+1]=scale*k[d]
+  let [x,y,z]=h.map(t=>L*(t/n-.5))
+  if(start==='shear')state[0][j]=sin(scale*y)
+  else if(start==='tg'){
+   state[0][j]=sin(scale*x)*cos(scale*y)*cos(scale*z)
+   state[1][j]=-cos(scale*x)*sin(scale*y)*cos(scale*z)
+  }else{
+   // Local vortices at fixed physical scale, then remove divergence.
+   let g=4*exp(-9*(x*x+(y-.19)**2+z*z)),b=4*exp(-9*((x+.11)**2+(y+.19)**2+z*z))
+   state[0][j]=-(y-.19)*g+z*b;state[1][j]=x*g;state[2][j]=-(x+.11)*b
+  }
+  for(let d=0;d<3;d++)state[d][j]+=noise*sin(2*pi*[y,z,x][d]+theta[d])*exp(-5*(x*x+y*y+z*z))
+ }
+ fft(state,false);project(state)
+ let t=0,step=0,row,base=null,loss=0,oldRate=0
+ function physical(V){
+  for(let d=0;d<3;d++){
+   vel[d].set(V[d])
+   let y=(d+1)%3,z=(d+2)%3
+   for(let i=0;i<B;i+=2){
+    curl[d][i]=K[z][i]*V[y][i+1]-K[y][i]*V[z][i+1]
+    curl[d][i+1]=K[y][i]*V[z][i]-K[z][i]*V[y][i]
+   }
+  }
+  fft(vel,true);fft(curl,true)
+ }
+ function slopes(V){
+  for(let d=0;d<3;d++){
+   const y=(d+1)%3,z=(d+2)%3
+   for(let i=0;i<B;i+=2){
+    rhs[d][i]=vel[y][i]*curl[z][i]-vel[z][i]*curl[y][i]
+    rhs[d][i+1]=0
+   }
+  }
+  fft(rhs,false);project(rhs)
+  for(let d=0;d<3;d++)for(let i=0;i<B;i++)rhs[d][i]-=nu*q[i]*V[d][i]
+ }
+ function observe(dt){
+  let E=0,Z=0,peak=0,fast=0,edge=0,band=0,div=0
+  shells.fill(0)
+  for(let i=0;i<B;i+=2){
+   let k=0,en=0,dd=0,di=0
+   for(let d=0;d<3;d++){
+    k+=vel[d][i]**2;en+=curl[d][i]**2
+    dd+=state[d][i]*K[d][i];di+=state[d][i+1]*K[d][i]
+   }
+   peak=max(peak,en);fast=max(fast,k);div+=dd*dd+di*di
+   let h=i/2,x=h%n,y=floor(h/n)%n,z=floor(h/n/n)
+   if(min(x,y,z,n-x,n-y,n-z)<=n/8)edge+=en
+   Z+=en
+   if(!valid[i])continue
+   let e=0
+   for(let d=0;d<3;d++)e+=state[d][i]**2+state[d][i+1]**2
+   e*=.5/(M*M);E+=e
+   shells[Math.round(sqrt(q[i])/scale)]+=e
+   if(max(abs(K[0][i]),abs(K[1][i]),abs(K[2][i]))>=.8*limit*scale)band+=e
+  }
+  edge=Z?100*edge/Z:0;Z/=(2*M)
+  base??=E
+  const rate=2*nu*Z
+  loss+=dt*(oldRate+rate)/2;oldRate=rate
+  row={step,t,dt,energy:E,enstrophy:Z,omega:sqrt(peak),speed:sqrt(fast),dissipation:rate,scale:Z?sqrt(E/Z):0,outer:edge,cutoff:E?100*band/E:0,divergence:sqrt(div)/M,balance:E+loss-base}
+  if(!Object.values(row).every(Number.isFinite))throw Error('Numerical failure. Reset and use a smaller step.')
+ }
+ // Passive markers sample the computed flow. They have no effect on the grid.
+ function sample(j){
+  let x=n*(a[j]/L+.5),y=n*(a[j+1]/L+.5),z=n*(a[j+2]/L+.5)
+  let X=floor(x),Y=floor(y),Z=floor(z)
+  x-=X;y-=Y;z-=Z
+  let u=0,v=0,w=0,r=0,s=0,t=0
+  for(let h=0;h<8;h++){
+   let b=((X+(h&1))&(n-1))+n*(((Y+((h>>1)&1))&(n-1))+n*((Z+(h>>2))&(n-1))),i=2*b
+   let f=(h&1?x:1-x)*(h&2?y:1-y)*(h&4?z:1-z)
+   u+=f*vel[0][i];v+=f*vel[1][i];w+=f*vel[2][i];r+=f*curl[0][i];s+=f*curl[1][i];t+=f*curl[2][i]
+  }
+  a[j+3]=u;a[j+4]=v;a[j+5]=w;a[j+7]=sqrt(r*r+s*s+t*t)
+ }
+ physical(state);observe(0)
+ for(let j=0;j<a.length;j+=12){
+  for(let d=0;d<3;d++)a[j+d]=(rand()-.5)*(start==='local'&&j%24?min(L,1.25):L)
+  sample(j)
+ }
+ function advance(){
+  const dt=min(.04,.27*L/(n*max(.001,row.speed)),.4/(nu*3*(scale*limit)**2))/(half?2:1)
+  for(let pass=0;pass<3;pass++){
+   if(pass)physical(stage)
+   slopes(pass?stage:state)
+   const weight=pass===0?1:pass===1?.25:2/3
+   for(let d=0;d<3;d++)for(let i=0;i<B;i++){
+    const y=state[d][i],z=(pass?stage[d][i]:y)+dt*rhs[d][i]
+    if(pass===2)state[d][i]=y+weight*(z-y)
+    else stage[d][i]=y+weight*(z-y)
+   }
+  }
+  t+=dt;step++;physical(state);observe(dt)
+  for(let j=0;j<a.length;j+=12){
+   for(let d=0;d<3;d++)a[j+d+8]=a[j+d]+dt*a[j+3+d]/2
+   for(let d=0;d<3;d++)a[j+d]+=dt*a[j+3+d]
+   sample(j)
+   for(let d=0;d<3;d++){
+    const v=a[j+d+8]+dt*a[j+3+d]/2
+    a[j+d]=v-L*floor(v/L+.5)
+   }
+   sample(j)
+  }
+ }
+ return {a,s,advance,shells,get row(){return row}}
+}
+
+function cascade16(){
+ const button16=(id,name,title=name)=>'<button type="button" id="c16'+id+'" title="'+title+'" aria-label="'+title+'">'+name+'</button>'
+ const fields={omega:'Peak vorticity',speed:'Peak speed',energy:'Kinetic energy',enstrophy:'Enstrophy',scale:'Gradient length',dissipation:'Viscous loss rate',outer:'Outer enstrophy %',cutoff:'Energy near cutoff %',balance:'Energy balance error',divergence:'RMS divergence'}
+ const get=id=>document.getElementById('c16'+id)
+ const number=x=>Math.abs(x)<.0001&&x?x.toExponential(2):x.toFixed(5)
+ main.innerHTML=`<div class="limit page" id="obs15">
+ <div class="lh15"><div><div class="eyebrow">Iris 3D &nbsp; / &nbsp; R16 · Unforced flow</div><h1>Vortex cascade</h1></div><a class="wklink" href="#iris/lens">← Charged field · Open space</a></div>
+ <p>Can rotation concentrate as motion loses energy? Start a flow and let go. No stirrer runs after the start. This solver repeats across its boundaries. Compare two widths to test how much that matters.</p>
+ <section id="l15layout"><div id="l15frame">
+ <div class="space15"><canvas id="l15sky" aria-label="3D flow. Drag to orbit. Use arrow keys to rotate." tabindex="0"></canvas>
+ <div class="flag15"><span id="l15status"></span><span id="l15time"></span></div>
+ <div class="tools15">${button16('fit','Fit all')+button16('out','−','Zoom out')+button16('in','+','Zoom in')}<button type="button" id="l15quiet">Hide</button>${button16('full',icon('expand',17),'Expand view')}</div>
+ <div id="l15legend"></div><div id="l15edge"></div></div>
+ <div class="foot15"><div>${button16('run','Run')+button16('step','Step')+button16('reset','Reset')}</div>
+ <div>${button16('pan','Pan')+button16('spin','Auto orbit')+button16('box','Faces')}</div></div></div>
+ <aside><div class="side15"><div id="l15options">
+ <strong>Initial conditions · restarts</strong>
+ <label class="pick15">Start<select id="c16start"><option value="local">Vortex pair</option><option value="tg">Taylor–Green</option><option value="shear">Shear check</option></select></label>
+ <label class="pick15">Width<select id="c16L"><option>2</option><option>4</option><option>8</option></select></label>
+ <label class="pick15">Grid<select id="c16n"><option value="16">16³ · fast</option><option value="32">32³ · fine</option></select></label>
+ <label class="range15"><span>Viscosity <output id="c16vis"></output></span><input type="range" min=".001" max=".05" step=".001" value=".008" id="c16nu"></label>
+ <label class="range15"><span>Initial disturbance <output id="c16mag"></output></span><input type="range" min="0" max=".15" step=".005" value=".01" id="c16noise"></label>
+ <label class="pick15">Seed <input id="c16seed" style="width:8em" type="number" min="0" max="4294967295" value="214"></label>
+ <label class="check15"><input id="c16half" type="checkbox"> Half time step</label>
+ <small id="c16dx"></small>
+ <strong>View · keeps time</strong>
+ <label class="pick15">Color by<select id="c16color"><option value="7">Vorticity</option><option value="3">Speed</option></select></label>
+ <label class="check15"><input id="c16tails" type="checkbox" checked> Tracer trails</label>
+ <label class="check15"><input id="c16slice" type="checkbox"> Thin middle slice</label>
+ </div></div></aside></section>
+ <section id="l15metrics"></section>
+ <div class="analysis15"><div><div class="trace15"><h2>Over time</h2><select id="c16metric" aria-label="Time graph">${Object.entries(fields).map(([id,title])=>'<option value="'+id+'">'+title+'</option>').join('')}</select></div><canvas id="l15trace" aria-label="Time graph"></canvas><small id="c16key"></small></div>
+ <div><div class="trace15"><h2>Energy by scale</h2></div><canvas id="l15bins" aria-label="Kinetic energy per wave number shell"></canvas><small>Large to small structures · linear energy per shell</small></div></div>
+ <div class="data15">${button16('save','History CSV')+button16('spectrum','Spectrum CSV')}</div>
+ <details class="fold15" open><summary>How to check the edges</summary><p>Use Vortex pair with width 2 and grid 16³. Repeat at width 4 and grid 32³. The spacing stays at 0.125. Compare at like times. Outer enstrophy is the share of squared rotation within one eighth of the side length of any face. The shell occupies much of the volume, so also compare with its starting value. A wider domain changes the periodic images and which waves fit.</p>
+ <p>Repeat at the same width with a finer grid and smaller steps. A large energy share near the shortest resolved waves means you need finer sampling. Zooming cannot supply missing detail. Dots are passive markers colored on a scale that updates each frame. Use the actual grid readings for comparisons.</p></details>
+ <details class="fold15"><summary>Equations, checks and limits</summary>
+ <p>In normalized units, ∂u/∂t = P(u × ω) + ν∇²u, with ω = ∇ × u. The projection P removes divergence. The periodic Fourier calculation keeps modes with each index below one third of the grid size in magnitude. Three-stage Runge–Kutta advances the velocity. Markers use interpolated velocities and a predictor and corrector.</p>
+ <p>E = ½⟨|u|²⟩. Enstrophy Z = ½⟨|ω|²⟩. The viscous loss rate is 2νZ. Balance error checks E + accumulated loss against initial E. Gradient length √(E/Z) is a global scale estimate. It does not measure an individual filament. The cutoff diagnostic counts modes at 80% or more of the retained limit in any direction.</p>
+ <p>For Shear check, turn disturbance to zero. The solution is a sine wave with energy 0.25 exp(−2ν(2π/L)²t). Check the measured error below. Seed sets perturbation phases and tracer positions. Finite grids omit smaller scales. No result here establishes or rules out infinite speed or reproduces a proposed proof.</p><p id="c16audit"></p></details>
+ <div class="mates15"><a href="#labs/72">Fluid mechanics 101</a><a href="#labs/89">Numerical analysis 101</a></div></div>`
+ const frame=$('#l15frame'),sky=$('#l15sky'),view=lensRenderer(sky),cam=view.camera
+ let cfg,sys,history,running=false,drag,pan=false,last=0,raf,failed=false,closed=false
+ Object.assign(cam,{lines:false,scalar:7,auto:true})
+ function run(v){
+  running=v&&!failed
+  get('run').textContent=running?'Pause':'Run'
+  get('run').setAttribute('aria-label',get('run').textContent)
+  $('#l15status').textContent=failed?'Stopped':running?'Live':'Paused'
+ }
+ function draw(){
+  const m=view.paint(sys)
+  if(!m)return
+  $('#l15time').textContent='t '+sys.row.t.toFixed(3)+' · '+sys.row.step+' steps'
+  $('#l15edge').textContent='Periodic · '+cfg.L+' wide'
+  $('#l15legend').innerHTML=(cam.scalar===7?'|ω| ':'Speed ')+m.lo.toFixed(3)+' <u></u> '+m.hi.toFixed(3)
+  get('fit').setAttribute('aria-pressed',cam.auto)
+ }
+ function plot(id,data,bars){
+  const el=$('#l15'+id),ctx=el.getContext('2d'),w=el.width=el.clientWidth*2,h=el.height=el.clientHeight*2
+  if(!w||!h)return
+  const lo=Math.min(0,...data),hi=Math.max(0,...data),y=v=>h-20-(h-40)*(v-lo)/(hi-lo||1)
+  ctx.font='19px Mono,monospace';ctx.fillStyle='#aeccda'
+  ctx.fillText(number(hi),4,18);ctx.fillText(number(lo),4,h-1)
+  ctx.lineWidth=3;ctx.fillStyle=ctx.strokeStyle=bars?'#ffcd82':'#72f8e2'
+  ctx.beginPath()
+  const t=history.at(-1).t-history[0].t||1
+  data.forEach((v,i)=>{
+   if(bars)ctx.fillRect(i*w/data.length,y(v),w/data.length-3,h-20-y(v))
+   else ctx.lineTo(2+(w-4)*(history[i].t-history[0].t)/t,y(v))
+  })
+  ctx.stroke()
+ }
+ function report(){
+  const r=sys.row,metric=get('metric').value
+  $('#l15metrics').innerHTML=['omega','speed','energy','outer'].map(k=>'<div><span>'+fields[k]+'</span><b>'+number(r[k])+'</b></div>').join('')
+  get('key').textContent=number(r[metric])+' · t '+history[0].t.toFixed(3)+' – '+r.t.toFixed(3)
+  plot('trace',history.map(r=>r[metric]),false);plot('bins',sys.shells.slice(1),true)
+  get('audit').textContent=cfg.start==='shear'&&!cfg.noise?'Absolute energy error '+number(Math.abs(r.energy-.25*Math.exp(-2*cfg.nu*(2*Math.PI/cfg.L)**2*r.t))):'Set Shear check and zero disturbance for the exact reference.'
+ }
+ function reset(){
+  cfg={n:+get('n').value,L:+get('L').value,nu:+get('nu').value,start:get('start').value,noise:+get('noise').value,seed:+get('seed').value>>>0,half:get('half').checked}
+  get('seed').value=cfg.seed;get('vis').value=cfg.nu;get('mag').value=cfg.noise
+  get('dx').textContent='Spacing '+cfg.L/cfg.n+' · 32³ may run slowly on phones.'
+  failed=false;run(false);sys=r16Model(cfg);view.setup(sys);cam.auto=true;history=[sys.row];draw();report()
+ }
+ function step(){
+  try{sys.advance();view.trace(sys);history.push(sys.row);if(history.length>6000)history.shift();draw()}
+  catch(e){failed=true;run(false);get('dx').textContent=e.message}
+ }
+ function tick(t){
+  if(!document.hidden){
+   if(running)step()
+   if(cam.spin){cam.yaw+=.006;draw()}
+   if(running&&t-last>160){report();last=t}
+  }
+  raf=requestAnimationFrame(tick)
+ }
+ function resize(){if(!closed&&sys){view.resize();draw();report()}}
+ const close=expandIris(frame,get('full'),$('#l15quiet'),resize),ro=new ResizeObserver(resize)
+ const zoom=k=>{cam.auto=false;cam.zoom=Math.max(.015,Math.min(6,cam.zoom*k));draw()}
+ const toggle=(id,key)=>get(id).onclick=()=>{cam[key]=!cam[key];get(id).setAttribute('aria-pressed',cam[key]);draw()}
+ toggle('box','box');toggle('spin','spin')
+ get('fit').onclick=()=>{cam.auto=true;draw()}
+ get('pan').onclick=()=>get('pan').setAttribute('aria-pressed',pan=!pan)
+ get('in').onclick=()=>zoom(1.4);get('out').onclick=()=>zoom(1/1.4)
+ get('reset').onclick=reset;get('step').onclick=()=>{run(false);if(!failed)step();report()}
+ get('run').onclick=()=>{run(!running);report()}
+ for(let key of ['n','L','seed','nu','noise','start','half'])get(key).onchange=reset
+ for(let k of ['nu','noise'])get(k).oninput=()=>get(k==='nu'?'vis':'mag').value=get(k).value
+ get('color').onchange=()=>{cam.scalar=+get('color').value;draw()}
+ get('tails').onchange=()=>{cam.tails=get('tails').checked;draw()}
+ get('slice').onchange=()=>{cam.slab=get('slice').checked;draw()}
+ get('metric').onchange=report
+ function dump(rows,name){
+  const keys=Object.keys({...cfg,...rows[0]})
+  save([keys,...rows.map(r=>Object.values({...cfg,...r}))].map(a=>a.join(',')).join('\n'),'R16_'+name+'.csv','text/csv')
+ }
+ get('save').onclick=()=>dump(history,'history')
+ get('spectrum').onclick=()=>dump(Array.from(sys.shells,(energy,i)=>({step:sys.row.step,t:sys.row.t,shell:i,kCenter:i*2*Math.PI/cfg.L,energy})),'spectrum')
+ function turn(x,y){cam.yaw+=x;cam.tilt=Math.max(-1.5,Math.min(1.5,cam.tilt-y));draw()}
+ sky.onpointerdown=e=>{sky.setPointerCapture(e.pointerId);drag=e}
+ sky.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.pointerId)return
+  let x=e.clientX-drag.clientX,y=e.clientY-drag.clientY;drag=e
+  if(pan){cam.auto=false;cam.panX+=x;cam.panY+=y;draw()}else turn(x*.008,y*.008)
+ }
+ sky.onlostpointercapture=sky.onpointercancel=sky.onpointerup=()=>drag=null
+ sky.onwheel=e=>{e.preventDefault();zoom(Math.exp(-.001*e.deltaY))}
+ sky.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();turn(.1*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),.1*((e.key==='ArrowDown')-(e.key==='ArrowUp')))}}
+ reset();resize();ro.observe(sky);ro.observe($('#l15trace'));raf=requestAnimationFrame(tick)
+ clean=()=>{closed=true;cancelAnimationFrame(raf);ro.disconnect();close()}
+}
+
 // Periodic electrostatic particle mesh: CIC deposit, discrete Poisson FFT,
 // force = derivative of the same interpolated potential. Normalized units.
 function irisPIC(n,gain,mag=0,waves=false){
@@ -14415,7 +14765,7 @@ function irisPIC(n,gain,mag=0,waves=false){
 // Project Michael • Iris observatory, normalized units, deterministic simulation.
 const Observatory=(()=>{
 const pi=Math.PI,tau=2*pi,{sqrt,exp,sin,cos,abs,min,max,floor}=Math,F=n=>new Float64Array(n),wrap=x=>x-floor(x+.5)
-const init={side:1,mode:'orbit',feedback:false,magneticFeedback:0,waveFeedback:false,coupling:.25,freezeE:false,freezeB:false,seed:214,N:3600,grid:8,planar:false,e:.53,b:5.274,pressure:1,spin:0,gravity:.9,
+const init={open:false,local:false,pair:false,outer:false,side:1,mode:'orbit',feedback:false,magneticFeedback:0,waveFeedback:false,coupling:.25,freezeE:false,freezeB:false,seed:214,N:3600,grid:8,planar:false,e:.53,b:5.274,pressure:1,spin:0,gravity:.9,
  G:.025,B:.16,beta:-1.2,exchange:.65,fuel:.07,cond:.002,cool:0,port:0,
  force:.53,width:.18,axis:2,pitch:0,kind:'Stir',on:true,center:[0,0,0],compare:false,half:false}
 const presets={orbit:{},gas:{N:2400,force:.8,width:.21},star:{N:512,on:false,force:.25,width:.14}}
@@ -14436,7 +14786,12 @@ function kernel(name,a,...p){
 // enter this term. All changes of kinetic energy are charged to external work.
 function drive(a,i,x,y,z,s,dt,rate,classic=false){
  const d=s.center,rx=x-d[0],ry=y-d[1],rz=z-d[2],rr=rx*rx+ry*ry+rz*rz
- const w=exp(-rr/(s.width*s.width))
+ let w=exp(-rr/(s.width*s.width))
+ if(s.local){
+  if(rr>=4*s.width*s.width)return 0
+  let h=max(0,sqrt(rr)/s.width-1)
+  w*=(1-h)*(1-h)*(1+2*h)
+ }
  let u,v,h
  if(s.kind==='Stir'){
   let k=9.2*s.force*w,t=s.pitch*s.width
@@ -14611,12 +14966,55 @@ function scaledPIC(s,L){
  }
  return {solve:(a,dt=0)=>mesh.solve(local(a),dt/L),capture:a=>mesh.capture(local(a)),kick:(a,dt)=>transfer(a,dt,'kick'),rotate:(a,dt)=>transfer(a,dt,'rotate')}
 }
+// Isolated softened Coulomb pairs. Accumulate opposite accelerations in one pass.
+function freePairs(s){
+ const acc=F(s.N*3),g=s.coupling/(4*pi*s.N),eps2=.03**2
+ function solve(a){
+  acc.fill(0)
+  let energy=0
+  for(let i=0,u=0;i<a.length;i+=12,u+=3){
+   for(let j=i+12,v=u+3;j<a.length;j+=12,v+=3){
+    const x=a[i]-a[j],y=a[i+1]-a[j+1],z=a[i+2]-a[j+2],r2=x*x+y*y+z*z+eps2
+    const potential=g*a[i+6]*a[j+6]/sqrt(r2),scale=potential/r2
+    energy+=potential
+    acc[u]+=scale*x;acc[u+1]+=scale*y;acc[u+2]+=scale*z
+    acc[v]-=scale*x;acc[v+1]-=scale*y;acc[v+2]-=scale*z
+   }
+  }
+  return {fieldEnergy:energy/s.N}
+ }
+ function kick(a,h){
+  for(let i=0,u=0;i<a.length;i+=12,u+=3){
+   for(let d=0;d<3;d++)a[i+3+d]+=h*acc[u+d]
+   a[i+7]=Math.hypot(acc[u],acc[u+1],acc[u+2])
+  }
+ }
+ return {solve,kick,rotate(){},capture(){}}
+}
+// Preserve eligibility only for IDs outside twice the reach in both runs at every sampled step.
+function farTest(sys,ref){
+ const {a,s}=sys,b=ref.a,out=new Uint8Array(s.N).fill(1)
+ return function sample(commit=false){
+  let farCount=0,total=0,shift=0
+  for(let i=0,k=0;i<a.length;i+=12,k++){
+   if(!out[k])continue
+   let r=0,t=0,v=0,p=0
+   for(let d=0;d<3;d++){
+    r+=(a[i+d]-s.center[d])**2;t+=(b[i+d]-s.center[d])**2
+    v+=(a[i+d+3]-b[i+d+3])**2;p+=(a[i+d]-b[i+d])**2
+   }
+   if(min(r,t)<4*s.width**2){if(commit)out[k]=0;continue}
+   farCount++;total+=v;shift+=p
+  }
+  return {farCount,farDV:farCount?sqrt(total/farCount):null,farDX:farCount?sqrt(shift/farCount):null}
+ }
+}
 function system(s,custom=null){
- const side=s.mode==='orbit'&&!s.planar?s.side||1:1,period=x=>x-side*floor(x/side+.5)
+ const side=s.mode==='orbit'&&!s.planar?s.side||1:1,period=s.open?x=>x:x=>x-side*floor(x/side+.5)
 
  const N=s.N,a=F(N*12),rnd=EngineKit.mulberry32(s.seed),star=s.mode==='star',fluid=s.mode==='gas'?gas(s):null
  const R=.24,m=star?4*R**3/pi/N:1/N,h=.04*(1024/N)**(1/3),K=2*.9*R*R/pi*s.pressure
- let t=0,step=0,Ug=0,work=0,metrics={},base=0,up=0,down=0,pm={},pic=s.mode==='orbit'&&s.feedback&&!s.planar?scaledPIC(s,side):null
+ let t=0,step=0,Ug=0,work=0,metrics={},base=0,up=0,down=0,pm={},pic=s.pair?freePairs(s):s.mode==='orbit'&&s.feedback&&!s.planar?scaledPIC(s,side):null
  function pairs(){Ug=kernel('stellar_pairs',a,m,s.gravity,K,h)}
  function orbital(dt){if(!s.freezeE&&!s.freezeB){kernel('orbit_push',a,dt,t,s.e,s.b,s.planar?0:1);return}let te=s.freezeE?0:t*.18,tb=s.freezeB?0:t*.18,d=s.planar?0:1;for(let i=0;i<a.length;i+=12){let q=a[i+6],x=(a[i]+.5)*1.15*pi,y=(a[i+1]+.5)*1.15*pi,z=a[i+2]*1.15*pi,b=.9*sin(x+tb)*cos(y)+.55*cos(2*x)*sin(y-tb*.6)+.4,bx=d*.24*sin(z+y+tb),by=d*.24*cos(z-x-tb),B=Math.hypot(b,bx,by),e=-.12*dt*s.e*(d?q:1),ex=e*cos(x)*sin(y+te*.35),ey=e*sin(x)*cos(y+te*.35),ez=d*e*.42*sin(z+te-x),u=a[i+3]+ex,v=a[i+4]+ey,w=a[i+5]+ez,c=cos(dt*q*s.b*B),h=B?sin(dt*q*s.b*B)/B:0,k=B?(1-c)*(u*bx+v*by+w*b)/(B*B):0;a[i+3]=u*c+(v*b-w*by)*h+k*bx+ex;a[i+4]=v*c+(w*bx-u*b)*h+k*by+ey;a[i+5]=w*c+(u*by-v*bx)*h+k*b+ez;a[i+11]=B*s.b;}}
  for(let i=0;i<N;i++){
@@ -14638,10 +15036,16 @@ function system(s,custom=null){
    a[j+3]=v*cos(angle);a[j+4]=v*sin(angle);a[j+5]=s.planar?0:(rnd()-.5)*.03
   }
  }
+ if(s.outer&&!custom){
+  const rng=EngineKit.mulberry32(s.seed^0x20f3e1)
+  for(let j=12;j<a.length;j+=24){
+   a[j]=3*(rng()-.5);a[j+1]=2*(rng()-.5);a[j+2]=1.4*(rng()-.5)
+  }
+ }
  if(star)pairs();else if(!fluid)orbital(0);if(pic){pm=pic.solve(a);pic.kick(a,0)}
  function measure(){
-  let positive=0,negative=0,rr=0,ke=0,internal=0,inside=0,flux=0,L=0,peak=0,sum=0
-  const [u,v,w]=s.center,r=s.width,r2=r*r,bins=new Array(32*side).fill(0)
+  let outside=0,furthest=0,positive=0,negative=0,rr=0,ke=0,internal=0,inside=0,flux=0,L=0,peak=0,sum=0
+  const [u,v,w]=s.center,r=s.width,r2=r*r,bins=new Array(s.open?160:32*side).fill(0)
   if(fluid)metrics=fluid.observe()
   for(let j=0;j<a.length;j+=12){
    if(fluid)fluid.sample(a,j)
@@ -14650,13 +15054,14 @@ function system(s,custom=null){
    if(!fluid&&!star&&Math.hypot(period(a[j+(s.axis+1)%3]-s.center[(s.axis+1)%3]),period(a[j+(s.axis+2)%3]-s.center[(s.axis+2)%3]))<.03){if(a[j+6]>0)positive++;else negative++}
    if(q<=r2)inside++
    if(q>0)flux+=(x*b+y*c+z*d)/sqrt(q)
+   if(s.open){if(max(abs(a[j]),abs(a[j+1]),abs(a[j+2]))>=.5)outside++;furthest=max(furthest,q)}
    let ix=floor(sqrt(q)*40);bins[min(ix,bins.length-1)]++
    L+=l;rr+=q;ke+=k;sum+=sqrt(k);peak=max(peak,a[j+7])
    if(star)internal+=K*m*a[j+7]
   }
   if(!fluid)metrics={energy:.5*m*ke+internal+Ug+(pm.fieldEnergy||0)+(pm.waveEnergy||0),ke:.5*m*ke,mass:m*N,pressureEnergy:internal,binding:Ug,peak}
   if(!step){base=metrics.energy}
-  Object.assign(metrics,pm,!fluid&&!star?{positive,negative,up,down,side}:{},{t,step,N,inside,share:100*inside/N,rms:sqrt(rr/N),radial:flux/N,angular:L/N,speed:sum/N,external:work,residual:metrics.energy-base-work,bins})
+  Object.assign(metrics,pm,s.open?{outside,furthest:sqrt(furthest)}:{},!fluid&&!star?{positive,negative,up,down,side}:{},{t,step,N,inside,share:100*inside/N,rms:sqrt(rr/N),radial:flux/N,angular:L/N,speed:sum/N,external:work,residual:metrics.energy-base-work,bins})
   if(!Number.isFinite(metrics.rms+metrics.energy+metrics.speed))throw Error('Non-finite state. Pause and reset with a smaller step.')
   return metrics
  }
@@ -14684,7 +15089,12 @@ function system(s,custom=null){
      if(v>.95){work+=.5*m*(.95**2-v*v);a[i+3]*=.95/v;a[i+4]*=.95/v}
     }
     const D=s.axis,U=(D+1)%3,V=(D+2)%3,z=period(a[i+D]-s.center[D])/side,dz=dt*a[i+3+D]/side;
-    for(let plane=dz>0?Math.floor(z)+1:Math.ceil(z)-1;dz&&(dz>0?plane<=z+dz:plane>=z+dz);plane+=Math.sign(dz)){
+    if(s.open){
+     if((z<0&&z+dz>=0)||(z>0&&z+dz<=0)){
+      const h=-dt*z/dz
+      if(Math.hypot(a[i+U]-s.center[U]+h*a[i+3+U],a[i+V]-s.center[V]+h*a[i+3+V])<.03){if(dz>0)up++;else down++}
+     }
+    }else for(let plane=dz>0?Math.floor(z)+1:Math.ceil(z)-1;dz&&(dz>0?plane<=z+dz:plane>=z+dz);plane+=Math.sign(dz)){
      let h=dt*(plane-z)/dz;
      if(Math.hypot(period(a[i+U]-s.center[U]+h*a[i+3+U]),period(a[i+V]-s.center[V]+h*a[i+3+V]))<.03){if(dz>0)up++;else down++}
     }
@@ -14699,7 +15109,7 @@ function system(s,custom=null){
  measure()
  return {a,s,fluid,limit,advance,measure,get row(){return metrics}}
 }
-return {system,settings,init,drive,gas}
+return {system,farTest,settings,init,drive,gas}
 })()
 
 
@@ -15715,7 +16125,7 @@ function study101(i,anchor,exercise){
 function extensions101(route,tab){
  const special=main.querySelector('#r13 .lead13,#thermal47 .lead47,#obs15 .lh15,.transferLab .pagehead')
  if(special){
-  const n=special.matches('.lead13')?120:special.matches('.lead47')?121:route==='transfer'?98:tab==='lens'?123:122
+  const n=special.matches('.lead13')?120:special.matches('.lead47')?121:route==='transfer'?98:tab==='lens'?123:tab==='cascade'?72:122
   study101(n,special)
  }else if(route==='iris'){
   const anchor=main.querySelector('.irispage .tabs,.combine .tabs')
@@ -15758,9 +16168,9 @@ function firstLesson(i,a,ask,dialog){
  for(let id of ['labX','labY'])document.getElementById(id).addEventListener('input',()=>{note.textContent='';buttons.forEach(b=>b.setAttribute('aria-pressed',false))})
 }
 
-// Fixed identities. Distances use the nearest periodic image. Shape uses continuous paths.
+// Fixed identities. Distances use direct or nearest periodic differences. Shape uses continuous paths.
 function strandTrack(sys,id,count){
- const {a,s}=sys,L=s.side,N=s.N,k=Math.min(3,N-1),wrap=x=>x-L*Math.round(x/L)
+ const {a,s}=sys,L=s.side,N=s.N,k=Math.min(3,N-1),wrap=s.open?x=>x:x=>x-L*Math.round(x/L)
  function distance(i,j){let r=0;for(let d=0;d<3;d++)r+=wrap(a[12*i+d]-a[12*j+d])**2;return r}
  const ids=Array.from({length:N},(_,i)=>i).sort((i,j)=>distance(i,id)-distance(j,id)||Number(j===id)-Number(i===id)).slice(0,count)
  const n=ids.length,rows=[],pos=ids.map(i=>[0,1,2].map(d=>a[id*12+d]+wrap(a[i*12+d]-a[id*12+d])))
@@ -15822,12 +16232,12 @@ function strandTrack(sys,id,count){
  return {ids,rows,update,id,start}
 }
 
-// Periodic friends-of-friends components. One closest directed link per member frozen at release.
+// Direct or periodic friends-of-friends components. One closest directed link per member frozen at release.
 function relaxation(sys,cfg){
  const {a,s}=sys,N=s.N,L=s.side,r=cfg.radius,R=r*r,m=Math.floor(L/r),cells=new Map()
- const wrap=d=>d-L*Math.round(d/L)
+ const wrap=s.open?d=>d:d=>d-L*Math.round(d/L)
  function d2(i,j){const k=i*12,h=j*12;return wrap(a[k]-a[h])**2+wrap(a[k+1]-a[h+1])**2+wrap(a[k+2]-a[h+2])**2}
- const key=(x,y,z)=>(x+m)%m+m*((y+m)%m+m*((z+m)%m))
+ const key=s.open?(x,y,z)=>x+","+y+","+z:(x,y,z)=>(x+m)%m+m*((y+m)%m+m*((z+m)%m))
  function components(){
   cells.clear()
   const parent=Int32Array.from({length:N},(_,i)=>i),size=new Int32Array(N).fill(1),near=new Int32Array(N).fill(-1),best=new Float64Array(N).fill(Infinity)
@@ -15903,8 +16313,8 @@ function relaxation(sys,cfg){
 // Orthographic camera. Trail vertices are saved in model space for rotation.
 function lensRenderer(canvas){
  const ctx=canvas.getContext('2d',{alpha:false}),pi=Math.PI,{abs,min,max,floor,sin,cos,sqrt}=Math
- const camera={yaw:-.21,tilt:.61,zoom:1,spin:false,lines:true,tails:true,slab:false,z:0,scalar:6,box:false}
- let half=.5,W,H,S,X,Y,Z,points=[],tails=[],tip=0,age=0,chosen=-1
+ const camera={auto:false,panX:0,panY:0,yaw:-.21,tilt:.61,zoom:1,spin:false,lines:true,tails:true,slab:false,z:0,scalar:6,box:false}
+ let x0=0,y0=0,reach=.5,half=.5,W,H,S,X,Y,Z,points=[],tails=[],tip=0,age=0,chosen=-1
  const colors=['#29b5e5','#3ce7ee','#94f8f5','#e6fffc','#fff3c5','#ffbe79','#ff8845']
  const sprite=colors.map(c=>{
   let cv=document.createElement('canvas');cv.width=cv.height=48;let g=cv.getContext('2d'),u=g.createRadialGradient(24,24,0,24,24,24)
@@ -15927,7 +16337,25 @@ function lensRenderer(canvas){
  function matrix(sys){
   let a=camera.yaw,b=camera.tilt
   X=[cos(a),sin(a),0];Y=[-sin(a)*cos(b),cos(a)*cos(b),-sin(b)];Z=[-sin(a)*sin(b),cos(a)*sin(b),cos(b)]
-  half=sys.s.side/2;S=min(W*.96,H*1.31)*camera.zoom*(sys.s.mode==='star'?1.64:1)
+  half=sys.s.side/2
+  reach=sys.s.open?1000:half
+  x0=W/2+camera.panX;y0=H/2+camera.panY
+  const base=min(W*.96,H*1.31)*(sys.s.mode==='star'?1.64:1)
+  S=base*camera.zoom
+  if(camera.auto){
+   let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity
+   const include=(x,y,z)=>{
+    let u=x*X[0]+y*X[1],v=x*Y[0]+y*Y[1]+z*Y[2]
+    left=min(left,u);right=max(right,u);top=min(top,v);bottom=max(bottom,v)
+   }
+   const data=sys.a
+   for(let i=0;i<data.length;i+=12)include(data[i],data[i+1],data[i+2])
+   if(camera.box)for(let i=0;i<8;i++)include(i&1?half:-half,i&2?half:-half,i&4?half:-half)
+   if(sys.s.on)include(...sys.s.center)
+   S=min(.94*W/max(.001,right-left),.90*H/max(.001,bottom-top),base*6)
+   camera.zoom=S/base;camera.panX=-S*(left+right)/2;camera.panY=-S*(top+bottom)/2
+   x0=W/2+camera.panX;y0=H/2+camera.panY
+  }
  }
  function pick(x,y){
   let best=Infinity;chosen=-1
@@ -15935,16 +16363,16 @@ function lensRenderer(canvas){
   return chosen
  }
  function place(x,y,z){
-  let u=(x-W/2)/S,v=(y-H/2)/S
+  let u=(x-x0)/S,v=(y-y0)/S
   if(abs(Y[1]*X[0]-Y[0]*X[1])<.055)return null
   let l=(v-z*Y[2])/cos(camera.tilt)
-  return [u*X[0]-l*X[1],u*X[1]+l*X[0],z].map(x=>max(-half,min(half,x)))
+  return [u*X[0]-l*X[1],u*X[1]+l*X[0],z].map(x=>max(-reach,min(reach,x)))
  }
  function paint(sys,mode,tag){
   const a=sys.a,s=sys.s,c=ctx,cl=camera.scalar
   if(!(W>0&&H>0))return
   matrix(sys)
-  const x0=W/2,y0=H/2
+
   c.globalCompositeOperation='source-over';c.globalAlpha=1
   let g=c.createRadialGradient(x0,y0,0,x0,y0,max(W,H)*.6)
   g.addColorStop(0,'#071e2c');g.addColorStop(.52,'#04101c');g.addColorStop(1,'#02070f');c.fillStyle=g;c.fillRect(0,0,W,H)
@@ -15956,7 +16384,7 @@ function lensRenderer(canvas){
     let v=m=>proj(...[1,2,4].map(n=>m&n?half:-half))
     path(...v(j),...v(j|k))
    }
-   if(camera.slab)for(let h of [-.04,.04]){
+   if(camera.slab&&!s.open)for(let h of [-.04,.04]){
     let z=camera.z+h;c.moveTo(...proj(-half,-half,z));for(let t of [[half,-half],[half,half],[-half,half],[-half,-half]])c.lineTo(...proj(...t,z))
    }
    c.stroke()
@@ -16000,7 +16428,7 @@ function lensRenderer(canvas){
   let links=0
   if(camera.lines){
    const r=s.mode==='star'?.055*(512/s.N)**.333:s.planar?.033:.065*(3200/s.N)**.333
-   const map=new Map(),bucket=(x,y,z)=>x+128*y+16384*z
+   const map=new Map(),bucket=(x,y,z)=>(x+8191*y+67092481*z)
    for(let p of points){
     if(!p.show)continue
     let x=p.bx=floor(p.u/r),y=p.by=floor(p.v/r),z=p.bz=floor(p.w/r)
@@ -16051,7 +16479,7 @@ function lensRenderer(canvas){
    let x=42,y=H-42;c.fillStyle=c.strokeStyle=['#ffa973','#73f5de','#79bfff'][i]
    c.beginPath();path(x,y,x+22*X[i],y+22*Y[i]);c.stroke();c.fillText('XYZ'[i],x+31*X[i],y+31*Y[i]+3)
   }
-  return {visible,links,lo,hi,chosen}
+  return {visible,links,lo,hi,chosen,span:W/S}
  }
  return {setup,paint,trace,resize,camera,pick,place,clear:()=>{chosen=-1;age=0},get selected(){return chosen}}
 }
@@ -16059,10 +16487,10 @@ function lensRenderer(canvas){
 
 function lens15(){
  const O=Observatory,{abs,min,max,sqrt,floor}=Math,small=innerWidth<720
- const presets=mode=>Object.assign(O.settings(mode),small?{N:mode==='star'?256:mode==='gas'?1300:2200}:{})
+ const presets=mode=>Object.assign(O.settings(mode),{open:mode==='orbit'},small?{N:mode==='star'?256:mode==='gas'?1300:2200}:{})
  const wasm=!!core6.orbit_push
  let s=presets(wasm?'orbit':'gas'),cam,sys,ref,custom=null,first,events=[],history=[],replay=null,frame,ended=false,running=!reduce(),speed=1,tool='orbit',section='Drive',drag=null,acc=0,last=0,drawAt=0,shown=0,dirty=true,active=true
- const q=id=>document.getElementById('l15'+id),f=(v,d=3)=>Number(v).toFixed(d),fmt=v=>v===0?'0':abs(v)<.0001||abs(v)>999?Number(v).toExponential(2):f(v,4)
+ const q=id=>document.getElementById('l15'+id),f=(v,d=3)=>Number(v).toFixed(d),fmt=v=>v==null?'—':v===0?'0':abs(v)<.0001||abs(v)>999?Number(v).toExponential(2):f(v,4)
  const btn=(id,label,extra='')=>`<button type="button" id="l15${id}" ${extra}>${label}</button>`
  const opt=(pairs,k)=>pairs.map(([v,l])=>`<option value="${v}" ${String(k)===String(v)?'selected':''}>${l}</option>`).join('')
  const modes=[['orbit','Charged field'],['gas','Plasma flow'],['star','Stellar cloud']]
@@ -16070,18 +16498,18 @@ function lens15(){
  const label=(k,v)=>`<span>${k}</span><b>${v}</b>`
  main.innerHTML=`<div class="limit page" id="obs15">
  <div class="lh15"><div><div class="eyebrow"><i></i>Iris observatory</div><h1>Universe in a box</h1></div>
- <nav aria-label="Physical model" class="segments15" id="l15modes">${modes.map(([v,l])=>btn(v,l)).join('')}<button type="button" id="l15wake" onclick="location.hash='iris/wake'">Open wake →</button></nav></div>
- <div id="l15domain"><label>Box side <select id="l15side"><option value="1">1× · Original</option><option value="2">2× · 8× volume</option><option value="4">4× · 64× volume</option></select></label>
- <span>Changing size restarts the same cloud. Larger boxes give it room to spread. Each field cell grows too.</span></div>
+ <nav aria-label="Physical model" class="segments15" id="l15modes">${modes.map(([v,l])=>btn(v,l)).join('')}<button type="button" id="l15cascade" onclick="location.hash='iris/cascade'">R16 · Vortices</button><button type="button" id="l15wake" onclick="location.hash='iris/wake'">Open wake →</button></nav></div>
+ <div id="l15domain"><label>Space <select id="l15side"><option value="0">Open · no wrap</option><option value="1">Periodic · original</option><option value="2">Periodic · 2×</option><option value="4">Periodic · 4×</option></select></label>
+ <span id="l15domainNote"></span></div>
  <section id="l15layout">
  <div id="l15frame">
  <div class="space15"><canvas id="l15sky" tabindex="0" aria-label="3D particles. Drag to rotate. Use arrow keys to orbit, plus and minus to zoom."></canvas>
  <div class="flag15"><span id="l15status"></span><span id="l15time"></span></div>
- <div class="tools15">${btn('fit','Fit box')}${btn('home',icon('reset',17),'aria-label="Reset camera" title="Reset camera"')+btn('full',icon('expand',17),'aria-label="Expand view" title="Expand view"')}</div>
- <div id="l15legend"></div><div id="l15probe" hidden></div>
+ <div class="tools15">${btn('fit','Fit all')+btn('minus','−','aria-label="Zoom out"')+btn('plus','+','aria-label="Zoom in"')+btn('quiet','Hide','aria-label="Hide controls"')}${btn('home',icon('reset',17),'aria-label="Reset camera" title="Reset camera"')+btn('full',icon('expand',17),'aria-label="Expand view" title="Expand view"')}</div>
+ <div id="l15edge"></div><div id="l15legend"></div><div id="l15probe" hidden></div>
  </div>
  <div class="foot15"><div>${btn('run','Pause','class="run15"')+btn('step','Step')+btn('restart','Reset')}<select aria-label="Playback speed" id="l15speed">${opt([[.25,'¼×'],[.5,'½×'],[1,'1×'],[2,'2×'],[4,'4×']],1)}</select></div>
- <div class="segments15" id="l15tools">${btn('rotate','Orbit')+btn('place','Interact')+btn('probeMode','Probe')}</div></div>
+ <div class="segments15" id="l15tools">${btn('rotate','Orbit')+btn('pan','Pan')+btn('place','Interact')+btn('probeMode','Probe')}</div></div>
  <div class="tip15"><span id="l15tip"></span>${btn('fast','Release drive')}</div>
  </div>
  <aside><div class="side15"><div id="l15menu">${['Drive','Physics','View'].map(t=>btn(t,t)).join('')}</div>
@@ -16090,6 +16518,14 @@ function lens15(){
  <label class="check15"><input type="checkbox" id="l15compare"> Compare with drive off</label>
  <small id="l15seednote">Changes here restart both runs.</small></div></aside>
  </section>
+ <section class="fold15" id="l15far">
+ <div class="trace15"><h2>Can the stir reach that far?</h2><small id="l15gap"></small></div>
+ <p>Start two copies of the same cloud. Keep the stir in one. Compare the same particles in both, counting only those that have stayed at least twice the reach away at every step.</p>
+ <div class="phaseRow">${btn('null','Without interaction')+btn('pairs','With electric interaction')}<span>Restarts with your seed · 500 particles · open space · local stir</span></div>
+ <p id="l15farRead"></p>
+ <details><summary>What would count as an effect?</summary>
+ <p>These presets share a wide cloud, initial velocities and imposed fields. They turn off direct stirring outside 2R. Without interaction, distant particles should follow identical paths in both copies. With interaction, changed motion nearby can alter distant trajectories. The graph reports the root mean square velocity difference by particle ID. A dash means no eligible IDs remain.</p>
+ <p>Both presets replace any imported cloud. To keep your own data, use Open space, choose the field model in Physics, enable Local drive and Compare with drive off, then load your CSV. Use zero coupling as a check. Repeat with a half step. A difference tests the chosen force law. It cannot identify the cause of a pattern from a screenshot.</p></details></section>
  <section class="fold15" id="l15phaseLab">
  <div class="trace15"><h2>What stays together?</h2><small id="l15phase">Ready</small></div>
  <p>Start from the particles on screen. Keep the drive running, release it, then bring it back. Set wind to zero to release a formation you already see.</p>
@@ -16105,7 +16541,7 @@ function lens15(){
  <p id="l15phaseResult"></p></div>
  <details><summary>How does the test work?</summary>
  <p>Durations use whole model time units. Samples are 0.2 apart. Vertical lines mark release and restart. This test keeps your particles, seed, drive and physics. The optional cut sets imposed E and B to zero during rest. Particle feedback stays as configured. Editing physics stops the schedule. Export before a reset.</p>
- <p>Groups contain at least three particles connected by distances up to the selected limit, including across periodic faces. A chain can join separate knots. Try another distance. Drawing links and trails has no effect on these counts.</p>
+ <p>Groups contain at least three particles connected by distances up to the selected limit, using direct distances in open space and nearest images in periodic space. A chain can join separate knots. Try another distance. Drawing links and trails has no effect on these counts.</p>
  <p>At release each group member records its nearest partner. Retention counts those pairs still within range. Lifetimes CSV lists each initial group’s first sample at or below half its original links during rest. A blank means the threshold was never observed. Reunions count in later samples. Recovery measures how long after restart the largest group takes to regain 90% of its release size, even if membership changes.</p>
  <p>Velocity alignment averages direction cosines from −1 to 1, skipping zero speeds. Separated pairs are original links now out of range. Amber uses one seeded shuffle of identities within each charge sign. This checks random pairing, without controlling for local density. Gaps mean no eligible measurement.</p></details></section>
  <section id="l15strand" class="fold15">
@@ -16133,11 +16569,11 @@ function lens15(){
  <input type="file" hidden id="l15file"><p id="l15filehelp"></p></details>
  <details class="fold15"><summary>Other Iris labs <span>2D reference &amp; benchmarks</span></summary>${irisTabs('iris/lens')}</details>
  <div class="mates15">${button('iris/swarm2','Original 2D field','iris','small')+button('iris/coupled','Wave lab','wave','small')+button('labs','Garage','layers','small')+button('atlas','Equation index','book','small')}</div></div>`
- const canvas=q('sky'),view=lensRenderer(canvas);cam=view.camera
+ const canvas=q('sky'),view=lensRenderer(canvas);cam=view.camera;cam.auto=!!s.open
  if(!wasm){q('star').disabled=q('orbit').disabled=true;cam.scalar=8;q('modes').insertAdjacentHTML('afterend','<small>Charged field and Stellar cloud need WebAssembly. Plasma flow and the original 2D field are available here.</small>')}
  const press=(id,v)=>q(id).setAttribute('aria-pressed',!!v)
  const click=(id,fn)=>q(id).onclick=fn
- let experiment=null,scheduled=false,internal=false
+ let remote=null,experiment=null,scheduled=false,internal=false
  const phaseLabels={largest:'Largest group',grouped:'Grouped (%)',clusters:'Group count',retained:'Original links (%)',alignment:'Velocity alignment',separated:'Separated pair alignment'}
  q('phaseMetric').innerHTML=opt(Object.entries(phaseLabels),'largest')
  function phaseReport(){
@@ -16178,7 +16614,7 @@ function lens15(){
   autoEdit({on:true});phaseStep();pause(false);phaseReport();note('Cycle started from the current state. Pause and Step work during the cycle.')
  })
  click('end',stopCycle);q('phaseMetric').onchange=phaseReport
- function meta(){const z=experiment,s=z.inputs;return {...z.cfg,seed:s.seed,N:s.N,side:s.side,start:z.start,release:z.release,restart:z.restart,initialE:z.fields.e,initialB:z.fields.b,solver:!s.feedback?'imposed':s.waveFeedback?'Maxwell':'static',drive:s.kind,force:s.force,reach:s.width,x:s.center[0],y:s.center[1],z:s.center[2],axis:s.axis,pitch:s.pitch,grid:s.grid,half:s.half,coupling:s.coupling,freezeE:s.freezeE,freezeB:s.freezeB,magneticFeedback:s.magneticFeedback}}
+ function meta(){const z=experiment,s=z.inputs;return {...z.cfg,seed:s.seed,N:s.N,side:s.side,open:s.open,local:s.local,pair:s.pair,outer:s.outer,start:z.start,release:z.release,restart:z.restart,initialE:z.fields.e,initialB:z.fields.b,solver:!s.feedback?'imposed':s.waveFeedback?'Maxwell':'static',drive:s.kind,force:s.force,reach:s.width,x:s.center[0],y:s.center[1],z:s.center[2],axis:s.axis,pitch:s.pitch,grid:s.grid,half:s.half,coupling:s.coupling,freezeE:s.freezeE,freezeB:s.freezeB,magneticFeedback:s.magneticFeedback}}
  click('phaseCsv',()=>download15(csv(experiment.rows.map(v=>({...meta(),...v}))),'cycle'))
  click('lifeCsv',()=>download15(csv(experiment.groups.map(g=>({...meta(),group:g.id,releaseSize:g.size,halfTime:g.half,observedRest:Math.min(experiment.cfg.rest,Math.max(0,experiment.rows.at(-1).elapsed-experiment.cfg.wind))}))),'lifetimes'))
  const signals={retained:'Original neighbors (%)',width:'Group width',lengthRMS:'Length along axis (RMS)',linearity:'Linearity',local:'Nearby particles',density:'Number density',spin:'Group spin',helicity:'Local helicity',deltaKE:'Kinetic change'}
@@ -16215,7 +16651,7 @@ function lens15(){
  })
  click('untag',()=>{clearGroup();if(section==='View')options()})
  q('signal').onchange=groupReport
- click('tagcsv',()=>{if(group)download15(csv(group.rows.map(r=>({...r,seed:s.seed,side:s.side,anchor:group.id+1,start:group.start,ids:group.ids.map(i=>i+1).join('|')}))),'strand')})
+ click('tagcsv',()=>{if(group)download15(csv(group.rows.map(r=>({...r,seed:s.seed,side:s.side,open:s.open,anchor:group.id+1,start:group.start,ids:group.ids.map(i=>i+1).join('|')}))),'strand')})
  function note(text=''){q('notice').textContent=text}
  function pause(v){running=!v;acc=0;last=0;status()}
  function status(){
@@ -16225,19 +16661,20 @@ function lens15(){
   q('time').textContent='t '+f(sys?.row.t||0,2)+'  /  '+(sys?.row.step||0)+' steps'
  }
  function setTool(t){
-  tool=t;press('rotate',t==='orbit');press('place',t==='place');press('probeMode',t==='probe')
+  tool=t;press('rotate',t==='orbit');press('pan',t==='pan');press('place',t==='place');press('probeMode',t==='probe')
   canvas.style.cursor=t==='orbit'?'grab':'crosshair'
-  q('tip').textContent=({orbit:'Drag to rotate · Scroll to zoom · Interact places a drive',place:'Tap or drag to pin the drive. Release drive stops it. Orbit turns the view.',probe:'Tap to follow the nearest visible particle. Orbit to turn.'})[t]
+  q('tip').textContent=({pan:'Drag the view · Zoom with + or − · Fit all follows the cloud.',orbit:'Drag to rotate · Scroll to zoom · Interact places a drive',place:'Tap or drag to pin the drive. Release drive stops it. Orbit turns the view.',probe:'Tap to follow the nearest visible particle. Orbit to turn.'})[t]
   
   dirty=true
  }
  function enter(mode){
   if(mode===s.mode&&!custom)return
   let seed=s.seed;s=presets(mode);s.seed=seed;custom=null;section='Drive';cam.scalar=sc[mode][0][0];cam.slab=false;cam.z=0
-  q('metric').value='';home();setTool('orbit');reset(true);pause(reduce())
+  q('metric').value='';home();cam.auto=!!s.open;setTool('orbit');reset(true);pause(reduce())
  }
  function measure(){
-  let row={...sys.row};delete row.bins
+  if(remote)Object.assign(sys.row,remote())
+  let row={...sys.row,open:+s.open,pair:+s.pair,local:+s.local,outer:+s.outer};delete row.bins
   Object.assign(row,{drive:+(s.on&&s.force>0),force:s.force,width:s.width,source_x:s.center[0],source_y:s.center[1],source_z:s.center[2]})
   if(ref)for(let [k,v] of Object.entries(ref.row))if(k!=='bins')row['free_'+k]=v
   if(history.at(-1)?.step===row.step)history.pop()
@@ -16246,7 +16683,7 @@ function lens15(){
  function reset(notice=false,keep=false){
   if(scheduled&&experiment.cut&&sys.s===s)Object.assign(s,experiment.fields)
   scheduled=false;experiment=null;q("phaseLab").hidden=s.mode!=="orbit"||s.planar;phaseReport();clearGroup();q("strand").hidden=s.mode!=="orbit"||s.planar;replay=null;acc=0;last=0;history=[];events=[];first=structuredClone(s)
-  sys=O.system(s,custom);ref=s.compare?O.system(s,custom):null;view.setup(sys);measure()
+  sys=O.system(s,custom);ref=s.compare?O.system(s,custom):null;remote=ref&&s.open?O.farTest(sys,ref):null;view.setup(sys);measure()
   if(notice)note()
   if(!keep)sync();dirty=true;status();if(!running)report()
  }
@@ -16294,7 +16731,7 @@ function lens15(){
   if(section==='Drive'){
    html=`<div class="segments15">${['Stir','Pull','Push'].map(t=>btn(t,t)).join('')}</div>`+
    slider('force','Strength',0,1.5,.01)+slider('width','Reach',.06,.38,.01)+
-   (s.planar?'':slider('depth','Source depth',-s.side/2,s.side/2,.01,s.center[2],v=>edit({center:[...s.center.slice(0,2),v]})))+
+   (s.planar?'':slider('depth','Source depth',s.open?-4:-s.side/2,s.open?4:s.side/2,.01,s.center[2],v=>edit({center:[...s.center.slice(0,2),v]})))+
    (!s.planar&&s.kind==='Stir'?select('axis','Spin axis',[[0,'X'],[1,'Y'],[2,'Z']],s.axis,v=>edit({axis:+v}))+slider('pitch','Axial flow',-.6,.6,.01):'')+
    `<div class="controls15">${btn('pin','Pin drive')+btn('center','Center')}</div><small id="l15at"></small><small>${s.kind==='Stir'?'Stir turns particles around the axis.':'The drive aims '+(s.kind==='Pull'?'toward':'away from')+' the source.'} The drive stays put when you lift your hand.</small>`
    hooks.push(()=>{for(let k of ['Stir','Pull','Push']){press(k,s.kind===k);click(k,()=>{edit({kind:k});options()})}
@@ -16306,12 +16743,21 @@ function lens15(){
     gas?slider('exchange','Level exchange',0,2,.01)+slider('cond','Heat conduction',0,.01,.001)+slider('fuel','Reaction rate',0,.3,.01)+slider('cool','Cooling',0,.1,.001)+slider('port','Gas replacement',0,5,.1):
     `<small>Gravity pulls inward. Pressure resists compression. Halve pressure support and compare the cloud radius at the same time.</small>`
    html+='<div class="break15">Initial conditions · restarts</div>'
-   if(orbit&&!s.planar)html=select('solver','Field model',[[0,'Imposed only'],[1,'Static feedback'],[2,'Live Maxwell']],!s.feedback?0:s.waveFeedback?2:1,v=>{s.waveFeedback=v==='2';restart('feedback',v!=='0')})+
-   '<small>Switching models restarts the same seed. Live Maxwell lets moving charges change the fields that steer them. Set both imposed strengths to zero and release the drive to isolate that exchange.</small>'+html+
+   if(orbit&&!s.planar)html=select('solver','Field model',[[0,'Imposed only'],[3,'Open · electric pairs'],[1,'Periodic · static'],[2,'Periodic · Maxwell']],s.pair?3:!s.feedback?0:s.waveFeedback?2:1,v=>{
+    if((v==='1'||v==='2')&&s.open){
+     if(!inside(1)){note('Choose a periodic size that fits the imported cloud.');options();return}
+     boundary(1)
+    }
+    if(v==='3')boundary(0)
+    s.waveFeedback=v==='2';s.pair=v==='3';restart('feedback',v==='1'||v==='2')
+   })+
+   '<small>Choosing a field model restarts the run. Open pairs use all charges. Grid solvers wrap across opposite faces.</small>'+html+
    (s.feedback?initial('coupling','Field coupling',0,1,.01)+(s.waveFeedback?'':initial('magneticFeedback','Static magnetic coupling',0,1,.01))+select('picGrid','Field grid',[[8,'8³'],[16,'16³']],s.grid,v=>restart('grid',+v)):'')+
+   (s.pair?initial('coupling','Pair coupling',0,1,.01)+'<small>All pairs cost more to compute. Try 500 particles first.</small>':'')+
+   (s.open?check('local','Local drive · zero beyond 2R',s.local,v=>restart('local',v))+(custom?'':check('outer','Spread half the starting cloud',s.outer,v=>{cam.auto=true;restart('outer',v)})):'')+
    check('freezeE','Hold electric pattern at start',s.freezeE,v=>edit({freezeE:v}))+check('freezeB','Hold magnetic pattern at start',s.freezeB,v=>edit({freezeB:v}))+
    '<small>Check the axis in Over time. Count each sign inside a thin tube, then compare crossings in both directions. Turn off trails to see what stays.</small>'
-   if(orbit)html+=check('planar','Flat 2D reference',s.planar,v=>{custom=null;s.side=1;s.planar=v;s.axis=2;s.pitch=0;s.center=[0,0,0];home();if(v)cam.yaw=cam.tilt=0;restart('planar',v)})
+   if(orbit)html+=check('planar','Flat 2D reference',s.planar,v=>{custom=null;boundary(1);s.planar=v;s.axis=2;s.pitch=0;s.center=[0,0,0];home();if(v)cam.yaw=cam.tilt=0;restart('planar',v)})
    if(star)html+=initial('gravity','Gravity',0,1.5,.01)+initial('pressure','Pressure support',0,1.8,.01)+(custom?'':initial('spin','Initial spin',-2,2,.01))
    if(gas)html+=initial('G','Gravity',0,1,.005)+initial('B','Magnetic field',0,1,.01)+initial('beta','Inverse temperature',-2,2,.1)+
     select('gridSize','Cells per axis',[[8,'8³'],[16,'16³']],s.grid,v=>restart('grid',+v))
@@ -16319,42 +16765,44 @@ function lens15(){
    html+=check('half','Half time step',s.half,v=>restart('half',v))+'<small>'+customNote+(gas?'Negative values invert five bounded levels. Gas temperature stays positive.':'Compare the same model time at both step sizes.')+'</small>'
   }else{
    const set=(k,v)=>{cam[k]=v;dirty=true}
-   html=select('scalar','Color by',sc[s.mode].filter(([k])=>k!==7||!orbit||s.feedback&&!s.planar),cam.scalar,v=>set('scalar',+v))+
-    slider('zoom','Magnification',.1,4,.01,cam.zoom,v=>set('zoom',v))+
-    [['spin','Auto orbit'],['tails','Motion trails'],['lines','Nearby links'],['box','Unit cube'],['slab','Thin XY slice']].map(([k,l])=>check('v'+k,l,cam[k],v=>{set(k,v);if(k==='slab')options()})).join('')+
-    (cam.slab?slider('plane','Slice depth',-s.side/2,s.side/2,.01,cam.z,v=>set('z',v)):'')+'<small>Links join nearby points in space. They exert no force. A slice shows points within 0.04 of its depth.</small>'
+   html=select('scalar','Color by',sc[s.mode].filter(([k])=>k!==7||!orbit||(s.feedback||s.pair)&&!s.planar),cam.scalar,v=>set('scalar',+v))+
+    slider('zoom','Magnification',.01,6,.01,cam.zoom,v=>zoom(v))+
+    [['spin','Auto orbit'],['tails','Motion trails'],['lines','Nearby links'],['box',s.open?'Original footprint · reference only':'Show boundaries'],['slab','Thin XY slice']].map(([k,l])=>check('v'+k,l,cam[k],v=>{set(k,v);if(k==='slab')options()})).join('')+
+    (cam.slab?slider('plane','Slice depth',s.open?-8:-s.side/2,s.open?8:s.side/2,.01,cam.z,v=>set('z',v)):'')+'<small>Links join nearby points in space. They exert no force. A slice shows points within 0.04 of its depth.</small>'
   }
   q('options').innerHTML=html;hooks.forEach(h=>h())
  }
 
- const fields={continuityError:"CIC path charge continuity residual",waveEnergy:"Self magnetic energy",gauss:"Gauss law error",divWaveB:"Magnetic divergence",magneticEnergy:'Self magnetic diagnostic energy',divSelfB:'Self magnetic divergence',positive:'Positive in tube',negative:'Negative in tube',up:'Crossings along axis',down:'Crossings against axis',fieldEnergy:'Self electric energy',poissonError:'Poisson residual',netCharge:'Particle net charge',share:'Inside reach (%)',rms:'RMS radius',radial:'Radial speed',angular:'Spin per unit mass',speed:'Mean speed',energy:'Total energy',residual:'Energy residual',ke:'Kinetic energy',peak:'Peak density',helicity:'Kinetic helicity',level:'Mean level',mass:'Mass',temp:'Gas temperature',vorticity:'Mean curl magnitude',divB:'Magnetic divergence',projection:'Projection heating',external:'Net external energy',binding:'Gravity energy',pressureEnergy:'Internal energy'}
+ const fields={outside:'Outside original cube',furthest:'Farthest radius',farCount:'Distant IDs',farDV:'Distant Δ velocity',farDX:'Distant Δ position',continuityError:"CIC path charge continuity residual",waveEnergy:"Self magnetic energy",gauss:"Gauss law error",divWaveB:"Magnetic divergence",magneticEnergy:'Self magnetic diagnostic energy',divSelfB:'Self magnetic divergence',positive:'Positive in tube',negative:'Negative in tube',up:'Crossings along axis',down:'Crossings against axis',fieldEnergy:'Self electric energy',poissonError:'Poisson residual',netCharge:'Particle net charge',share:'Inside reach (%)',rms:'RMS radius',radial:'Radial speed',angular:'Spin per unit mass',speed:'Mean speed',energy:'Total energy',residual:'Energy residual',ke:'Kinetic energy',peak:'Peak density',helicity:'Kinetic helicity',level:'Mean level',mass:'Mass',temp:'Gas temperature',vorticity:'Mean curl magnitude',divB:'Magnetic divergence',projection:'Projection heating',external:'Net external energy',binding:'Gravity energy',pressureEnergy:'Internal energy'}
  const explain={
  orbit:`<p>The original Iris swirl lives here in depth. Each dot responds to an imposed electric and magnetic field. The dots share a driver. Static feedback recalculates the electric field from charge and optionally a magnetic field from current. Live Maxwell starts from the same electric solution and zero self magnetic field. Each step advances both fields using the particle paths on a periodic staggered grid with a neutralizing background and normalized wave speed 1. The particles are nonrelativistic. Speeds above 1 exceed the model’s physical range. Gauss law error checks whether electric flux agrees with charge. Magnetic divergence checks for spurious sources. A small error in either does not guarantee accurate energy.</p>
  <p>The tube follows the selected spin axis through the drive center, radius 0.03. Counts include the entire tube. Crossings accumulate through its central disk in either direction, including repeat visits. Moving the source or axis changes where future passages count. Hold both steady for comparisons. A bright ring can still form. To test it, turn off links and trails, release the drive and compare the radial counts.</p>
- <p>For unit mass and q = ±1 we integrate dv/dt = q(E + v × B) with two electric half impulses around a speed-preserving magnetic rotation. The imposed fields are illustrative, with periodic particle wrap at the cube faces. They are not a self-consistent Maxwell solution. Initial positions form a diffuse, thin cloud. Flat mode starts uniform and restores the 04.7 common electric push, speed limit and magnetic sign rule in a unit square. Use E = 0.53, B = 5.274 and strength 0.53 for the reference. The original canvas has its own aspect ratio, pointer flicks and timing.</p>`,
+ <p>For unit mass and q = ±1 we integrate dv/dt = q(E + v × B) with two electric half impulses around a speed-preserving magnetic rotation. The imposed fields are illustrative, and extend through space. Open particles travel freely beyond the starting cloud. Periodic choices wrap at the faces. They are not a self-consistent Maxwell solution. Initial positions form a diffuse, thin cloud. Flat mode starts uniform and restores the 04.7 common electric push, speed limit and magnetic sign rule in a unit square. Use E = 0.53, B = 5.274 and strength 0.53 for the reference. The original canvas has its own aspect ratio, pointer flicks and timing.</p>`,
  gas:`<p>Dots trace the velocity of a compressible gas. Density belongs to the grid. Concentrated dots alone cannot establish compression. Color by density or vorticity to distinguish crowding from local rotation. Switch the drive off to watch the disturbance fade.</p>
  <p>R14 uses periodic finite volumes with Rusanov flux, γ = 5/3, p = ρT, mean-subtracted Poisson gravity, Fourier projection of the magnetic field and a Courant-limited step. Grid cells track mass, momentum, total fluid energy, magnetic field and fuel. Heat diffusion, a generic fuel reaction, cooling and equal-mass replacement exchange energy. Five fixed levels relax toward local Gibbs weights. Only their mean is needed for the energy transfer. A change Δu in the mean takes 0.02Δu from the gas. The initial inverse temperature applies to these levels only.</p>
  <p>The ledger includes chemical, level and gravitational energy. External work includes the drive, port and cooling. The projection returns lost magnetic energy to heat. H = ⟨v · curl v⟩ measures mean alignment with local rotation. Tracers use trilinear velocity interpolation and a first-order step. This small grid damps fine structures quickly. Test 16³ and compare at equal model time.</p>`,
  star:`<p>Each point carries the same share of a fixed mass. A three-dimensional gas cloud starts with the index-one Lane–Emden density profile. Its radius can shrink or grow depending on gravity, pressure and spin. Turn gravity off to test expansion. The boundaries are open. Zoom out to follow escaping particles.</p>
  <p>R14 uses smoothed particle hydrodynamics with pressure P = Kρ², K = 2(0.9)R² × support / π and initial R = 0.24. Equal and opposite pairs combine cubic-spline pressure with softened Newtonian gravity. Leapfrog advances the positions. The smoothing length is fixed for each count. The browser uses seeded, paired radial samples. Compare several particle counts and time steps. This model omits fusion, radiation, magnetic stress and shock heating.</p>`}
  function sync(){
-  if(s.mode==='orbit'&&(!s.feedback||s.planar)&&cam.scalar===7)cam.scalar=6
+  if(!sc[s.mode].some(([k])=>k===cam.scalar)||(s.mode==='orbit'&&(!(s.feedback||s.pair)||s.planar)&&cam.scalar===7))cam.scalar=6
   for(let [k] of modes)press(k,s.mode===k)
-  q('side').value=s.side;q('domain').hidden=s.mode!=='orbit'||s.planar;q('fit').hidden=s.mode!=='orbit'||s.planar
-  q('outer').textContent='last bin includes overflow'
+q('far').hidden=s.mode!=='orbit'||s.planar
+  q('domainNote').textContent=s.open?'Particles keep traveling off screen. Fit all follows them. Changing space restarts the run.':'Opposite faces connect. Changing space restarts the cloud. Larger volumes use coarser field cells at the same grid count.'
+  q('side').value=s.open?0:s.side;q('domain').hidden=s.mode!=='orbit'||s.planar;q('fit').hidden=false
+  q('outer').textContent=s.open?'last bin includes radii ≥ 3.975':'last bin includes overflow'
   q('seed').value=s.seed;q('compare').checked=s.compare
   q('seed').disabled=q('random').disabled=!!custom&&s.mode!=='gas'
   q('seednote').textContent=custom?'Imported particles · '+s.N+' rows. '+(s.mode==='gas'?'Seed resets the gas.':'Seed replaced by data.'):'Seed and comparison changes restart the model.'
   q('grid').hidden=s.mode!=='gas';q('test').hidden=s.mode!=='orbit';q('tubeBox').hidden=s.mode!=='orbit'||s.planar
-  q('filehelp').textContent='Save run records the initial state and changes by step. Replay stops at the saved step. Measurements retain up to 12,000 recent steps. For particle imports use a CSV headed x,y,z,vx,vy,vz,q with '+(s.mode==='star'?'an even count from 2 to 2,048. Positions and velocities must be within ±10.':'2 to 6,000 points. Positions must be inside the chosen box, including its lower boundary and excluding its upper boundary. Speed components are limited to ±10.')+(s.mode==='gas'?' Only tracer positions are used.':s.mode==='orbit'?' Use q = 1 or −1.':' Charge is ignored.') 
+  q('filehelp').textContent='Save run records the initial state and changes by step. Replay stops at the saved step. Measurements retain up to 12,000 recent steps. For particle imports use a CSV headed x,y,z,vx,vy,vz,q with '+(s.mode==='star'?'an even count from 2 to 2,048. Positions and velocities must be within ±10.':s.open?'2 to 6,000 points. Positions within ±1,000,000 and velocity components within ±10.':'2 to 6,000 points. Positions must be inside the chosen box, including its lower boundary and excluding its upper boundary. Speed components are limited to ±10.')+(s.mode==='gas'?' Only tracer positions are used.':s.mode==='orbit'?' Use q = 1 or −1.':' Charge is ignored.') 
   const choices=Object.entries(fields).filter(([k])=>k in sys.row&&!(s.mode==='orbit'&&['mass','binding','pressureEnergy','peak'].includes(k)))
   const m=q('metric');m.innerHTML=opt(choices,choices.some(([k])=>k===m.value)?m.value:s.mode==='gas'?'vorticity':s.mode==='star'?'rms':'share')
-  q('math').innerHTML=explain[s.mode]+`<p>Work in progress. All units are normalized. The cross marks the source. Stir aims toward v* = 9.2 F exp(−r²/R²) (axis × displacement + axial flow × R × axis). Pull and push aim radially. The velocity relaxes toward the target. Reach R is a scale, with influence extending beyond it. Release turns off this drive only.</p>
+  q('math').innerHTML=(s.open?'<p>Open space has no wrap, reflecting wall, replacements or hidden copies. The optional reference cube marks the original unit volume. Electric pairs sum g qᵢqⱼ (xᵢ − xⱼ) / [4πN (r² + 0.03²)³ᐟ²] over other particles. The energy term is pair potential. This approximation is instantaneous, with no propagating self field or radiation. Local drive tapers the target smoothly from R to 2R. Ordinary stirring has a Gaussian tail.</p>':'')+explain[s.mode]+`<p>Work in progress. All units are normalized. The cross marks the source. Stir aims toward v* = 9.2 F exp(−r²/R²) (axis × displacement + axial flow × R × axis). Pull and push aim radially. The velocity relaxes toward the target. Reach R is a scale, with influence extending beyond it. Release turns off this drive only.</p>
   <p>Inside reach counts ${s.mode==='gas'?'tracers':'particles'} within R of the source. Radius is the root mean square of their distances. Positive radial speed means outward motion on average. Spin is mean (r × v) along the selected axis. These use direct distances in the displayed volume. Moving the source changes the reference. Shell counts have no volume correction. A flat distribution can have higher counts in larger shells.</p>
   <p>Comparison runs use identical starting conditions, time steps and background settings. Only the external pointer drive is removed from the second run. Colors other than charge scale from the current minimum to maximum. Energy residual is the change in modeled energy less external transfers. ${s.mode==='orbit'?'Imposed-field and drive work are tallied from kinetic changes. With electrostatic feedback enabled, residual also measures integration error in particle plus self-field energy.':''}</p>`
   options();setTool(tool);pin()
  }
- function home(){cam.tilt=s.planar?0:.61;cam.yaw=s.planar?0:-.21;cam.zoom=1;cam.spin=false;dirty=true;if(section==='View')options()}
+ function home(){cam.auto=false;cam.panX=cam.panY=0;cam.tilt=s.planar?0:.61;cam.yaw=s.planar?0:-.21;cam.zoom=1;cam.spin=false;dirty=true;if(section==='View')options()}
  function chart(id,data,control,bar,marks=[]){
   const elem=q(id),w=elem.clientWidth,h=elem.clientHeight,ctx=elem.getContext('2d')
   if(!w||!h)return
@@ -16384,15 +16832,20 @@ function lens15(){
   if('gauss' in a)keys=['positive','negative','gauss','residual']
   q('metrics').innerHTML=keys.map(k=>`<div>${label(fields[k],k==='share'?f(a[k],1)+'%':fmt(a[k]))}${b?'<small>Off  '+fmt(b[k])+'</small>':''}</div>`).join('')
   let rows=history.slice(-Number(q('window').value))
-  chart('trace',rows.map(r=>r[metric]),b?rows.map(r=>r['free_'+metric]):null,false)
+  const paired=metric.startsWith('far')
+  q('gap').textContent=remote?a.farCount+' distant · Δv '+fmt(a.farDV):''
+  q('farRead').textContent=remote?((s.local?'Local drive. ':'Gaussian drive also acts directly beyond 2R. ')+(s.pair?'Electric pairs enabled. ':'Only imposed fields. ')+a.outside+' outside the original cube.'):'Choose a comparison above or set up your own in Physics.'
+  chart('trace',rows.map(r=>r[metric]),b&&!paired?rows.map(r=>r['free_'+metric]):null,false)
   chart('bins',a.bins,b?.bins,true)
   q('n').textContent=a.bins.reduce((x,y)=>x+y,0)+(s.mode==='gas'?' tracers':' particles')
-  q('key').innerHTML=`<span>Current ${fmt(a[metric])}</span> ${b?'<em>Drive off '+fmt(b[metric])+'</em> ':''}· Steps ${rows[0].step}–${a.step}`
+  q('key').innerHTML=`<span>Current ${fmt(a[metric])}</span> ${b&&!paired?'<em>Drive off '+fmt(b[metric])+'</em> ':''}· Steps ${rows[0].step}–${a.step}`
   if(q('science').open)q('live').innerHTML=Object.keys(fields).filter(k=>k in a&&!(s.mode==='orbit'&&['mass','binding','pressureEnergy','peak'].includes(k))).map(k=>'<div>'+label(fields[k],fmt(a[k]))+'</div>').join('')
  }
  function draw(){
-  q('fit').textContent=cam.zoom<=.43/s.side?'Close up':'Fit box'
+  q('fit').textContent=cam.auto?'Close up':'Fit all'
+  press('fit',cam.auto)
   let m=view.paint(sys,tool,group);if(!m)return
+  q('edge').textContent=(s.open?'Open · '+sys.row.outside+' past 1×':s.mode==='star'?'Isolated':'Periodic · '+s.side+'×')+' · '+m.visible+'/'+s.N+' in view'+(remote?' · Δv '+fmt(sys.row.farDV):'')
   let a=sys.a,i=m.chosen*12,k=cam.scalar,el=q('probe')
   el.hidden=i<0
   if(i>=0)el.textContent='ID '+(m.chosen+1)+'   xyz '+[a[i],a[i+1],a[i+2]].map(v=>f(v,2)).join('  ')+'   speed '+f(Math.hypot(a[i+3],a[i+4],a[i+5]))+(s.mode==='gas'||s.mode==='star'?'   ρ '+f(a[i+7]):'   q '+a[i+6])
@@ -16401,6 +16854,7 @@ function lens15(){
  }
  function advance(){
   let dt=min(sys.limit(),ref?ref.limit():Infinity)
+  if(remote)remote(true)
   sys.advance(dt,s.on);group?.update();ref?.advance(dt,false);phaseStep()
   if(replay){
    let entry=replay.events[replay.cursor]
@@ -16438,11 +16892,12 @@ function lens15(){
  }
 
  function checkRows(rows,p){
-  if(!Array.isArray(rows)||rows.length!==p.N||rows.some(r=>!Array.isArray(r)||r.length!==7||r.some((x,i)=>!Number.isFinite(x)||abs(x)>10||i<3&&p.mode!=='star'&&(x< -p.side/2||x>=p.side/2))||p.mode==='orbit'&&(abs(r[6])!==1||p.planar&&(r[2]!==0||r[5]!==0))))throw Error('Check the particle coordinates, q and selected model. Flat mode requires zero z and vz.')
+  if(!Array.isArray(rows)||rows.length!==p.N||rows.some(r=>!Array.isArray(r)||r.length!==7||r.some((x,i)=>!Number.isFinite(x)||abs(x)>(p.open&&i<3?1e6:10)||i<3&&!p.open&&p.mode!=='star'&&(x< -p.side/2||x>=p.side/2))||p.mode==='orbit'&&(abs(r[6])!==1||p.planar&&(r[2]!==0||r[5]!==0))))throw Error('Check the particle coordinates, q and selected model. Flat mode requires zero z and vz.')
  }
  const bounds={magneticFeedback:[0,1],coupling:[0,1],N:[2,6000],seed:[0,4294967295],width:[.06,.38],force:[0,1.5],axis:[0,2],pitch:[-.6,.6],e:[0,1.5],b:[0,10],pressure:[0,1.8],spin:[-2,2],gravity:[0,1.5],G:[0,1],B:[0,1],beta:[-2,2],exchange:[0,2],fuel:[0,.3],cond:[0,.01],cool:[0,.1],port:[0,5]}
- function checkParams(p,full,L=p.side){
-  if(full&&(![1,2,4].includes(L)||L!==1&&(p.mode!=='orbit'||p.planar)))throw Error('Invalid box size.')
+ function checkParams(p,full,L=p.open?2000:p.side){
+  if(full&&((p.open&&(p.mode!=='orbit'||p.planar||p.feedback||p.side!==1))||!p.open&&(p.local||p.pair||p.outer)))throw Error('Incompatible boundary and field settings.')
+  if(full&&(![1,2,4].includes(p.side)||p.side!==1&&(p.mode!=='orbit'||p.planar)))throw Error('Invalid box size.')
   if(!p||Object.getPrototypeOf(p)!==Object.prototype)throw Error('Invalid settings.')
   if(full&&Object.keys(p).length!==Object.keys(O.init).length)throw Error('Incomplete settings.')
   for(let [k,v] of Object.entries(p)){
@@ -16462,20 +16917,20 @@ function lens15(){
  function play(data){
   if(data.version==='Iris15.1'&&data.initial?.feedback&&data.initial.waveFeedback)throw Error('This wave replay uses the earlier Path Current solver. Open it in the original build.')
   if(!['Iris15.1','Iris15.2','Iris15.3'].includes(data.version)||!Number.isSafeInteger(data.steps)||data.steps<0||!Array.isArray(data.events))throw Error('Choose an Iris run JSON file.')
-  data.initial={side:1,waveFeedback:false,magneticFeedback:0,feedback:false,coupling:.25,freezeE:false,freezeB:false,...data.initial};checkParams(data.initial,true)
+  data.initial={open:false,pair:false,outer:false,local:false,side:1,waveFeedback:false,magneticFeedback:0,feedback:false,coupling:.25,freezeE:false,freezeB:false,...data.initial};checkParams(data.initial,true,data.initial.open?2000:data.initial.side)
   if(!wasm&&data.initial.mode!=='gas')throw Error('This saved run requires WebAssembly.')
   if(data.initial.planar&&(data.initial.axis!==2||data.initial.pitch||data.initial.center[2]))throw Error('Invalid flat initial conditions.')
   if(data.custom!==null)checkRows(data.custom,data.initial)
   let last=-1
   for(let e of data.events){
    if(!Number.isSafeInteger(e.at)||e.at<0||e.at<=last||e.at>data.steps)throw Error('Invalid change history.')
-   last=e.at;checkParams(e.set,false,data.initial.side)
+   last=e.at;checkParams(e.set,false,data.initial.open?2000:data.initial.side)
    if(data.initial.planar&&((e.set.axis??2)!==2||e.set.pitch||e.set.center?.[2]))throw Error('The change moves outside the flat plane.')
   }
   let modeChanged=data.initial.mode!==s.mode
   s=structuredClone(data.initial);custom=data.custom
   if(modeChanged){q('metric').value='';cam.slab=false;cam.scalar=sc[s.mode][0][0];home()}
-  const resized=sys.s.side!==s.side;reset(true);if(resized&&s.mode==='orbit')fit();replay={steps:data.steps,events:data.events,cursor:0}
+  const resized=sys.s.side!==s.side||sys.s.open!==s.open;if(resized)cam.box=false;reset(true);if(resized&&s.mode==='orbit')fit();replay={steps:data.steps,events:data.events,cursor:0}
   if(data.events[0]?.at===0){editRecorded(data.events[0]);replay.cursor++;measure()}
   if(data.steps)pause(false);else finish()
  }
@@ -16502,24 +16957,34 @@ function lens15(){
  }
  for(let [k] of modes)click(k,()=>enter(k))
  for(let k of ['Drive','Physics','View'])click(k,()=>{section=k;options()})
- for(let [k,t] of [['rotate','orbit'],['place','place'],['probeMode','probe']])click(k,()=>{if(t==='place'&&section!=='Drive'){section='Drive';options()}setTool(t)})
+ for(let [k,t] of [['pan','pan'],['rotate','orbit'],['place','place'],['probeMode','probe']])click(k,()=>{if(t==='place'&&section!=='Drive'){section='Drive';options()}setTool(t)})
  click('run',()=>{pause(running);if(!running){draw();report()}})
  click('step',()=>{pause(true);try{advance();draw();report()}catch(e){note(e.message)}})
  click('restart',()=>{pause(true);reset(true);note('At step zero with the selected settings. Play to continue.')})
  click('home',home);click('fast',togglePin)
- function expand(v){q('frame').classList.toggle('max15',v);q('full').setAttribute('aria-label',v?'Close expanded view':'Expand view');q('full').title=v?'Close expanded view':'Expand view';q('full').innerHTML=icon(v?'close':'expand',17);document.body.classList.toggle('large15',v);dirty=true;resize()}
- click('full',()=>expand(!q('frame').classList.contains('max15')))
- function escape(e){if(e.key==='Escape'&&q('frame')?.classList.contains('max15'))expand(false)}
- document.addEventListener('keydown',escape)
+ const closeView=expandIris(q('frame'),q('full'),q('quiet'),resize)
  q('speed').onchange=e=>{speed=+e.target.value}
  q('window').onchange=report
- function fit(){cam.box=true;zoom(.42/s.side);if(section==='View')options()}
- click('fit',()=>{if(cam.zoom<=.43/s.side)zoom(1);else fit()})
+ function fit(){cam.auto=true;dirty=true;if(section==='View')options()}
+ click('fit',()=>{if(cam.auto){cam.panX=cam.panY=0;zoom(1)}else fit()})
+ click('plus',()=>zoom(cam.zoom*1.4));click('minus',()=>zoom(cam.zoom/1.4))
+ function inside(L){return !custom||!custom.some(r=>r.slice(0,3).some(x=>x< -L/2||x>=L/2))}
+ function boundary(L){
+  s.open=!L;s.side=L||1;cam.box=!!L;cam.z=0
+  if(L){s.pair=s.local=s.outer=false;s.center=s.center.map(x=>max(-L/2,min(L/2,x)))}
+  else s.feedback=s.waveFeedback=false
+ }
  q('side').onchange=e=>{
   const L=+e.target.value
-  if(custom&&custom.some(r=>r.slice(0,3).some(x=>x< -L/2||x>=L/2))){q('side').value=s.side;note('Some imported particles would be outside this box. Choose a larger size or reset the model.');return}
-  s.side=L;s.center=s.center.map(x=>max(-L/2,min(L/2,x)));cam.z=0;reset();fit();note('Restarted in a '+L+'× box. Use Close up to return to the core.')
+  if(L&&!inside(L)){q('side').value=s.open?0:s.side;note('The imported cloud needs a larger space.');return}
+  boundary(L);reset();fit();note(L?'Periodic wrap selected.':'Open space selected. Particles never wrap.')
  }
+ for(const pair of [false,true])click(pair?'pairs':'null',()=>{
+  custom=null;s={...presets('orbit'),seed:s.seed,N:500,compare:true,pair,outer:true,local:true,half:s.half}
+  section='Physics';cam.box=cam.slab=false;cam.scalar=6;home();fit();q('metric').value='';reset()
+  q('metric').value='farDV';setTool('orbit');pause(false);report()
+  note('Paired test running. Compare at the same step and seed.');q('frame').scrollIntoView({block:'center'})
+ })
  q('metric').onchange=report
  q('science').ontoggle=()=>{if(!ended)report()}
  q('seed').onchange=e=>{let n=e.target.valueAsNumber;if(!Number.isInteger(n)||n<0||n>4294967295){e.target.value=s.seed;note('Enter a whole seed between 0 and 4294967295.');return}s.seed=n;reset(true)}
@@ -16529,7 +16994,7 @@ function lens15(){
  click('watch',()=>{
   Object.assign(s,{on:true,kind:'Stir',axis:2,pitch:0,force:.14,width:.18,center:[-.01,0,0]})
   reset();q('window').value='12000';q('metric').value='radial';report();pause(false)
-  note('Continuous stir. Negative radial speed means net inward motion. Positive means outward. Use Fit box or Close up as it evolves.')
+  note('Continuous stir. Negative radial speed means net inward motion. Positive means outward. Use Fit all or Close up as it evolves.')
   q('frame').scrollIntoView({block:'center',behavior:'instant'})
  })
  click('tube',()=>{
@@ -16553,7 +17018,7 @@ function lens15(){
  function move(e){
   if(!drag||e.pointerId!==drag.id)return
   let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
-  if(tool==='orbit'){
+  if(tool==='pan'||drag.pan){cam.auto=false;cam.panX+=x-drag.x;cam.panY+=y-drag.y;drag.x=x;drag.y=y}else if(tool==='orbit'){
    cam.yaw+=(x-drag.x)*.008;cam.tilt=max(-1.5,min(1.5,cam.tilt-(y-drag.y)*.008));drag.x=x;drag.y=y
   }else if(tool==='place'){
    let center=view.place(x,y,s.center[2])
@@ -16562,9 +17027,23 @@ function lens15(){
   }else {if(dirty)draw();if(view.pick(x,y)<0)note('No visible particles. Zoom out or turn off the slice.');else if(arming)tagParticle()}
   dirty=true
  }
- canvas.onpointerdown=e=>{if(drag)return;e.preventDefault();canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);let r=canvas.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top};move(e)}
- canvas.onpointermove=move;canvas.onpointercancel=canvas.onlostpointercapture=canvas.onpointerup=e=>{if(e.pointerId===drag?.id)drag=null}
- function zoom(z){cam.zoom=min(4,max(.1,z));if(section==='View'){q('zoom').value=cam.zoom;q('ozoom').textContent=f(cam.zoom,2)}dirty=true}
+ const touch=new Map()
+ let pinch=0
+ const space=()=>{let [a,b]=touch.values();return Math.hypot(a[0]-b[0],a[1]-b[1])}
+ canvas.onpointerdown=e=>{
+ if(e.pointerType==='touch'&&touch.size<2){
+  touch.set(e.pointerId,[e.clientX,e.clientY])
+  if(touch.size===2){drag=null;canvas.setPointerCapture(e.pointerId);pinch=space();return}
+ }
+ if(drag||touch.size>1)return;e.preventDefault();canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);let r=canvas.getBoundingClientRect();drag={id:e.pointerId,pan:e.shiftKey,x:e.clientX-r.left,y:e.clientY-r.top};move(e)}
+ canvas.onpointermove=e=>{
+  if(touch.has(e.pointerId)){
+   touch.set(e.pointerId,[e.clientX,e.clientY])
+   if(touch.size===2){let r=space();if(pinch>3&&r>3)zoom(cam.zoom*r/pinch);pinch=r;return}
+  }
+  move(e)
+ };canvas.onpointercancel=canvas.onlostpointercapture=canvas.onpointerup=e=>{touch.delete(e.pointerId);if(e.pointerId===drag?.id)drag=null}
+ function zoom(z){cam.auto=false;const old=cam.zoom;cam.zoom=min(6,max(1e-9,z));cam.panX*=cam.zoom/old;cam.panY*=cam.zoom/old;if(section==='View'){q('zoom').value=cam.zoom;q('ozoom').textContent=f(cam.zoom,2)}dirty=true}
  canvas.onwheel=e=>{e.preventDefault();zoom(cam.zoom*Math.exp(-e.deltaY*.001))};canvas.onkeydown=e=>{
   if(e.key==='Home')home()
   else if(e.key==='-'||e.key==='+'||e.key==='=')zoom(cam.zoom*(e.key==='-'?.9:1.1))
@@ -16575,7 +17054,7 @@ function lens15(){
  function resize(){if(ended)return;view.resize();draw();report()}
  const ro=new ResizeObserver(resize),io=new IntersectionObserver(a=>{active=a[0].isIntersecting;last=0},{rootMargin:'600px'})
  reset();resize();ro.observe(canvas);ro.observe(q('trace'));io.observe(document.getElementById('obs15'));frame=requestAnimationFrame(tick)
- clean=()=>{ended=true;cancelAnimationFrame(frame);document.body.classList.remove('large15');document.removeEventListener('keydown',escape);ro.disconnect();io.disconnect()}
+ clean=()=>{ended=true;cancelAnimationFrame(frame);closeView();ro.disconnect();io.disconnect()}
 }
 
 
