@@ -4,9 +4,9 @@ It just is.
 
 **Iris 05 · Work in progress**
 
-[Download the Cathedral](https://github.com/Shamshield214/Project-Michael-Cathedral-/archive/refs/heads/main.zip). Extract the ZIP and open **index.html** with the **assets** folder beside it. The entire site runs locally in a modern browser.
+**[Download index.html](https://github.com/Shamshield214/Project-Michael-Cathedral-/raw/refs/heads/main/index.html)** and open the saved file in a browser. If the browser displays the source, use **Save as** and keep the .html extension. GitHub's code preview does not run the page.
 
-**Want one file to keep or share?** Choose **Save standalone HTML** on the Cathedral home page or in the footer. That copy includes the music, artwork, study labs, Scripture, research archive and all of Iris. It opens offline on its own.
+This file runs offline on its own. It includes the 04.7 Cathedral, music, art, study labs, archive, Scripture, R13, thermal contact and the upgraded Iris 3D observatory. If you saved an earlier copy that says “Missing assets,” replace it with this file.
 
 ## Watch a strand break up
 
@@ -25,17 +25,12 @@ In a numerical study lab the first slider moves the gold point. The second recal
 
 ## Rebuild and test
 
-[Source.zip](Source.zip) contains the source, rebuild tools, tests and results. Extract it into a folder named **build** beside **index.html**. Python 3 restores the embedded base locally and rebuilds the site. No separate historical download is needed. The browser uses JavaScript and embedded WebAssembly compiled from Blood.
-
-Run from the extracted build folder. The last two checks use Node 24 and Python Playwright with a Chromium executable.
+[Source.zip](Source.zip) includes the editable 04.7 template, upgrades, Blood source, compiled kernel, build tools and test reports. Extract into a folder named **build** next to index.html. Run the following from that folder with Python 3.12. The tests also use Node 24, Python Playwright and Chromium.
 
 ```sh
-python assemble.py
-python restore.py
 python build.py
-python split.py
 node relaxation_test.cjs
 bash checks.sh /path/to/chromium
 ```
 
-[Earlier builds and audits](https://github.com/Shamshield214/Project-Michael-Cathedral-/tree/8d8223fb4718285d0386ed608642dada72410ef3e888326ffe2df328cf21de0f) remain in Git history.
+The default build writes check.html and leaves the published file untouched. See the source README for the optional full rebuild from the original 04.7 and for publishing edits. The data decoder is [fzstd 0.1.1](https://github.com/101arrowz/fzstd) under the MIT license.
