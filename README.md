@@ -8,6 +8,14 @@ It just is.
 
 This file runs offline on its own. It includes the 04.7 Cathedral, music, art, study labs, archive, Scripture, R13, thermal contact and the upgraded Iris 3D observatory. If you saved an earlier copy that says “Missing assets,” replace it with this file.
 
+## New to a subject?
+
+Open **Labs** and choose any of the 120 studies. You can search by a familiar example such as *cruise control* or *chalk mark*. **Subject 101** opens first. Read the idea and its example, make a prediction, then choose **Show answer** to check your reasoning.
+
+**Apply it** opens the existing guided activity. In the 106 numerical studies, **Try A** and **Try B** compare two readings with one input held fixed. The 14 reading studies ask you to compare interpretations and follow a passage or a related example. **Related** opens another subject. You can also skip ahead with **Jump to 3D** or **Reading map**.
+
+Try **Fluid mechanics → Plasma physics → Magnetohydrodynamics → Iris 3D → Open wake**. For a different path, try **Biblical studies → Hermeneutics → Johannine studies**. Use the lab directory to switch subjects. The research benches and Iris views have collapsible introductions so you can revisit the basics while working.
+
 ## Open wake · Pocket lab
 
 Open **Iris 3D → Open wake**. Press **Run** if paused. The camera follows the mass. Gas flows through the moving view. Material that leaves is discarded and fresh gas arrives upstream. The world position can keep increasing or reverse direction. Playback continues while the page is active, without a round timer.
@@ -24,10 +32,6 @@ Use 8 cells across the stream for speed on a phone. The 24 and 32 settings can b
 The lab runs locally with a Blood/WebAssembly transport kernel. It solves a finite moving region of ideal magnetized gas interacting with a softened gravitating mass. Light transport uses two directions and one frequency-averaged opacity. This is a numerical experiment in model units. It cannot resolve an event horizon, microscopic plasma processes, gas self-gravity or stellar collapse. Open boundaries can reflect waves. In a seed 214 test, increasing view width by half at the same spacing changed the rear density excess by about 22% at t = 3.5. See RESULTS.md in Source.zip for the measurements.
 
 The earlier periodic run remains accessible under **What the instruments measure** for reproducing prior work.
-
-## Start with one change
-
-Open a study in **Labs** and expand **First lesson**. Use **Try A** and **Try B** to change one input and compare the same point on both curves. The 14 reading studies guide you through alternative interpretations and the evidence that could distinguish them.
 
 ## Spar with the two guides
 
