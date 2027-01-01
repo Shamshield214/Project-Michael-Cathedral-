@@ -8,14 +8,34 @@ It just is.
 
 This file runs offline on its own. It includes the 04.7 Cathedral, music, art, study labs, archive, Scripture, R13, thermal contact and the upgraded Iris 3D observatory. If you saved an earlier copy that says “Missing assets,” replace it with this file.
 
+## Run a moving wake
+
+Open **Iris 3D → Moving wake**. Press **Run** if paused. Drag the cube to orbit. Choose **Difference** to subtract the gold control from the cyan run cell by cell. Use **Step** to watch individual updates and **Save CSV** for both histories and settings. The cube is periodic for gas and gravity. **Continue** can bring the object through a previous wake.
+
+1. Leave the control on **Remove object pull**. Compare wake density, compression and vorticity. The marker follows the main object in both views.
+2. Choose **No pull** and run again. Both runs should coincide. Return to **Defaults** for another pass.
+3. Select **Remove incoming light**. Compare current magnitude at ordinary opacity and at zero opacity. This compares gas response to illumination while both runs can emit light.
+4. Change the seed and repeat on a finer grid. The seed changes the initial velocity variation. When that variation is zero, the seed has no effect.
+
+The two runs share the same time steps. The model couples a softened moving mass to a magnetized gas. The field changes as gas moves. A simplified pair of light streams carries energy and momentum along one axis. Gas self-gravity is optional and starts off. The diagnostic measures magnetic curl in model units. This experiment cannot resolve a black hole, an accretion horizon, star formation, or microscopic emission physics.
+
+In the seed 214 example the gas behind the mass was denser than the control on three grids. The size of the excess and the rotation reading depend strongly on resolution. See RESULTS.md inside Source.zip for the measurements and numerical limits.
+
+## Start with one change
+
+Open a study in **Labs** and expand **First lesson**. Use **Try A** and **Try B** to change one input and compare the same point on both curves. The 14 reading studies guide you through alternative interpretations and the evidence that could distinguish them.
+
 ## Spar with the two guides
+
+Choose **Full exchange** for a continuous 28.8-second sequence. Sentinel unfolds from the orb, counters the swing, intercepts the returning blade and volley, guards the dive and responds to the last pulse. Under **Tune the field**, adjust stored energy, reflection and response delay. Zero storage or reflection shuts off the final counterpulse. Choose any single move to return to individual practice.
+
 
 Choose **3D duel** beneath Shamshield and Sentinel on the Cathedral home page or inside the Forge. **Expand VS** keeps the original illustrated view. The roaming guide still uses its orb.
 
 - **Ascend** gathers energy and unfolds Sentinel’s armor.
 - **Scythe** sweeps across a braced shield. **Overhead** raises the guard.
 - **Crescent** deflects the green arc. **Pulse** sends a wave across the shield.
-- **Volley** fires three bolts. Look for Sentinel to change the angle of the guard at 1.91, 2.38 and 2.85 seconds.
+- **Volley** launches three copies of the blade. Look for Sentinel to change the angle of the guard at 1.91, 2.38 and 2.85 seconds.
 
 For a close look at the scythe, pause **Scythe** and scrub to the start. Look for the green blade curling back toward the split socket and the loose blue ties below the grip. Move to 2.44 seconds to see the shield catch the swing.
 
@@ -58,6 +78,7 @@ In a numerical study lab the first slider moves the gold point. The second recal
 ```sh
 python build.py
 node relaxation_test.cjs
+node wake_test.cjs
 bash checks.sh /path/to/chromium
 ```
 

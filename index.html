@@ -1595,6 +1595,43 @@ body.large15{overflow:hidden}
 #l15phaseValue,#l15phase{color:#78f6e8;font:13px monospace}
 #l15phaseLab label{font-size:13px;color:#bdd3df}
 #l15phaseLab #l15phaseResult{margin:10px 0 0}
+.wkgrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(292px,25vw,358px);gap:16px}
+.wkleft{min-width:0}
+.wklink,.wkintro b,.wkbar b,.wkslide output,.wkread a,.wkread b,.miniLesson b{color:#85f6e6}
+.wkintro strong,.wkbar strong{color:#ffcd88}
+.wkintro{margin:0 0 18px;color:#bdd4e4;line-height:1.55}
+.wkstage,.wkpanel,.wkgraph,.wkread,.miniLesson{border:1px solid #294456;border-radius:15px;background:#091622;padding:15px;min-width:0}
+.wkstage{padding:0;overflow:hidden;background:radial-gradient(ellipse at 47% 43%,#0b2a39,#040c17 68%);position:relative}
+.wkstage canvas{height:clamp(395px,56vh,720px);width:100%;display:block;touch-action:none;cursor:grab}
+.wkgraph canvas{height:140px;width:100%;display:block;margin-top:8px}
+.wktools,.wkbar,.wktabs,.wkline,.wkslide span,.wkbar label,.miniLesson div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.wktools{position:absolute;top:10px;left:12px;right:12px}
+#wkFit{margin-left:auto}
+.wkline,.wkslide span,.wkpanel .wkbar{justify-content:space-between}
+.wkline,#wkNums,#wkStatus,.wkslide output{font:13px monospace;font-variant-numeric:tabular-nums;color:#8bf2ed}
+.wkline,.wkstage .wkbar{padding:11px 15px}
+.wkstage .wkbar{background:#0b1c29;border-top:1px solid #244354}
+#wkKey i{display:inline-block;width:72px;height:6px;border-radius:8px;margin:2px 8px;background:linear-gradient(90deg,#2c70d0,#2cd9f7,#ccfffa,#ffc767,#ff7030)}
+#wkZoom{width:80px}
+#wkSeed{width:91px}
+#obs15 #wkPlay,#obs15 .wktabs [aria-pressed=true],.miniLesson button[aria-pressed=true]{background:#79f5e4;color:#041720}
+#obs15 #wkPlay{min-width:80px;font-weight:bold}
+.wktabs{margin:18px 0;flex-wrap:nowrap}
+.wktabs button{flex:1}
+.wkslide{display:block;margin:11px 0}
+.wkslide input{width:100%;margin:4px 0}
+.wkpanel p,.wkgraph p,.wkread p,.miniLesson p{color:#bcd1df;line-height:1.55;margin:10px 0}
+.wkgraph,.wkread{margin-top:14px}
+.wkread summary,.miniLesson summary{cursor:pointer;font-weight:600;color:#ecf9ff}
+#wkStatus{margin-top:13px;line-height:1.8}
+.miniLesson{margin:0 0 15px;font-size:15px}
+.miniLesson button{padding:8px 14px;border:1px solid #355060;color:#d7e7f4;background:#102332;border-radius:7px}
+@media(max-width:900px){.wkgrid{grid-template-columns:1fr}.wkstage canvas{height:clamp(325px,101vw,480px)}.wktools{left:6px;right:6px;gap:3px}#obs15 .wkgrid :is(button,select,input[type=number]){padding:6px;font-size:12px}.wkbar,.wkline,.wkpanel{font-size:12px}.wkline,.wkstage .wkbar{padding:8px}.wkgraph,.wkpanel{padding:10px}#wkKey i{width:45px}.wktools select{max-width:40%!important}.wkstage .wkbar label{min-height:32px}}
+#obs15 #l15modes{flex-wrap:wrap}
+.wkctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:14px;color:#ffcd88}
+#obs15 .wkpanel .wkbar :is(button,select,input[type=number]){padding-inline:8px}
+#obs15 .wkpanel .wkbar{gap:5px}
+@media(max-width:460px){#obs15 .wktools select{padding:3px!important;width:39%}.wkline{font-size:11px}#wkKey i{width:35px}}
 
 </style><style>body:has(.vsD[open]){overflow:hidden}
 .crew6 .middle6 #charge7:not(#next6){background:linear-gradient(105deg,#124133,#10345a);border-color:#367f90;color:#beffef}
@@ -1713,6 +1750,12 @@ dialog.vsD{background:#050e19;color:#e6f5ff;padding:0;max-width:none;width:min(1
  .vsD .vsRow,.vsD .vsInfo{margin-top:6px}
  .vsD .vsTop strong{font-size:clamp(16px,5.1vw,21px)}
 }
+.vsD #vReact[hidden]{display:none}
+.vsD #vReact{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.vsD #vBank{font:12px monospace;color:#90dfed;margin:10px 0}
+.vsD #vFight{color:#91efe0}
+.vsD #vFight[aria-pressed=true]{background:#183d46;border-color:#7ffde1}
+@media(max-width:560px){.vsD #vReact{grid-template-columns:1fr 1fr}.vsD .vsInfo button{font-size:11px;padding:7px}}
 </style></head>
 <body>
 <a href="#main" class="skip" id="skip">Skip to content</a>
@@ -6581,7 +6624,7 @@ const caseMap={pic:[['oscillation','Oscillation'],['twostream','Two streams'],['
 const modeSource={pair:'relax-pair',wave:'wave',charges:'boris',pic:'es-pic',em:'em-pic',em2:'em-pic-2d'}
 const srcFile={pair:'compare',wave:'wave',charges:'plane-wave',pic:'pic',em:'em-pic',em2:'em-pic-2d',swarm:'flows'}
 
-const irisTabs=id=>tabs([['iris/lens','Universe in a box'],['iris/coupled','Coupled 3D'],['iris/swarm','Gravity 3D'],['iris/volume','Wave · Heat · EM'],['iris/notes','Prime notes'],['iris/r13','R13 bench'],['iris/inversion','Thermal contact'],['iris','2D plasma'],['iris/swarm2','Explore 2D'],...irisModes.slice(1).map(([k,l])=>['iris/'+k,l])],id)
+const irisTabs=id=>tabs([['iris/lens','Universe in a box'],['iris/wake','Moving wake'],['iris/coupled','Coupled 3D'],['iris/swarm','Gravity 3D'],['iris/volume','Wave · Heat · EM'],['iris/notes','Prime notes'],['iris/r13','R13 bench'],['iris/inversion','Thermal contact'],['iris','2D plasma'],['iris/swarm2','Explore 2D'],...irisModes.slice(1).map(([k,l])=>['iris/'+k,l])],id)
 function fieldScope(canvas,engine,select){
  const swarm=!!engine,box=document.createElement('div')
  box.className='scope'
@@ -6838,6 +6881,7 @@ function wholeField(){
 
 
 function iris(tab='whole'){
+ if(tab==='wake')return wakePage()
  if(tab==='lens')return lens15()
  if(tab==='inversion')return inversion47()
  if(tab==='r13')return experiment13()
@@ -9050,7 +9094,7 @@ function studyLabs(which,group){
   let pick=which==='group'?String(Math.min(12,Math.max(0,+group||0))):lastLabFilter.group
   main.innerHTML=`<div class="limit page garagePage8">${garage8()}
   <div class="labhead"><div class="heading"><h2>Lab directory</h2><i></i>${guideBadge()}</div></div>
-  <div class="row labquick">${button("iris/lens","Universe in a box","iris","small")}${button('iris/coupled','Coupled 3D','iris','small')}${button('iris/notes/valve','Prime notes','wave','small')}${button('map','Field map','map','small')}${button('transfer','Reasoning transfer','layers','small')}</div>
+  <div class="row labquick">${button("iris/lens","Universe in a box","iris","small")}${button("iris/wake","Moving wake","iris","small")}${button('iris/coupled','Coupled 3D','iris','small')}${button('iris/notes/valve','Prime notes','wave','small')}${button('map','Field map','map','small')}${button('transfer','Reasoning transfer','layers','small')}</div>
   <section class="panel linebar locator8"><label class="grow">Find a study<input type="search" placeholder="Try memory, DNA, gravity or Scripture…" id="labfilter"></label><label>Collection<select id="labgroup"><option value="all">All collections</option>${Array.from({length:13},(_,j)=>'<option value="'+j+'">'+esc(labName(j))+'</option>').join('')}</select></label>${act('laball','Show all','','small')}<small class="mono" id="foundlabs"></small></section>
   <a id="heatLink47" class="btn" href="#labs/inversion" hidden>Thermal contact · Population inversion ↗</a><a id="researchLink13" class="btn" href="#labs/r13" hidden>R13 · Memory after a reset ↗</a><div id="lablist"></div><p class="note">The discipline map contains 119 study areas. Game theory appears in the Twelve Keys and is included here as an additional lab. The named readings are from the project’s reference shelf. Each exercise explores one question in the field.</p>${record('QLE_Discipline_Map.md','Read the original discipline map')}</div>`
   mountGarage8();let g=$('#labgroup'),q=$('#labfilter');g.value=pick;q.value=which==='group'?'':lastLabFilter.q
@@ -9095,6 +9139,7 @@ function studyLabs(which,group){
  <aside class="panel pad stack"><h3>Test your reading</h3><label>Alternative explanation<textarea id="alternate" class="full" rows="4"></textarea></label><label>What would change your view?<textarea id="revision" class="full" rows="3"></textarea></label><small>Your notes stay in this tab. Save a copy to keep them.</small><div class="row">${act('rsave','Save notes','save','small')+act('rclear','Clear','','small')}</div></aside></div>`}
  <section class="panel pad stack labsource"><h3>From the research shelf</h3><p>${esc(ask)}</p><div class="row">${refs.map(([t,u])=>'<a class="aqua" target="_blank" rel="noopener" href="'+esc(u)+'">'+esc(t)+' ↗</a>').join(' · ')}${record('QLE_Discipline_Map.md','Discipline map')}${k?button('map/'+(k-1),'Open this Key','map','small'):''}</div></section>
  <div class="row between vinfo">${button('labs/'+((i+119)%120),'← Previous','','small')+button('labs/group/'+k,'More in '+esc(labName(k)),'','small')+button('labs/'+((i+1)%120),'Next →','','small')}</div></div>`
+ firstLesson(i,a,ask,dialog)
  if(!a){
   let noteIds=['reflection','alternate','revision'],key='pm.notes.'+i
   try{let v=JSON.parse(sessionStorage.getItem(key));if(v)noteIds.forEach((s,k)=>$('#'+s).value=v[k])}catch{}
@@ -10042,14 +10087,17 @@ function cathedralDuel(host){
  <div class="vsTalk"><b></b><span></span></div></div>
  <div class="vsControls"><div class="vsPlays">${moves.map(([a,b],i)=>`<button data-move="${i}" aria-label="${a} · ${b}">${a}<small>${b}</small></button>`).join('')}</div>
  <div class="vsRow"><button id="vPlay">Pause</button><input id="vScrub" type="range" min="0" max="480" step="1" aria-label="Animation time in hundredths of a second"><output for="vScrub" aria-live="off"></output><select aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1½×</option></select><button id="vLoop">Cycle</button><button id="vReset">Reset view</button></div>
- <div class="vsInfo"><button id="vTalk">Banter</button><span>Drag to orbit · Scrub to pause</span>
+ <div class="vsInfo"><button id="vFight" aria-pressed="false">Full exchange</button><button id="vTalk">Banter</button><span>Drag to orbit · Scrub to pause</span>
  <button id="vTune" aria-controls="vsSettings" aria-expanded="false">Tune the field +</button></div>
  <div id="vsSettings" hidden>
  <div class="vsTuning">
  ${[['Tau','Charge time',15,150,49],['Force','Attack power',20,150,100],['Guard','Guard radius',55,135,100],['Speed','Ripple speed',25,180,100]].map(([id,label,low,high,value])=>`<label>${label}<output id="v${id}Out" for="v${id}"></output><input type="range" id="v${id}" min="${low}" max="${high}" value="${value}"></label>`).join('')}
  </div>
+ <div class="vsTuning" id="vReact">
+ ${[['Hold','Stored energy',0,100,75],['Return','Reflection',0,100,78],['Lag','Response (ms)',0,400,110]].map(([id,name,lo,hi,v])=>`<label>${name}<output id="v${id}Val"></output><input type="range" id="v${id}" min="${lo}" max="${hi}" value="${v}" step="1"></label>`).join('')}
+ </div><p id="vBank"></p>
  <div class="vsCues"><button data-cue="0">Charge</button><button data-cue="1">Impact</button><button data-cue="2">Ripple</button><button id="vDefaults">Defaults</button></div>
- <details><summary>Slider guide and Iris math</summary><p>Drag a slider to hold the relevant moment. A shorter charge time builds power faster. Attack power controls recoil and sparks. Guard radius sets the size of the barrier. Ripple speed changes how fast the impact spreads.</p>
+ <details><summary>Slider guide and Iris math</summary><p>Full exchange carries energy across all six moves. A fraction of each hit remains in the shield. Reflection spends part of that reserve on the counterpulse. Response delays the return. These are animation controls in arbitrary units. Drag a slider to hold the relevant moment. A shorter charge time builds power faster. Attack power controls recoil and sparks. Guard radius sets the size of the barrier. Ripple speed changes how fast the impact spreads.</p>
  <p>The valve timing kernel sets the charge curve. The Iris wave lab moves a pulse along a periodic line. Its displacement bends the shield rings. The strikes and blocks are choreographed. Changing these controls leaves your experiments untouched.</p></details></div></div>`
  document.body.append(dlg);dlg.showModal()
  const el=s=>dlg.querySelector(s),view=el('.vsView'),buttons=[...dlg.querySelectorAll('[data-move]')],play=el('#vPlay'),cycle=el('#vLoop'),bar=el('input'),phase=el('.vsCaption span')
@@ -10130,8 +10178,8 @@ function cathedralDuel(host){
   }
  }else ctx=mesh.getContext('2d')
  dlg.dataset.renderer=gpu?'WebGL':'CPU'
- function project(p){
-  if(shape)p=shape(p)
+ function project(p,world=false){
+  if(shape&&!world)p=shape(p)
   let v=sub(p,[0,1.26,0]),d=dot(v,normal),s=scale*8/(8-d)
   return [w/2+s*dot(v,pan),h/2-s*dot(v,up),d,s]
  }
@@ -10140,7 +10188,7 @@ function cathedralDuel(host){
   let n=cross(sub(b,a),sub(c,a)),rgb=palette[col]||=( [col>>16,(col>>8)&255,col&255].map(v=>v/255) )
   if(!gpu){
    n=unit(n);let light=m>1.5?1:.53+.6*abs(dot(n,[-.4,.8,.55]))+.26*(1-abs(dot(n,normal)))
-   let A=project(a),B=project(b),C=project(c)
+   let A=project(a,true),B=project(b,true),C=project(c,true)
    fallback.push([A[2]+B[2]+C[2],A,B,C,'rgb('+rgb.map(v=>min(255,Math.round(v*255*light))).join(',')+')']);return
   }
   for(let p of [a,b,c]){verts.set(p,cursor);verts.set(p.n||n,cursor+3);verts.set(rgb,cursor+6);verts[cursor+9]=m;verts.set(p.uv||zeroUV,cursor+10);cursor+=13}
@@ -10647,6 +10695,46 @@ function cathedralDuel(host){
   fire(orbit(p,X,[0,.5,.86],.55*k,t,t+4.9),cyan,.009,.77)
   glint(p,.68*k,azure,.46)
  }
+ const fight=el('#vFight'),order=[0,1,3,5,2,4],beatTimes=[1.7,2.44,2.44,2.83,2.83,2.38]
+ let continuous=false,section=0,held=.75,reflection=.78,lag=.11
+ const clock=()=>time+(continuous?section*4.8:0)
+ // A transformed copy of the actual 3D open scythe edge. No second blade profile.
+ function echo(p,k,a,c,alpha){
+  const proto=scythe(0),o=proto.edge(.5),sr=sin(a),cr=cos(a)
+  const edge=f=>{
+   const d=sub(proto.edge(f),o),x=dot(d,proto.side)+.18,y=dot(d,proto.axis)+.26
+   return add(p,[x*cr+y*sr,y*cr-x*sr,.35*(x*cr+y*sr)*sin(a*.5)],k)
+  }
+  let line=curve(46,edge)
+  fire(line,c,.025*k,alpha)
+  arc(edge(.16),edge(.35),.023,a*4,azure,.74*alpha)
+  glint(edge(.54),.26*k,c,.55*alpha)
+ }
+ // Locate the first intersection of a moving point with a spherical guard.
+ function intercept(origin,center,target,radius){
+  const dir=unit(sub(target,origin)),off=sub(origin,center),b=dot(off,dir)
+  const disc=b*b-dot(off,off)+radius*radius
+  if(disc<0)return null
+  const d=-b-sqrt(disc)
+  if(d<0)return null
+  const hit=add(origin,dir,d),n=unit(sub(hit,center))
+  return {hit,out:sub(dir,mul(n,2*dot(dir,n)))}
+ }
+ function sphere(center,r,t,k){
+  if(k<.002)return
+  const at=(a,h)=>add(center,[-cos(h)*cos(a),sin(h),cos(h)*sin(a)],r)
+  for(let i=0;i<13;i++){
+   let a=i*PI/12-PI*.5
+   line(i<6?bg:fx,curve(30,u=>at(a,-PI/2+u*PI)),azure,.009,k*.45)
+   line(fx,curve(30,u=>at((u-.5)*PI,a)),cyan,.005,k*.31)
+  }
+  for(let i=0;i<6;i++){
+   let a=t*3+i*T/6
+   fire(curve(26,u=>at(a+u*1.7,(u-.5)*1.9+.11*sin(t*7+i))),i%3?azure:emerald,.01,.64*k)
+  }
+  line(fx,orbit(center,X,Y,r),azure,.025,k*.52)
+  glint(center,r*1.24,azure,k*.36)
+ }
  function draw(){
   const t=time,melee=move===1||move===2,volley=move===5,cast=move===4,beats=volley?[1.91,2.38,2.85]:[beat()]
   const contact=beats.reduce((a,b)=>abs(t-a)<=abs(t-b)?a:b)
@@ -10657,13 +10745,18 @@ function cathedralDuel(host){
   blast=force*full
   const impact=beats.reduce((sum,b)=>sum+bell(t-b,volley?.087:.117),0)
   const flash=impact*blast
-  const harmony=step(t,3.13,3.86)*(1-step(t,4.3,4.8))
+  const reserve=continuous?Array.from({length:section},(_,j)=>order[j]).reduce((q,i)=>i?held*(q+blast):0,0):0
+  const progress=beats.reduce((q,b)=>q+step(t,b-.08,b+.08)/beats.length,0)
+  const bank=reserve*(1-progress)+held*(reserve+blast)*progress
+  const returned=continuous&&cast?bank*reflection:0
+  const age=delay-lag,back=step(age,0,.56)*(1-step(age,.58,1.1)),shove=back*sqrt(returned)
+  const harmony=continuous?(cast?step(t,3.91,4.46)*(1-step(t,4.54,4.8)):0):step(t,3.13,3.86)*(1-step(t,4.3,4.8))
   const A=harmony>.1?cyan:emerald,B=harmony>.1?cyan:azure
   const power=cl(charge*sqrt(force)+brace*.1),p=step(t,1.56,2.45)*(1-step(t,2.64,3.94))
   const recoil=beats.reduce((sum,b)=>sum+step(t,b,b+.125)*(1-step(t,b+.125,b+(volley?.39:.59))),0)*blast/(volley?1.48:1)
-  const morph=move===0?step(t,.83,1.68)*(1-step(t,3.62,4.54)):1
+  const morph=move===0?step(t,.83,1.68)*(continuous?1:1-step(t,3.62,4.54)):1
   pan=[cos(yaw),0,-sin(yaw)];up=[-sin(yaw)*sin(tilt),cos(tilt),-cos(yaw)*sin(tilt)]
-  normal=cross(pan,up);scale=min(w/7.28,h/3.36)
+  normal=cross(pan,up);scale=min(w/7.28,h/(continuous?3.85:3.36))
   fx.globalCompositeOperation='lighter';fx.clearRect(0,0,w,h);fx.lineCap='round';fx.lineJoin='round'
   room(t,harmony>.1)
   const left=[-1.44+(melee?.39:.13)*p,.012+.012*sin(t*3),0]
@@ -10680,8 +10773,23 @@ function cathedralDuel(host){
    return add(add(base,[.62+.19*reach+.17*kick,1.42+.065*sin(4*t),.185]),aim(t,.46))
   }
   const palms=[grip.at(.047-.287*two),mix(mix(add(left,[.51,1.02+.41*power,.27]),grip.at(.132),two),handAt(t),extend)]
+  const air=continuous&&move===2?step(t,.42,1.38)*(1-step(t,1.51,2.39)):0
+  const fly=continuous&&move===1?step(t,.68,1.69)*(1-step(t,1.77,2.37)):0
+  const rotate=-.69*air-.21*fly+.18*shove
+  const soaring=q=>{
+   const [x,y,z]=sub(q,[-1.44,1,0]),p=[-1.44+x*cos(rotate)-y*sin(rotate)+.19*air-.42*shove,1+y*cos(rotate)+x*sin(rotate)+.58*air+.24*fly+.095*shove,z-.12*air]
+   p.uv=q.uv;return p
+  }
+  if(air+fly+shove>.0001)shape=soaring
   fighter(false,left,.39+.46*p+.05*sin(t*2),t,.1+.18*p,power,palms,.13*p+.076*bell(t-1.56,.42))
-  weapon(t,power,A);bladeLayer=fx
+  weapon(t,power,A);bladeLayer=fx;shape=null
+  if(air>.01||fly>.01){
+   let q=soaring(add(left,Y,1.24))
+   for(let j=0;j<5;j++){
+    const p=add(q,[0,.1*j-.4,.08*j-.15])
+    fire(curve(24,f=>add(p,[-f*(.8+j*.13),.12*sin(6*f-9*t+j)*f-.3*f,f*sin(t*6+j)*.27])),j===2?azure:A,.012,(air+fly)*.68)
+   }
+  }
   const raised=move===2?brace:0
   const parry=move===3?bell(t-2.94,.29):0
   const n=unit(add([-.65-.34*brace,.08+1.24*raised+.48*parry,.88-.28*brace+.28*recoil-.25*parry],aim(t,0),1.14))
@@ -10725,7 +10833,7 @@ function cathedralDuel(host){
   // Stream charge along helical paths into the painted weapon or the open palm.
   if(charge>.015){
    if(!cast&&!volley&&dot(sub(grip.at(.56),left),normal)<0)bladeLayer=bg
-   const goal=cast||volley?palms[1]:grip.at(.56)
+   const target=cast||volley?palms[1]:grip.at(.56),goal=shape?shape(target):air+fly+shove>.0001?soaring(target):target
    const tendrils=small?3:5
    for(let j=0;j<tendrils;j++){
     const path=curve(34,r=>{
@@ -10780,11 +10888,16 @@ function cathedralDuel(host){
      if(age<-.68||age>.37)continue
      const grab=handAt(b-.46),end=add([.655,1.31,-.06],aim(b,0))
      const dir=unit(add([-.99,.08,.6],aim(b,0),1.14))
-     const goal=add(end,dir,.29)
+     const center=[1.34,1.31,0],hit=intercept(grab,center,add(center,aim(b,0),.8),.86*guard)
+     const goal=continuous&&hit?hit.hit:add(end,dir,.29)
      const bolt=k=>add(mix(grab,goal,k),[0,(j===1?-.31:.31)*sin(PI*k),.42*cos(j*PI)*sin(PI*k)])
      const from=age<-.46?palms[1]:bolt(f),energy=blast*step(age,-.68,-.42)*(1-step(age,0,.31))
      glint(from,.32*sqrt(blast),A,energy)
-     fire(orbit(from,Y,Z,.092*sqrt(blast)),A,.023,energy)
+     echo(from,.51*sqrt(blast),t*11+j,A,energy)
+     if(continuous&&hit&&age>0&&age<.35){
+      let k=1-age/.35
+      echo(add(goal,hit.out,age*4.4),.52,t*10+j,azure,k*reflection*energy*(1-held))
+     }
      if(age>=-.46&&age<=.095){
       fire(curve(18,k=>bolt(max(0,f-.4*k))),A,.04,energy)
       arc(bolt(max(0,f-.27)),from,.041,j+28*t,azure,energy)
@@ -10811,7 +10924,8 @@ function cathedralDuel(host){
        const incoming=unit(sub(face,origin)),out=sub(incoming,mul(n,2*dot(incoming,n)))
        q=add(q,out,delay*5.45)
       }
-      for(let j=0;j<7;j++)fire(curve(22,k=>add(q,[-.42*(2*k-1)**2-j*.025,(k-.5)*1.56,.4*sin(k*PI)])),j?A:cyan,.019,end/(j+1))
+      echo(q,1.24+.24*power,6*f+max(delay,0)*7,delay>0?azure:A,end)
+      for(let j=1;j<=3;j++)echo(add(q,X,-.032*j),1.18,6*f-.12*j,A,.24*end/j)
      }
      glint(q,.35,A,end)
     }
@@ -10824,6 +10938,23 @@ function cathedralDuel(host){
     let direction=mul(add(add(mul(n,.46+(i%9)*.16),u,sin(a)*1.26),v,cos(a)*1.41),blast)
     const at=k=>add(add(face,direction,k),Y,-.85*k*k)
     fire([at(max(0,f-.072)),at(f)],i%3?B:A,.01,1-f)
+   }
+  }
+  if(continuous){
+   const k=cl(reserve*.36+.16*bank),center=add(right,Y,1.31)
+   if(move)for(let i=0;i<3;i++)line(bg,orbit(center,rot(X,.85*i+.6*t),Y,(1.04+i*.09)*guard),azure,.011,k*.43)
+   if(volley||cast)sphere(center,(volley?.86:1.04)*guard,t,brace*(.35+.35*k+.36*flash))
+   if(cast&&age>=0&&age<=1.15){
+    const a=cl(age/.66),peak=sqrt(returned)*(1-step(age,.51,1.15))
+    const point=add(face,[-2.27*a,.08*sin(a*PI),.04])
+    sphere(point,.23+1.12*a,t,peak*.64)
+    for(let i=0;i<4;i++){
+     const r=.14+.97*a+.06*i,ring=add(point,X,.14*i)
+     fire(orbit(ring,Y,Z,r),i===1?cyan:azure,.029,peak*.91)
+     arc(ring,add(ring,[0,sin(t*6+i*2)*r,cos(t*6+i*2)*r]),.08,t*39+i,azure,peak*.76)
+    }
+    glint(point,.75,cyan,peak)
+    if(a>.75)glint(soaring(add(left,Y,1)),1.23,azure,peak*step(a,.75,1))
    }
   }
   if(harmony>.01){
@@ -10842,10 +10973,11 @@ function cathedralDuel(host){
     }
     glint(add(right,Y,1.36),1.65,azure,.9*k)
   }
-  speak(t,beat());bar.value=Math.round(100*t);track(bar);bar.setAttribute('aria-valuetext',t.toFixed(2)+' seconds')
-  const label=harmony>.1?'Cyan · Recovery':t<.38?'On watch':t<1.8?moves[move][2]:volley&&t<3.12?'Guard '+(1+beats.indexOf(contact))+' / 3':delay<-.15?'In motion':delay<.47?moves[move][3]:t<3.4?'Release':'On watch'
+  speak(t,beat());bar.value=Math.round(100*clock());track(bar);bar.setAttribute('aria-valuetext',clock().toFixed(2)+' seconds')
+  el('#vBank').textContent=continuous?'Shield reserve '+(move?(bank-returned*step(age,0,.45)).toFixed(2):'0.00')+'  ·  Returned '+(returned*step(age,0,.45)).toFixed(2):'Choose Full exchange for the counterpulse.'
+  const label=continuous&&cast&&age>=0&&age<1.07?(reflection>0&&held>0?'Sentinel · Reflective repel':'Sentinel · Dissipate'):air>.25?'Shamshield · Diving strike':harmony>.1?'Cyan · Recovery':t<.38?'On watch':t<1.8?moves[move][2]:volley&&t<3.12?'Guard '+(1+beats.indexOf(contact))+' / 3':delay<-.15?'In motion':delay<.47?moves[move][3]:t<3.4?'Release':'On watch'
   if(phase.textContent!==label)phase.textContent=label
-  el('output').textContent=t.toFixed(2)+' s'
+  el('output').textContent=clock().toFixed(2)+' s'
   dlg.dataset.pose=move+'-'+Math.round(t*100)
  }
  // Pick one exchange per play. Scrubbing either way preserves the exchange.
@@ -10867,6 +10999,7 @@ function cathedralDuel(host){
   else if(tau>1.18)pair=['Still charging. Hang on.','I’ll get a chair.']
   else if(rate>1.6)pair=['That ripple’s hauling ass.','Watch the outer edge.']
   else if(force<=.38)pair=['Just a tap.','For once, I believe you.']
+  if(continuous)pair=[['You ready, blue?','Give me a second to get my legs.'],['Let’s check that guard.','You left your right side open.'],['Fine. Coming in high.','I see your shadow, Sham.'],['Recognize the shape?','Yeah. It’s heading back your way.'],['How much did you save? ',held*reflection?'Enough. Brace yourself.':'Nothing coming back this time.'],['One for each wing.','Count again, man.']][move]
   const msg=pair[+answer],who=answer?'Sentinel':'Shamshield'
   if(bubble.lastChild.textContent!==msg){
    if(!reduce()&&playing&&bubble.animate)bubble.animate([{opacity:.1,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:180})
@@ -10882,7 +11015,7 @@ function cathedralDuel(host){
  function choose(i){
   move=i;take=takes[i]++%lines[i].length
  }
- function beat(){return [1.7,2.44,2.44,2.83,2.83,2.38][move]}
+ function beat(){return beatTimes[move]}
  function track(e){
   const x=(e.value-e.min)/(e.max-e.min)
   e.style.setProperty('--progress',x*100+'%')
@@ -10902,7 +11035,7 @@ function cathedralDuel(host){
   return [move===0?1.31:1.59,c,c+.27][i]
  }
  function seek(t){
-  set(false);time=t;draw()
+  time=t;set(false);draw()
  }
  function tune(i){
   readTuning()
@@ -10911,7 +11044,23 @@ function cathedralDuel(host){
   seek(keep?time:cue([0,1,1,2][i]))
  }
  sliders.forEach((s,i)=>s.oninput=()=>tune(i))
- el('#vDefaults').onclick=()=>{sliders.forEach(s=>s.value=s.defaultValue);readTuning();draw()}
+ const extra=['Hold','Return','Lag'].map(id=>el('#v'+id))
+ function readExtra(){
+  held=+extra[0].value/100;reflection=+extra[1].value/100;lag=+extra[2].value/1000
+  extra.forEach((e,i)=>{track(e);el('#'+e.id+'Val').textContent=e.value+(i===2?' ms':'%')})
+ }
+ function mode(on){
+  continuous=on;section=0;bar.max=on?2880:480
+  fight.setAttribute('aria-pressed',on);el('#vReact').hidden=!on
+ }
+ function fullSeek(sec){
+  let j=min(5,Math.floor((sec+.00000001)/4.8))
+  if(j!==section){section=j;choose(order[j])}
+  time=max(0,sec-4.8*section);update()
+ }
+ extra.forEach(e=>e.oninput=()=>{readExtra();set(false);fullSeek(24+2.83+.49);draw()})
+ fight.onclick=()=>{mode(!continuous);choose(0);time=0;set(!reduce());draw()}
+ el('#vDefaults').onclick=()=>{[...sliders,...extra].forEach(s=>s.value=s.defaultValue);readExtra();readTuning();draw()}
  el('#vTune').onclick=()=>{
   const box=el('#vsSettings')
   box.hidden=!box.hidden
@@ -10930,7 +11079,7 @@ function cathedralDuel(host){
   draw()
  }
  function update(){
-  play.textContent=playing?'Pause':time>=4.8?'Replay':'Play'
+  play.textContent=playing?'Pause':clock()>=(continuous?28.8:4.8)-1e-7?'Replay':'Play'
   cycle.setAttribute('aria-pressed',String(loop))
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===move)))
  }
@@ -10941,7 +11090,11 @@ function cathedralDuel(host){
    time+=last?min((now-last)*.001,.12)*Number(el('select').value):0
    last=now
    if(time>=4.8){
-    if(loop){time%=4.8;choose((move+1)%moves.length)}
+    if(continuous){
+     if(section<5||loop){section=(section+1)%6;time%=4.8;choose(order[section])}
+     else {time=4.8;playing=false}
+    }
+    else if(loop){time%=4.8;choose((move+1)%moves.length)}
     else{time=4.8;playing=false}
     update()
    }
@@ -10950,10 +11103,10 @@ function cathedralDuel(host){
   schedule()
  }
  function set(run){playing=run;last=0;update();schedule()}
- buttons.forEach((b,i)=>b.onclick=()=>{choose(i);time=reduce()?(i===0?.47:beat()):0;set(!reduce());draw()})
- play.onclick=()=>{if(time>=4.8){time=0;choose(move)}set(!playing)}
+ buttons.forEach((b,i)=>b.onclick=()=>{mode(false);choose(i);time=reduce()?(i===0?.47:beat()):0;set(!reduce());draw()})
+ play.onclick=()=>{if(continuous&&clock()>=28.8-1e-7)fullSeek(0);else if(!continuous&&time>=4.8){time=0;choose(move)}set(!playing)}
  cycle.onclick=()=>{loop=!loop;update()}
- bar.oninput=()=>seek(+bar.value/100)
+ bar.oninput=()=>{if(!continuous)return seek(+bar.value/100);set(false);fullSeek(+bar.value/100);draw()}
  let drag
  function orbitBy(x,y){yaw+=x;el('.vsNames').style.flexDirection=cos(yaw)<0?'row-reverse':'row';tilt=max(-.48,min(.88,tilt+y));draw()}
  view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
@@ -10976,7 +11129,7 @@ function cathedralDuel(host){
  document.addEventListener('visibilitychange',onVisible)
  el('#vClose').onclick=close;dlg.onclose=close;dlg.oncancel=e=>{e.preventDefault();close()}
  dlg.onclick=e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}}
- readTuning();choose(move);resizeWatch.observe(view);resize();update();schedule()
+ mode(false);readExtra();readTuning();choose(move);resizeWatch.observe(view);resize();update();schedule()
  return close
  }
 }
@@ -11538,6 +11691,7 @@ function energy7(host){
 
 // Extra exchanges. The project keeps the 120 lab openers and each room's first exchange.
 const rounds7={
+ wake:[['Same gas, different wake?','Select Difference to subtract the control one cell at a time.',1],['Is that a vortex?','Check vorticity and turn the box. Density alone cannot tell us.',2],['Kill the pull.','Both runs should agree. If they don’t, check the solver.',1],['Does the light change the current?','Try No light and compare the same step. The gas mediates that effect.',2],['What if the object stops?','The wind can still move past it.',1]],
  lens:[['Did the ring really break up?','Turn off the links under View. Check how the counts change with distance.',1],['I let go. Why is it still spinning?','The drive stays pinned. Release it and measure the next few steps.',0],['Let’s try the same damn start without the stir.','Select Compare with drive off. The amber curve follows that control.',2],['Does that glow mean it got hot?','Only the gas has a temperature here. In the charged field the colors can show charge or speed.',3]],
  home:[
  ['Sergeant, how much ammo did we get back?','Enough for a question and a control run. Try to leave me both.',4],
@@ -14282,7 +14436,7 @@ function gas(s){
  function observe(){
   let E=0,ke=0,temperature=0,lv=0,co=0,div=0,H=0,meanCurl=0
   for(let i=0;i<L;i++){
-   E+=ee[i]+.2*fuel[i]+.02*level[i]+.5*(r[i]-1)*phi[i];temperature+=T[i];lv+=level[i];co+=r[i]
+   E+=ee[i]+(s.wake?0:.2*fuel[i])+.02*level[i]+.5*(r[i]-1)*phi[i];temperature+=T[i];lv+=level[i];co+=r[i]
    let x=deriv(vel[2],1,i)-deriv(vel[1],2,i),y=deriv(vel[0],2,i)-deriv(vel[2],0,i),z=deriv(vel[1],0,i)-deriv(vel[0],1,i)
    H+=x*vel[0][i]+y*vel[1][i]+z*vel[2][i];meanCurl+=curl[i]=sqrt(x*x+y*y+z*z)
    div+=(deriv(bx,0,i)+deriv(by,1,i)+deriv(bz,2,i))**2
@@ -14337,6 +14491,7 @@ function gas(s){
    }
    let tmp=phi;phi=other;other=tmp
   }
+  if(s.wake){project();return 0}
   project();primitive()
   for(let i=0;i<L;i++){
    let R=r[i],burn=fuel[i]*-Math.expm1(-s.fuel*dt*T[i]/(1+T[i]))
@@ -14358,8 +14513,9 @@ function gas(s){
   }
   return external/L
  }
+ if(s.wake){wakeInitialize(s,U,coord);level.fill(0)}
  potential(phi);primitive()
- return {U,level,coord,primitive,observe,sample,advance}
+ return {U,level,coord,primitive,observe,sample,advance,vel,T,curl,deriv,next,mf}
 }
 
 // Unit-grid variables x'=x/L, t'=t/L, E'=LE, B'=LB, gain'=gain/L.
@@ -14463,9 +14619,341 @@ function system(s,custom=null){
  measure()
  return {a,s,fluid,limit,advance,measure,get row(){return metrics}}
 }
-return {system,settings,init,drive}
+return {system,settings,init,drive,gas}
 })()
 
+
+// Periodic unit cube. Gas mass and field energy are volume integrals.
+// The ninth conserved field carries the initial slab label, not fuel.
+const wakeDefaults={grid:16,seed:214,mass:.16,speed:.7,wind:-.18,soft:.09,pull:.095,G:0,B:.17,tilt:55,shear:.055,slab:.85,beam:.035,opacity:1.4,emit:32,offset:.045,half:false}
+function wakeInitialize(s,U,q){
+ const {cos,sin,PI}=Math,R=EngineKit.mulberry32(s.seed),a=2*PI*R(),b=2*PI*R(),c=2*PI*R(),angle=s.tilt*PI/180
+ for(let i=0;i<U[0].length;i++){
+  let x=q[0][i],y=q[1][i],z=q[2][i],band=Math.exp(-.5*(sin(PI*(x-.06))/(.082*PI))**2),r=U[0][i]=1+s.slab*band
+  U[1][i]=r*(s.wind+s.shear*sin(2*PI*y+a)*cos(2*PI*z+c))
+  U[2][i]=r*s.shear*sin(2*PI*z+b)*cos(2*PI*x+a)
+  U[3][i]=r*s.shear*sin(2*PI*x+c)*cos(2*PI*y+b)
+  U[5][i]=s.B*cos(angle);U[6][i]=s.B*sin(angle);U[7][i]=0
+  U[4][i]=.12+.5*((U[1][i]**2+U[2][i]**2+U[3][i]**2)/r+s.B**2)
+  U[8][i]=r*band
+ }
+}
+function wakeRun(cfg={},control=false){
+ const s={...Observatory.settings('gas'),...wakeDefaults,...cfg,wake:true,cond:0,fuel:0,exchange:0,port:0,cool:0}
+ const {PI,sin,sqrt,abs,min,max,hypot,exp}=Math,n=s.grid,L=n**3,F=()=>new Float64Array(L),g=Observatory.gas(s),{U,coord:q,next,vel,T,deriv:D}=g
+ const pos=[-.30,s.offset,0],v=[s.speed,0,0],M=s.mass,K=control?0:s.pull*M,wrap=x=>x-Math.floor(x+.5)
+ const pot=F(),A=[F(),F(),F()],plus=F(),minus=F(),tmp=F(),C=5,ray=F(),jmag=F(),compress=F(),tag=F(),B=F()
+ const [r,mx,my,mz,e,bx,by,bz,label]=U
+ let time=0,steps=0,path=0,heat=0,out=0,pxOut=0,init,now,peak=0
+ const incoming=i=>s.beam*exp(-((sin(PI*q[1][i])**2+sin(PI*q[2][i])**2)/(.032*PI**2)))
+ for(let i=0;i<L;i++)plus[i]=incoming(i)
+ // Differentiable periodic potential. Gas and object receive opposite impulses.
+ const ax=Array.from({length:3},()=>[new Float64Array(n),new Float64Array(n)])
+ function gravity(){
+  if(!K)return
+  for(let d=0;d<3;d++)for(let j=0;j<n;j++){
+   let a=PI*((j+.5)/n-.5-pos[d]);ax[d][0][j]=(sin(a)/PI)**2;ax[d][1][j]=sin(2*a)/(2*PI)
+  }
+  for(let i=0;i<L;i++){
+   let x=i%n,y=(i/n|0)%n,z=i/(n*n)|0,h=s.soft**2+ax[0][0][x]+ax[1][0][y]+ax[2][0][z],p=pot[i]=-K/sqrt(h)
+   A[0][i]=p/h*ax[0][1][x];A[1][i]=p/h*ax[1][1][y];A[2][i]=p/h*ax[2][1][z]
+  }
+ }
+ function kick(dt){
+  if(!K)return
+  for(let d=0;d<3;d++){
+   let sum=0
+   for(let i=0;i<L;i++){let dp=dt*r[i]*A[d][i];U[d+1][i]+=dp;sum+=dp}
+   v[d]-=sum/(M*L)
+  }
+ }
+ // Open radiation along x, periodic gas. R in energy per volume.
+ function light(dt){
+  if(!s.beam&&!s.emit)return
+  let f=C*n*dt,net=0,impulse=0
+  for(let i=0;i<L;i+=n){
+   let a=incoming(i),b=plus[i+n-1],l=minus[i]
+   net+=b+l-a;impulse+=b-l-a
+   for(let j=i+n-1;j>i;j--)plus[j]+=f*(plus[j-1]-plus[j])
+   plus[i]+=f*(a-plus[i])
+   for(let j=i;j<i+n-1;j++)minus[j]+=f*(minus[j+1]-minus[j])
+   minus[i+n-1]*=1-f
+  }
+  out+=net*f/L;pxOut+=impulse*f/(L*C)
+  if(!s.opacity)return
+  for(let i=0;i<L;i++){
+   let a=-Math.expm1(-s.opacity*r[i]*C*dt),source=.5*s.emit*T[i]**4,
+       dp=a*(source-plus[i]),dm=a*(source-minus[i])
+   plus[i]+=dp;minus[i]+=dm;mx[i]+=(dm-dp)/C;e[i]-=dp+dm;heat-=(dp+dm)/L
+  }
+ }
+ function limit(){return min(g.primitive(),.8/(C*n*(s.half?2:1)),.18*s.soft/(.0001+hypot(...v)))}
+ function advance(dt){
+  gravity();kick(.5*dt)
+  for(let d=0;d<3;d++)pos[d]=wrap(pos[d]+v[d]*dt)
+  path+=hypot(v[0]-s.wind,v[1],v[2])*dt
+  g.primitive();g.advance(dt,false)
+  tmp.set(pot);gravity();kick(.5*dt)
+  // Split work across the two cells sharing each mass flux.
+  if(K)for(let d=0;d<3;d++)for(let i=0;i<L;i++){
+   let j=next[d][i],work=-.25*n*dt*g.mf[d][i]*(pot[j]+tmp[j]-pot[i]-tmp[i])
+   e[i]+=work;e[j]+=work
+  }
+  g.primitive();light(dt);g.primitive();time+=dt;steps++
+ }
+ function measure(anchor){
+  gravity()
+  let row=g.observe(),energy=row.energy+.5*M*hypot(...v)**2+out,px=M*v[0]+pxOut,py=M*v[1],pz=M*v[2],hot=0,behind=0,ahead=0,wb=0,wa=0,cur=0,spin=0,comp=0,spin2=0,tr=0,meanB=0,photons=0
+  const o=anchor?.pos||pos,u=anchor?.v||v,speed=hypot(u[0]-s.wind,u[1],u[2]),unit=speed>1e-8?[(u[0]-s.wind)/speed,u[1]/speed,u[2]/speed]:[1,0,0]
+  for(let i=0;i<L;i++){
+   let x=wrap(q[0][i]-o[0]),y=wrap(q[1][i]-o[1]),z=wrap(q[2][i]-o[2]),a=x*unit[0]+y*unit[1]+z*unit[2]
+   let dz=x*x+y*y+z*z-a*a,w=exp(-.5*(dz/.010+(abs(a)-.18)**2/.005))
+   let J=jmag[i]=hypot(D(bz,1,i)-D(by,2,i),D(bx,2,i)-D(bz,0,i),D(by,0,i)-D(bx,1,i))
+   compress[i]=-D(vel[0],0,i)-D(vel[1],1,i)-D(vel[2],2,i);tag[i]=label[i]/r[i];tr+=label[i]
+   B[i]=hypot(bx[i],by[i],bz[i]);hot=max(hot,T[i]);ray[i]=plus[i]+minus[i];photons+=ray[i]
+   if(a<0){
+    wb+=w;behind+=w*r[i];cur+=w*J;spin+=w*g.curl[i];comp+=w*compress[i];meanB+=w*B[i]
+    spin2+=w*(x*(my[i]-u[1]*r[i])-y*(mx[i]-u[0]*r[i]))
+   }else{wa+=w;ahead+=w*r[i]}
+   energy+=(r[i]*pot[i]+ray[i])/L;px+=(mx[i]+(plus[i]-minus[i])/C)/L;py+=my[i]/L;pz+=mz[i]/L
+  }
+  let m={time,steps,path,x:pos[0],y:pos[1],z:pos[2],vx:v[0],vy:v[1],vz:v[2],speed,behind:behind/wb,ahead:ahead/wa,current:cur/wb,rotation:spin/wb,compression:comp/wb,angularZ:spin2/behind,field:meanB/wb,hot,meanT:row.temp,photons:photons/L,heat,out,energy,px,py,pz,mass:row.mass,tag:tr/L,divB:row.divB,projection:row.projection}
+  if(!init)init={...m}
+  m.dE=(energy-init.energy)/abs(init.energy);m.dP=hypot(px-init.px,py-init.py,pz-init.pz);m.dMass=row.mass-init.mass
+  peak=max(peak,abs(m.dE));m.peak=peak
+  now=m;return m
+ }
+ measure()
+ return {s,pos,v,g,limit,advance,measure,get row(){return now},fields:[r,T,g.curl,compress,B,jmag,ray,tag],get time(){return time}}
+}
+
+function wakePage(){
+ const {min,max,abs,sin,cos,floor,PI}=Math,small=innerWidth<680,q=id=>document.getElementById('wk'+id),fmt=(n,d=3)=>abs(n)<.001&&n!==0?n.toExponential(2):n.toFixed(d)
+ const fields=['Density','Temperature','Vorticity','Compression','Magnetic strength','Current magnitude','Light energy','Cloud material']
+ const groups=[
+ ['Motion',[['speed','Object speed',0,1.1,.01],['wind','Wind along X',-.6,.6,.01],['mass','Object mass',.02,.24,.01],['pull','Gravity of object',0,.13,.005],['soft','Softening length',.07,.2,.005],['offset','Crossing offset',-.3,.3,.005]]],
+ ['Cloud',[['slab','Extra density',0,1.5,.05],['shear','Velocity variation',0,.18,.005],['B','Magnetic field',0,.4,.01],['tilt','Field angle °',0,90,1],['G','Gas self-gravity',0,.05,.005]]],
+ ['Light',[['beam','Incoming light',0,.12,.005],['opacity','Opacity',0,4,.05],['emit','Thermal emission',0,64,1]]]]
+ const btn=(id,t)=>'<button id="wk'+id+'">'+t+'</button>',opts=a=>a.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')
+ const measures={behind:'Wake density',ahead:'Upstream density',rotation:'Vorticity',compression:'Compression',current:'Current magnitude',angularZ:'Angular momentum z',field:'Magnetic strength',meanT:'Mean temperature',heat:'Light → gas',vx:'Object velocity X'}
+ main.innerHTML=`<div class="limit page" id="obs15"><div class="lh15"><div><div class="eyebrow"><i></i>Iris observatory &nbsp; / &nbsp; 04</div><h1>Moving wake</h1></div><a class="wklink" href="#iris/lens">← Universe in a box</a></div>
+ <div class="wkintro">What changes when a mass crosses a cloud? The <b>cyan</b> run uses your settings. The <strong>gold</strong> run repeats the same cloud with one change.</div>
+ <div class="wkgrid"><div class="wkleft">
+ <section class="wkstage"><div class="wktools"><select aria-label="View field" id="wkField">${opts(fields)}</select><select aria-label="Run to display" id="wkLayer">${opts(['With object','Control','Difference'])}</select>${btn('Fit','Fit')}</div>
+ <canvas aria-label="Three dimensional gas model. Drag to turn, use arrows to orbit and plus or minus to zoom." tabindex="0" id="wkSky"></canvas>
+ <div class="wkline"><span id="wkStamp"></span><span id="wkKey"></span></div>
+ <div class="wkbar">${btn('Play','Run')}${btn('Step','Step')}${btn('Reset','Reset')}<select id="wkRate" aria-label="Steps per frame"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+ <label><input id="wkSlice" type="checkbox" checked> Slice</label><label><input id="wkDots" type="checkbox" checked> Tracers</label><label><input id="wkFlow" type="checkbox"> Flow</label><label>Zoom <input aria-label="Zoom" type="range" id="wkZoom" min="65" max="240" value="100"></label></div></section>
+ <section class="wkgraph"><div class="wkbar"><select aria-label="Measurement" id="wkMetric">${Object.entries(measures).map(([k,m])=>'<option value="'+k+'">'+m+'</option>').join('')}</select><span id="wkNums"></span></div>
+ <canvas id="wkPlot" aria-label="Matched measurements through time"></canvas><p id="wkExplain"></p></section></div>
+ <div class="wkpanel"><label class="wkctrl">Control run<select id="wkControl"><option value="pull">Remove object pull</option><option value="beam">Remove incoming light</option><option value="B">Remove magnetic field</option><option value="speed">Start object at rest</option><option value="G">Remove gas self-gravity</option><option value="shear">Remove velocity variation</option></select></label><div class="wkbar"><label>Seed <input id="wkSeed" type="number" min="0" max="4294967295" value="214"></label>${btn('Random','Random')}<select aria-label="Cells per axis" id="wkGrid"><option value="8">8³ fast</option><option value="16" selected>16³</option><option value="32">32³ fine</option></select></div>
+ <div class="wktabs">${groups.map(([t],i)=>btn('Tab'+i,t)).join('')}</div>
+ ${groups.map(([_,sliders],i)=>'<div id="wkGroup'+i+'">'+sliders.map(([k,name,lo,hi,step])=>`<label class="wkslide"><span>${name}<output id="wkO${k}"></output></span><input type="range" min="${lo}" max="${hi}" step="${step}" id="wk${k}"></label>`).join('')+'</div>').join('')}
+ <p id="wkHint"></p><label><input type="checkbox" id="wkHalf"> Half timestep</label><p>Changing a starting value resets both runs. Each pass pauses at 0.85 model time units. Press Continue to watch longer.</p>
+ <div class="wkbar">${btn('Base','Defaults')}${btn('Null','No pull')}${btn('Dark','No light')}${btn('CSV','Save CSV')}</div></div></div>
+ <div id="wkStatus" role="status"></div>
+ <details class="wkread" open><summary>First lesson · Follow the gas</summary><p>Start with <b>Density</b>. The white point tracks the object. The dotted line follows its path in the cyan run. Choose a control to isolate a single effect. For light, choose Remove incoming light and watch Current magnitude. Thermal emission stays active. Each bright speck rides the gas. Rotate the cube to check whether two streaks really meet. Flow shows gas velocity in the box frame. The colored slice cuts through the object’s grid layer.</p>
+ <p>Choose <b>Difference</b>. Amber shows more than the control, blue shows less. Both are sampled at the same coordinates. Tracers in this view follow the cyan run. The color range rescales each step. Use the graph for comparisons over time. Try <b>No pull</b> and run again. At zero difference the slice goes dark. Restore defaults, then set the object’s speed to zero. Wind can still carry material past it.</p>
+ <p>Watch <b>Compression</b> for gas squeezing together and <b>Vorticity</b> for local rotation. Either can occur alone. <b>Cloud material</b> follows the fraction of gas tagged in the original dense layer. A bright clump can change its members.</p></details>
+ <details class="wkread"><summary>Check the numbers · Energy and assumptions</summary>
+ <p id="wkAudit"></p>
+ <p>All numbers use model units. The gas follows ideal magnetohydrodynamics with γ = 5/3. A first-order Rusanov flux spreads narrow structures. The magnetic field is projected to reduce divergence. Current is |∇×B| with μ₀ = 1. The periodic box repeats gas and gravity. Even on the first pass, waves may arrive through the opposite face. Repeat at 8³, 16³ and 32³ before trusting fine detail.</p>
+ <p>The body feels the opposite of the force it exerts. Its potential is −kM / √(ε² + Σ[sin(πΔx)/π]²). Softening ε limits the force near the center. Gas self-gravity has its own coupling and uses a periodic Poisson solve. The seeded velocity variation starts smooth. A rotating feature alone cannot establish turbulence.</p>
+ <p>Light travels along ±X at reduced speed 5. Each stream relaxes toward aT⁴/2 at rate 5κρ with equal and opposite energy and momentum exchange. Only the left face supplies light. Escaping light and input enter the balance. This grey approximation omits velocity corrections, scattering, ionization and spectral lines. Light influences the magnetic field through gas motion. No individual electron paths are resolved here.</p>
+ <p>Wake readings average two regions 0.18 box lengths behind and ahead along the object’s velocity relative to the initial wind. Both runs use the same regions. The weights are Gaussian with widths 0.071 along and 0.10 across, clipped at the midpoint. At zero relative speed the axis defaults to +X. Angular momentum uses gas mass in the rear region and velocity relative to the object. Temperature and light exchange are box-wide. CSV includes every sampled step and the initial conditions.</p>
+ <p>This model cannot establish a black hole, an event horizon, star formation, conversion into light or a Planck-scale process. Compare the methods with <a href="https://arxiv.org/abs/2201.11753" target="_blank" rel="noopener">relativistic wind simulations</a>, <a href="https://arxiv.org/abs/astro-ph/0611003" target="_blank" rel="noopener">radiation hydrodynamics</a> and <a href="https://arxiv.org/abs/2512.04166" target="_blank" rel="noopener">observations of RBH-1</a>.</p></details><div class="mates15"><a class="wklink" href="#iris/lens">Universe in a box</a> · <a class="wklink" href="#labs">Garage</a></div></div>`
+ let s={...wakeDefaults},a,b,running=false,trail=[],data=[],angle=-.32,pitch=.35,pointer,frame,cut=.85,dead=false,last=0,err='',tab=0
+ const sky=q('Sky'),plot=q('Plot'),count=small?760:1750
+ let clouds=[],tails=[]
+ const colors=Array.from({length:128},(_,i)=>{
+  let keys=[[44,112,208],[44,217,247],[204,255,250],[255,199,103],[255,112,48]],p=i/128*4,k=floor(p)
+  return 'rgb('+keys[k].map((c,j)=>Math.round(c+(p-k)*(keys[k+1][j]-c))).join(',')+')'
+ })
+ function fit(c){
+  let d=min(devicePixelRatio||1,1.7),w=c.clientWidth,h=c.clientHeight
+  if(c.width!==Math.round(d*w)||c.height!==Math.round(d*h)){c.width=Math.round(d*w);c.height=Math.round(d*h)}
+  let ctx=c.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);return [ctx,w,h]
+ }
+ function draw(){
+  let [p,w,h]=fit(sky),scale=min(w*.69,h*.68)*q('Zoom').value/100,ca=cos(angle),sa=sin(angle),cp=cos(pitch),sp=sin(pitch)
+  const project=(x,y,z)=>[w*.5+scale*(ca*x+sa*z),h*.5+scale*(sp*(ca*z-sa*x)-cp*y)]
+  function line(x,y,color,width=1){p.beginPath();p.moveTo(...x);p.lineTo(...y);p.strokeStyle=color;p.lineWidth=width;p.stroke()}
+  const layer=+q('Layer').value,f=+q('Field').value,g=layer===1?b:a,n=s.grid,X=a.fields[f],Y=b.fields[f],val=i=>layer===2?X[i]-Y[i]:layer===1?Y[i]:X[i]
+  let lo=Infinity,hi=-Infinity
+  for(let i=0;i<X.length;i++){lo=min(lo,val(i));hi=max(hi,val(i));if(layer!==2){lo=min(lo,X[i],Y[i]);hi=max(hi,X[i],Y[i])}}
+  if(layer===2||f===3){hi=max(abs(lo),abs(hi));lo=-hi}
+  const norm=i=>hi-lo<1e-11?.4:max(0,min(1,(val(i)-lo)/(hi-lo))),color=i=>colors[floor(norm(i)*127)]
+  q('Key').innerHTML=fmt(lo)+'<i></i>'+fmt(hi)
+  q('Stamp').textContent='t '+fmt(a.time)+'  ·  '+a.row.steps+' steps'
+  for(let j=0;j<8;j++)for(let d=0;d<3;d++)if(!(j>>d&1)){
+   let u=[(j&1)-.5,(j>>1&1)-.5,(j>>2&1)-.5],v=u.slice();v[d]=.5
+   line(project(...u),project(...v),'#5796ac72')
+  }
+  const plane=n*n*floor((a.pos[2]+.5)*n)
+  for(let j=0;j<n*n;j++){
+   let i=plane+j,x=g.g.coord[0][i],y=g.g.coord[1][i],z=g.g.coord[2][i]
+   if(q('Slice').checked){
+    p.globalAlpha=layer===2||f===3?.82*abs(val(i))/max(hi,1e-11):.10+.60*norm(i)
+    p.beginPath();for(let [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]])p.lineTo(...project(x+u*.49/n,y+v*.49/n,z))
+    p.fillStyle=color(i);p.fill();p.globalAlpha=1
+   }
+   if(q('Flow').checked&&j%max(1,n/16)===0){
+    let u=g.g.vel,t=1.8/n,m=project(x+u[0][i]*t,y+u[1][i]*t,z+u[2][i]*t)
+    line(project(x,y,z),m,'#aae8f5ad');p.fillStyle='#fff';p.fillRect(...m,1.8,1.8)
+   }
+  }
+  if(q('Dots').checked){
+   const arr=clouds[layer===1?1:0]
+   p.globalCompositeOperation='lighter'
+   for(let k=0;k<arr.length;k+=12){
+    let x=arr[k],y=arr[k+1],z=arr[k+2],i=floor((x+.5)*n)+n*floor((y+.5)*n)+n*n*floor((z+.5)*n),v=norm(i),[u,l]=project(x,y,z),hue=color(i)
+    let I=layer===2||f===3?abs(val(i))/max(hi,1e-11):.28+.72*v
+    p.globalAlpha=.68*I;p.fillStyle=hue;p.fillRect(u-1,l-1,2,2)
+    p.globalAlpha=.14*I;p.fillRect(u-2.4,l-2.4,4.8,4.8)
+    const path=tails[layer===1?1:0]
+    p.beginPath();p.moveTo(u,l)
+    for(let j=2;j<path.length;j+=2){
+     const old=path[j]
+     if(abs(x-old[k])>.45||abs(y-old[k+1])>.45||abs(z-old[k+2])>.45)break
+     p.lineTo(...project(old[k],old[k+1],old[k+2]))
+    }
+    p.globalAlpha=.32*I;p.strokeStyle=hue;p.lineWidth=.85;p.stroke()
+   }
+   p.globalAlpha=1;p.globalCompositeOperation='source-over'
+  }
+  for(let j=0;j<trail.length;j+=2){let m=project(...trail[j]);p.fillStyle='#fff9';p.fillRect(...m,1.5,1.5)}
+  let m=project(...a.pos),halo=p.createRadialGradient(...m,1,...m,21)
+  halo.addColorStop(0,'#fff');halo.addColorStop(.24,'#84efeeaa');halo.addColorStop(1,'#51e4ff00')
+  p.fillStyle=halo;p.fillRect(m[0]-21,m[1]-21,42,42)
+  p.beginPath();p.arc(...m,4,0,2*PI);p.fillStyle='#fff';p.fill()
+  p.strokeStyle='#ffffff9e';p.beginPath();p.arc(...m,9,0,2*PI);p.stroke()
+  for(let i=0;i<3;i++){let d=[0,0,0];d[i]=23/scale;let [x,y]=project(...d),v=[x-w/2+38,y-h/2+h-33],c=['#f8ba7e','#8bfff3','#89a5ff'][i];line([38,h-33],v,c);p.fillStyle=c;p.fillText('XYZ'[i],v[0]+2,v[1]-2)}
+  chart()
+ }
+ function chart(){
+  const k=q('Metric').value,r=a.row,u=b.row,d=r[k]-u[k],[p,w,h]=fit(plot)
+  q('Nums').innerHTML='<b>'+fmt(r[k])+'</b> &nbsp; <strong>'+fmt(u[k])+'</strong> &nbsp; Δ '+fmt(d)
+  let lo=Infinity,hi=-Infinity
+  for(let pair of data)for(let x of pair){lo=min(lo,x[k]);hi=max(hi,x[k])}
+  let pad=max((hi-lo)*.14,.00001);lo-=pad;hi+=pad
+  p.font='11px monospace'
+  for(let i=0;i<3;i++){
+   let y=10+i*(h-32)/2;p.fillStyle='#9eb8cf';p.fillText(fmt(hi-i*(hi-lo)/2),4,y+4);p.fillStyle='#273e50';p.fillRect(67,y,w-77,1)
+  }
+  let x0=data[0][0].time,x1=max(cut,r.time)
+  for(let i=0;i<2;i++){
+   p.beginPath();p.strokeStyle=i?'#ffc782':'#71f8ec';p.lineWidth=2;p.setLineDash(i?[4,4]:[])
+   for(let pair of data){let m=pair[i];p.lineTo(67+(w-78)*(m.time-x0)/(x1-x0),10+(h-32)*(hi-m[k])/(hi-lo))}
+   p.stroke()
+  }
+  p.setLineDash([]);p.fillStyle='#98b3ca';p.fillText(fmt(x0),67,h-4);p.fillText('Model time',w*.5-12,h-4);p.fillText(fmt(x1),w-48,h-4)
+  q('Explain').textContent=(abs(d)<1e-9?'Both runs agree at this precision.':measures[k]+' is '+fmt(abs(d))+(d>0?' higher':' lower')+' with the object’s pull.')+' The plot follows both runs at equal times.'
+  q('Status').textContent=err||('Relative speed '+fmt(r.speed)+'   ·   Travel through wind '+fmt(r.path)+' box lengths   ·   Max energy drift '+fmt(100*max(r.peak,u.peak),5)+'%'+(r.path>=.95?'   ·   Earlier wakes may overlap.':''))
+  q('Audit').textContent='With pull, gas mass change '+fmt(r.dMass)+', momentum error '+fmt(r.dP)+', energy change '+fmt(r.dE*100,5)+'%, net light out '+fmt(r.out)+', RMS divergence of B '+fmt(r.divB)+'. The ledger includes the object, binding, gas, magnetic and light energy. Small residuals do not guarantee accurate spatial detail.'
+ }
+ function play(flag){running=flag&&!err;q('Play').textContent=running?'Pause':a.time>=cut-1e-9?'Continue':'Run'}
+ function reset(go=false){
+  err='';data=[];trail=[];cut=.85
+  a=wakeRun(s);b=wakeRun({...s,[q('Control').value]:0});data.push([a.measure(),b.measure(a)])
+  clouds=[a,b].map(g=>{let random=EngineKit.mulberry32(s.seed+7),arr=new Float64Array(count*12)
+   for(let h=0;h<arr.length;h+=12){for(let i=0;i<3;i++)arr[h+i]=random()-.5;g.g.sample(arr,h)}return arr})
+  tails=clouds.map(arr=>[arr.slice()])
+  for(let [k,v] of Object.entries(s)){
+   let id={grid:'Grid',seed:'Seed',half:'Half'}[k]||k
+   if(id==='Half')q(id).checked=v
+   else q(id).value=v
+   if(q('O'+k))q('O'+k).textContent=v
+  }
+  q('Step').disabled=q('Play').disabled=false;play(go);draw()
+ }
+ function advance(){
+  if(a.time>=cut-1e-9)cut+=.85
+  try{
+   let dt=min(a.limit(),b.limit(),cut-a.time)
+   a.advance(dt);b.advance(dt);trail.push(a.pos.slice());if(trail.length>260)trail.shift()
+   data.push([a.measure(),b.measure(a)])
+   for(let j=0;j<2;j++){
+    let arr=clouds[j],g=j?b:a
+    for(let h=0;h<arr.length;h+=12){
+     for(let d=0;d<3;d++){let x=arr[h+d]+dt*arr[h+3+d];arr[h+d]=x-floor(x+.5)}
+     g.g.sample(arr,h)
+    }
+    tails[j].unshift(arr.slice());if(tails[j].length>13)tails[j].pop()
+   }
+   if(a.time>=cut-1e-9)play(false)
+  }catch(e){err=e.message;play(false);q('Step').disabled=q('Play').disabled=true}
+ }
+ function tick(t){
+  if(dead)return
+  if(running&&!document.hidden&&t-last>32){
+   last=t;for(let i=0;i<+q('Rate').value&&running;i++)advance()
+   draw()
+  }
+  frame=requestAnimationFrame(tick)
+ }
+ function show(i){
+  groups.forEach((_,k)=>{q('Tab'+k).setAttribute('aria-pressed',k===i);q('Group'+k).hidden=k!==i})
+  q('Hint').textContent=['Set the object and gas moving together or against each other. Softening spreads the pull near the center.','Try a thicker cloud, tilt the field or let the gas attract itself. A new seed changes the velocity pattern.','The beam enters from the left. Gas absorbs and emits light. Set opacity to zero for light that passes straight through.'][i]
+ }
+ groups.forEach(([_,rows],i)=>{q('Tab'+i).onclick=()=>show(i);for(let [k] of rows)q(k).oninput=e=>{s[k]=+e.target.value;reset(running)}})
+ q('Half').onchange=e=>{s.half=e.target.checked;reset(running)}
+ q('Seed').onchange=e=>{s.seed=max(0,min(4294967295,floor(+e.target.value)));reset(running)}
+ q('Grid').onchange=e=>{s.grid=+e.target.value;reset(running)}
+ q('Random').onclick=()=>{s.seed=crypto.getRandomValues(new Uint32Array(1))[0];reset(running)}
+ q('Control').onchange=()=>{if(q('Control').value==='beam')q('Metric').value='current';reset(running)}
+ q('Base').onclick=()=>{q('Control').value='pull';q('Field').value=q('Layer').value='0';q('Metric').value='behind';show(0);s={...wakeDefaults};reset()}
+ q('Null').onclick=()=>{q('Control').value='pull';s.pull=0;show(0);reset()}
+ q('Dark').onclick=()=>{s.beam=s.emit=0;show(2);reset()}
+ q('Play').onclick=()=>play(!running)
+ q('Step').onclick=()=>{play(false);advance();play(false);draw()}
+ q('Reset').onclick=()=>reset()
+ q('Fit').onclick=()=>{pitch=.35;angle=-.32;q('Zoom').value=100;draw()}
+ for(let k of ['Layer','Field','Slice','Dots','Flow','Zoom','Metric'])q(k).oninput=draw
+ sky.onpointerdown=e=>{sky.setPointerCapture(e.pointerId);pointer=[e.clientX,e.clientY]}
+ sky.onpointermove=e=>{if(pointer){angle+=(e.clientX-pointer[0])*.009;pitch=max(-1.57,min(1.57,pitch+(e.clientY-pointer[1])*.009));pointer=[e.clientX,e.clientY];draw()}}
+ sky.onlostpointercapture=()=>pointer=null
+ sky.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key))return;e.preventDefault();angle+=e.key==='ArrowRight'?.1:e.key==='ArrowLeft'?-.1:0;pitch+=e.key==='ArrowUp'?.1:e.key==='ArrowDown'?-.1:0;q('Zoom').value=+q('Zoom').value+(e.key==='+'?10:e.key==='-'?-10:0);draw()}
+ q('CSV').onclick=()=>{
+  const keys=Object.keys(data[0][0]),str=[['run','control_zeroed',...Object.keys(s).map(k=>'initial_'+k),...keys],...data.flatMap(pair=>pair.map((m,i)=>[i?'control':'coupled',q('Control').value,...Object.values(s),...keys.map(k=>m[k])]))].map(r=>r.join(',')).join('\n')
+  let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([str],{type:'text/csv'}));link.download='moving-wake-'+s.seed+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+ }
+ const ro=new ResizeObserver(()=>{if(!dead)draw()})
+ show(0);reset(!reduce());ro.observe(sky);ro.observe(plot);frame=requestAnimationFrame(tick)
+ clean=()=>{dead=true;ro.disconnect();cancelAnimationFrame(frame)}
+}
+
+function firstLesson(i,a,ask,dialog){
+ const box=document.createElement('details')
+ box.className='miniLesson'
+ const holder=document.querySelector('.labdetail .volgrid,.labdetail .dual')||document.querySelector('.labsource')
+ holder.before(box)
+ const heading='<summary>First lesson · '+(a?'Try one change':'Weigh two explanations')+'</summary>'
+ if(!a){
+  box.innerHTML=heading+'<p>'+esc(ask)+'</p><p><b>Learn</b> · Put the question in your own words. Write down one observation and separate it from your interpretation.</p><p><b>Explore</b> · Try a second explanation that fits the same observation. Read the sources below and look for a detail that favors either one.</p><p><b>Investigate</b> · What would you need to find to change your mind? If the question is about meaning or faith, name the assumption a measurement alone cannot settle.</p>'
+  return
+ }
+ const [x,,,,x0]=a.X,[y,,,,y0]=a.Y
+ let start=+x0,end=+y0,next=end
+ function choices(axis){const [,lo,hi,step,v]=axis;return [+v,...[.25,.75,.1,.9,0,1,.5].map(t=>+(+lo+Math.round(t*Math.floor((hi-lo)/step+1e-8))*step).toPrecision(12))]}
+ for(let v of choices(a.X)){
+  let h=choices(a.Y).filter(k=>Number.isFinite(a.fn(v,k))).sort((u,w)=>Math.abs(a.fn(v,w)-a.fn(v,end))-Math.abs(a.fn(v,u)-a.fn(v,end)))
+  if(h.length&&Math.abs(a.fn(v,h[0])-a.fn(v,end))>1e-11){start=v;next=h[0];break}
+ }
+ box.innerHTML=heading+`<p><b>Learn</b> · ${esc(ask)} Watch <b>${esc(a.label)}</b>. The gold point shows the reading at the first slider’s position. The second slider redraws the curve. A flat stretch means this reading barely changes there.</p>
+ <p><b>Explore</b> · Hold ${esc(x)} at ${start}. Change ${esc(y)} from ${end} to ${next}. Predict whether the reading will rise, fall or stay level.</p>
+ <div><button type="button">Try A</button><button type="button">Try B</button><button type="button">Start over</button><output aria-live="polite"></output></div>
+ <p><b>Investigate</b> · ${esc(a.tip)} Check the equation below. Which assumption would you test with a real measurement?</p>`
+ const buttons=Array.from(box.querySelectorAll('button')),note=box.querySelector('output')
+ buttons.forEach((btn,k)=>btn.onclick=()=>{
+  const X=document.getElementById('labX'),Y=document.getElementById('labY')
+  X.value=k===2?x0:start;Y.value=k===1?next:end
+  for(let el of [X,Y])el.dispatchEvent(new Event('input',{bubbles:true}))
+  let v=a.fn(+X.value,+Y.value),d=v-a.fn(start,end)
+  note.textContent=k===2?'Original settings restored.':(k?'B':'A')+' = '+PM.f(v)+(k?'   ·   change from A '+PM.f(d):'')
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===k&&k<2))
+ })
+ for(let id of ['labX','labY'])document.getElementById(id).addEventListener('input',()=>{note.textContent='';buttons.forEach(b=>b.setAttribute('aria-pressed',false))})
+}
 
 // Fixed identities. Distances use the nearest periodic image. Shape uses continuous paths.
 function strandTrack(sys,id,count){
@@ -14779,7 +15267,7 @@ function lens15(){
  const label=(k,v)=>`<span>${k}</span><b>${v}</b>`
  main.innerHTML=`<div class="limit page" id="obs15">
  <div class="lh15"><div><div class="eyebrow"><i></i>Iris observatory</div><h1>Universe in a box</h1></div>
- <nav aria-label="Physical model" class="segments15" id="l15modes">${modes.map(([v,l])=>btn(v,l)).join('')}</nav></div>
+ <nav aria-label="Physical model" class="segments15" id="l15modes">${modes.map(([v,l])=>btn(v,l)).join('')}<button type="button" id="l15wake" onclick="location.hash='iris/wake'">Moving wake →</button></nav></div>
  <div id="l15domain"><label>Box side <select id="l15side"><option value="1">1× · Original</option><option value="2">2× · 8× volume</option><option value="4">4× · 64× volume</option></select></label>
  <span>Changing size restarts the same cloud. Larger boxes give it room to spread. Each field cell grows too.</span></div>
  <section id="l15layout">
