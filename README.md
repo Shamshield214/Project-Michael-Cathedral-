@@ -1,41 +1,41 @@
-# Project-Michael-Cathedral-
-It just is. 
+# Project Michael · The Cathedral
 
-## The Cathedral — current integrated build (Iris 05 WIP)
+It just is.
 
-[Download the project ZIP](https://github.com/Shamshield214/Project-Michael-Cathedral-/archive/refs/heads/main.zip) and extract it. Open **index.html** in a current browser. Keep the iris05 folder beside it. To save a single portable HTML, open **Offline.html** from the extracted folder and choose **Save standalone HTML**. No installation or server is needed. This is the single current Cathedral, including the existing archive, Scripture, studies, thermal contact, R13 and the 3D observatory with relaxation measurements. Older versioned files are historical build inputs, not alternative current releases. Future upgrades belong in this same application.
+**Iris 05 · Work in progress**
 
-### Iris observatory — what stays together?
+[Download the Cathedral](https://github.com/Shamshield214/Project-Michael-Cathedral-/archive/refs/heads/main.zip). Extract the ZIP and open **index.html** with the **assets** folder beside it. The entire site runs locally in a modern browser.
 
-Open **Iris 3D → Charged field**. Select a box size and field model before starting. Changing either restarts the simulation. Let a formation develop, then scroll to **What stays together?**. Set Wind to 0 to release what is already on screen. Otherwise the drive runs for the chosen wind time first. Press **Run cycle**. The drive shuts off, the cloud evolves freely under the remaining fields, then the drive returns. The phase lengths use model time.
+**Want one file to keep or share?** Choose **Save standalone HTML** on the Cathedral home page or in the footer. That copy includes the music, artwork, study labs, Scripture, research archive and all of Iris. It opens offline on its own.
 
-- **Largest group** tracks size regardless of membership. A group has at least three particles linked through the selected distance, including across periodic faces. A chain of points can connect two knots. Repeat at different distances.
-- **Original links** tracks whether the same neighbors are still close. Each group member gets one nearest partner at release. Groups are identified by a representative particle ID. Lifetimes CSV records the first sample when no more than half of the original links remain close during rest. Blank times mean the crossing was not observed.
-- **Velocity alignment** tracks directions even after separation. Amber shows a repeatable charge-matched shuffle. This baseline does not control for density or common forcing.
-- **Cycle CSV** samples every 0.2 time units. Export both tables before changing settings or starting another test. Save run preserves the physical interventions for playback. The cycle report and tag selections are separate.
-- The optional cutoff removes imposed E and B during rest. Live feedback, if selected, remains active. Editing the physics interrupts the schedule.
+## Watch a strand break up
 
-**Graph guide.** In a study lab the first slider selects the gold point. The second changes the curve. A 3D response surface can keep its shape while the selected cross section moves. In Iris, time graphs need elapsed simulation time. A constant quantity can legitimately stay flat. Links and trails are drawing aids.
+Open **Iris 3D → Charged field**. Choose a box size before starting. Pin the stirrer, let the cloud wind up, then find **What stays together?** Set **Wind** to zero to release what you see now. Choose the rest and restart times and press **Run cycle**. Turn off the links and rotate the view to check whether bright spots overlap only from one angle.
 
-### Scope
+- **Largest group** counts particles in the biggest connected group of at least three. One thin chain can connect two knots, even across opposite faces of the periodic box.
+- **Original links** follows the same nearest neighbors chosen at release. A group can keep its size while its members change. Repeat at several contact distances.
+- **Velocity alignment** measures how similarly partners move. The amber comparison shuffles partners within charge classes. Common forcing and local density can still matter.
+- **Cycle CSV** samples every 0.2 model time units. **Lifetimes CSV** records when half or fewer of the original links remain during rest. A blank means that crossing was never observed. Export before starting a new trial.
 
-This is a normalized particle experiment with a prescribed drive. Live Maxwell is experimental. Check field resolution, time step and energy residual before interpreting results. The largest box has 64 times the volume at fixed particle count and grid dimensions. Cluster breakup, persistence and recovery are open outcomes.
+Changing box size or field model restarts the run. A larger box also enlarges the grid cells. Releasing the drive leaves the other fields active unless you enable the cutoff for imposed fields. Live feedback can still act. The simulation uses normalized units. Check energy residuals, resolution and step size before interpreting a run. Seed 214 is an example. No outcome is required.
 
-### Development
+## Reading the graphs
 
-The charged viewer runs JavaScript with the existing Blood/WebAssembly kernels. Python rebuilds the package. The GitHub folder copy uses 16 asset scripts for the same offline content. The study archive and earlier labs are embedded. No network is required to run the local build.
+In a numerical study lab the first slider moves the gold point. The second recalculates the curve. Watch the selected slice on the 3D surface. In Iris, press **Step** or run the simulation to advance a time plot. Constant quantities can stay flat.
 
-The source archive includes rebuild tools and numerical and browser checks. For a repository rebuild, run these commands from the repository root with Python 3, Node 24 and Python Playwright installed. Pass a local Chromium executable to browser tests.
+## Rebuild and test
+
+[Source.zip](Source.zip) contains the source, rebuild tools, tests and results. Extract it into a folder named **build** beside **index.html**. Python 3 restores the embedded base locally and rebuilds the site. No separate historical download is needed. The browser uses JavaScript and embedded WebAssembly compiled from Blood.
+
+Run from the extracted build folder. The last two checks use Node 24 and Python Playwright with a Chromium executable.
 
 ```sh
-mkdir -p src/rev
-cp Michael_Iris_04_7.html src/rev/
-cd src/iris05
+python assemble.py
+python restore.py
 python build.py
 python split.py
 node relaxation_test.cjs
-python cycle_browser.py /path/to/chromium
-python packaged.py /path/to/chromium
+bash checks.sh /path/to/chromium
 ```
 
-[Source and checks](Iris_05_Relaxation_Source.zip) · [Experiment results](src/iris05/RESULTS.md)
+[Earlier builds and audits](https://github.com/Shamshield214/Project-Michael-Cathedral-/tree/8d8223fb4718285d0386ed608642dada72410ef3e888326ffe2df328cf21de0f) remain in Git history.
