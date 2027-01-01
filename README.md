@@ -15,12 +15,24 @@ Choose **3D duel** beneath Shamshield and Sentinel on the Cathedral home page or
 - **Ascend** gathers energy and unfolds Sentinel’s armor.
 - **Scythe** sweeps across a braced shield. **Overhead** raises the guard.
 - **Crescent** deflects the green arc. **Pulse** sends a wave across the shield.
+- **Volley** fires three bolts. Look for Sentinel to change the angle of the guard at 1.91, 2.38 and 2.85 seconds.
 
 For a close look at the scythe, pause **Scythe** and scrub to the start. Look for the green blade curling back toward the split socket and the loose blue ties below the grip. Move to 2.44 seconds to see the shield catch the swing.
 
-Drag or use arrow keys on the scene to orbit. Pause, scrub, or use quarter speed to study a pose. **Cycle** advances through all five moves. With reduced motion enabled, choosing a move holds a pose until you press Play.
+Drag or use arrow keys on the scene to orbit. Pause, scrub, or use quarter speed to study a pose. **Cycle** advances through all six moves. With reduced motion enabled, choosing a move holds a pose until you press Play.
 
-In **Tune the field**, change charge time to alter the glow or ripple speed to change how fast a disturbance travels. The stage uses the same exponential transfer kernel as valve timing and the wave lab’s periodic one-dimensional integrator. The shield maps the resulting samples to rings. The poses and impacts are choreographed, and cyan marks recovery in the animation. The duel does not score evidence or modify a running experiment.
+**Banter** switches the text exchange on or off. Scrub backward to reread a line. Replay the same move to get a different exchange, or try maxing out attack power. There is no speech audio.
+
+Open **Tune the field** to hold a pose at **Charge**, **Impact** or **Ripple**. Dragging a slider pauses on a relevant frame. Choose **Play** to continue.
+
+| Control | What to watch |
+| --- | --- |
+| Charge time | A shorter time makes the glow build faster. |
+| Attack power | Turn it up for more sparks and stronger recoil. |
+| Guard radius | Watch the edges of the shield field expand or contract. |
+| Ripple speed | Look for the moving band of light after a strike. |
+
+The stage uses the same exponential transfer kernel as valve timing and the wave lab’s periodic one-dimensional integrator. The shield maps the resulting samples to rings. The poses and impacts are choreographed, and cyan marks recovery in the animation. The duel does not score evidence or modify a running experiment.
 
 The WebGL figures wear textures from the original Cathedral artwork. Devices without WebGL get a simpler untextured 3D view. The motion uses the humanoid rig and nine Quaternius clips from [Bloodlathe](https://github.com/Sstobo/bloodlathe). All data is embedded.
 
