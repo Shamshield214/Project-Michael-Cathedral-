@@ -8,18 +8,22 @@ It just is.
 
 This file runs offline on its own. It includes the 04.7 Cathedral, music, art, study labs, archive, Scripture, R13, thermal contact and the upgraded Iris 3D observatory. If you saved an earlier copy that says “Missing assets,” replace it with this file.
 
-## Run a moving wake
+## Open wake · Pocket lab
 
-Open **Iris 3D → Moving wake**. Press **Run** if paused. Drag the cube to orbit. Choose **Difference** to subtract the gold control from the cyan run cell by cell. Use **Step** to watch individual updates and **Save CSV** for both histories and settings. The cube is periodic for gas and gravity. **Continue** can bring the object through a previous wake.
+Open **Iris 3D → Open wake**. Press **Run** if paused. The camera follows the mass. Gas flows through the moving view. Material that leaves is discarded and fresh gas arrives upstream. The world position can keep increasing or reverse direction. Playback continues while the page is active, without a round timer.
 
-1. Leave the control on **Remove object pull**. Compare wake density, compression and vorticity. The marker follows the main object in both views.
-2. Choose **No pull** and run again. Both runs should coincide. Return to **Defaults** for another pass.
-3. Select **Remove incoming light**. Compare current magnitude at ordinary opacity and at zero opacity. This compares gas response to illumination while both runs can emit light.
-4. Change the seed and repeat on a finer grid. The seed changes the initial velocity variation. When that variation is zero, the seed has no effect.
+1. **Watch a cloud cross.** Choose Cloud fraction. The original dense layer carries a tracer. Use Send cloud for another pass. Arrival depends on relative motion. Release pull lets the disturbed gas continue without the mass attracting it.
+2. **Measure the wake.** Choose Pin A and tap behind the mass. Place B ahead of it. Set Depth to sample a different plane. Read both values, the distance between them and the profile along the connecting line. Use Profile CSV for the interpolated profile and Slice CSV for a whole section.
+3. **Test illumination.** In Control choose Remove beam and try Light pulse. Inspect Current magnitude. Repeat at zero opacity. With no energy or momentum exchange, the gas should agree.
+4. **Check the method.** Try No pull to compare identical runs. Restore Defaults, then repeat with Wider view, Half step and a finer mesh. Check solver runs a small Alfvén wave at three resolutions and measures error against a linear traveling wave.
+5. **Use your own data.** Choose a history measurement and import a time,value CSV in model units. The overlay shows the root mean square error where times overlap. CSV template exports actual simulation samples for a round-trip check. Match the units, probe location and initial conditions before interpreting the error.
+6. **Keep the run.** Save session downloads an .iris file with both solver states. Resume file restores them paused. Save History CSV before reset or resume. History holds the most recent 6,000 display updates and starts fresh on resume. The session omits old plot samples, imported observations and cosmetic tracer trails.
 
-The two runs share the same time steps. The model couples a softened moving mass to a magnetized gas. The field changes as gas moves. A simplified pair of light streams carries energy and momentum along one axis. Gas self-gravity is optional and starts off. The diagnostic measures magnetic curl in model units. This experiment cannot resolve a black hole, an accretion horizon, star formation, or microscopic emission physics.
+Use 8 cells across the stream for speed on a phone. The 24 and 32 settings can be slow on a desktop too. Expand gives the camera more room. Zoom and orbit do not change the calculation. Setup changes restart both runs. The three live interventions preserve elapsed time.
 
-In the seed 214 example the gas behind the mass was denser than the control on three grids. The size of the excess and the rotation reading depend strongly on resolution. See RESULTS.md inside Source.zip for the measurements and numerical limits.
+The lab runs locally with a Blood/WebAssembly transport kernel. It solves a finite moving region of ideal magnetized gas interacting with a softened gravitating mass. Light transport uses two directions and one frequency-averaged opacity. This is a numerical experiment in model units. It cannot resolve an event horizon, microscopic plasma processes, gas self-gravity or stellar collapse. Open boundaries can reflect waves. In a seed 214 test, increasing view width by half at the same spacing changed the rear density excess by about 22% at t = 3.5. See RESULTS.md in Source.zip for the measurements.
+
+The earlier periodic run remains accessible under **What the instruments measure** for reproducing prior work.
 
 ## Start with one change
 
@@ -78,7 +82,9 @@ In a numerical study lab the first slider moves the gold point. The second recal
 ```sh
 python build.py
 node relaxation_test.cjs
-node wake_test.cjs
+node tool_test.cjs
+node flow_test.cjs
+node endurance.cjs
 bash checks.sh /path/to/chromium
 ```
 
