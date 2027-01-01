@@ -8,6 +8,18 @@ It just is.
 
 This file runs offline on its own. It includes the 04.7 Cathedral, music, art, study labs, archive, Scripture, R13, thermal contact and the upgraded Iris 3D observatory. If you saved an earlier copy that says “Missing assets,” replace it with this file.
 
+## Spar with the two guides
+
+Choose **3D duel** beneath Shamshield and Sentinel on the Cathedral home page or inside the Forge. **Expand VS** keeps the original illustrated view. The roaming guide still uses its orb.
+
+- **Ascend** gathers energy and unfolds Sentinel’s armor.
+- **Scythe** sweeps across a braced shield. **Overhead** raises the guard.
+- **Crescent** deflects the green arc. **Pulse** sends a wave across the shield.
+
+Drag or use arrow keys on the scene to orbit. Pause, scrub, or use quarter speed to study a pose. **Cycle** advances through all five moves. With reduced motion enabled, choosing a move holds a pose until you press Play.
+
+In **Tune the field**, change charge time to alter the glow or ripple speed to change how fast a disturbance travels. The stage uses the same exponential transfer kernel as valve timing and the wave lab’s periodic one-dimensional integrator. The shield maps the resulting samples to rings. The poses and impacts are choreographed, and cyan marks recovery in the animation. The duel does not score evidence or modify a running experiment.
+
 ## Watch a strand break up
 
 Open **Iris 3D → Charged field**. Choose a box size before starting. Pin the stirrer, let the cloud wind up, then find **What stays together?** Set **Wind** to zero to release what you see now. Choose the rest and restart times and press **Run cycle**. Turn off the links and rotate the view to check whether bright spots overlap only from one angle.
