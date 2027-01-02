@@ -2,11 +2,34 @@
 
 It just is.
 
-**Iris 05 · Work in progress**
+**Iris 06 · Connective Tissue · Work in progress**
 
 **[Download index.html](https://github.com/Shamshield214/Project-Michael-Cathedral-/raw/refs/heads/main/index.html)** and open the saved file in a browser. If the browser displays the source, use **Save as** and keep the .html extension. GitHub's code preview does not run the page.
 
 This file runs offline on its own. It includes the 04.7 Cathedral, music, art, study labs, archive, Scripture, R13, thermal contact and the upgraded Iris 3D observatory. If you saved an earlier copy that says “Missing assets,” replace it with this file.
+
+## Watch the cloud wind up and let go
+
+Open **Iris 3D → Charged field → Run coupled**. A gold line shows the axis of the stir. Drag to look down it, then turn the view sideways. Under **Drive → Rotation**, try a fixed axis, point it anywhere, sweep it around a cone with **Precession**, or switch to a **Free rotor** that trades angular momentum with the particles. The rotor has a fixed pivot. It can slow down or tip as the cloud pushes back.
+
+Press **Coast** to turn off the stir and both imposed fields. The electric forces between particles, gravity and pressure continue at your chosen settings. Use **Physics** to change one at a time. This is an idealized particle experiment in model units. The light on screen is a display effect. A bright knot alone cannot tell you whether particles are bound.
+
+### A test you can repeat
+
+1. Open **Compare the axes** below the view. Choose **Fixed Z**, then **Run 8 + 8**. The stir runs for eight time units and stays off for the next eight. The test pauses at the end. Press Play to keep going.
+2. Repeat with **Precession**, **Free rotor** and **Drive off** using the same seed. These presets set both imposed fields to zero. The second copy always has its drive off.
+3. Read **Directional spread index**. Imagine plotting every particle's velocity as an arrow from the same point. Zero means the arrows have equal variance in all directions. One means the variation lies along a line. A flat, circular spread scores 0.5. The score cannot count jets or identify a tunnel.
+4. Change the seed, then try **Physics → Half time step**. Use **Check half steps** for a quick numerical comparison of the first 180 recorded steps or fewer.
+
+Across seeds 214, 19 and 137, the average precessing cloud went from 0.519 at release to 0.270 eight time units later. The fixed-axis cloud went from 0.501 to 0.280. Which finished lower depended on the seed. The drives deliver different amounts of work, so this comparison cannot isolate the effect of axis motion alone.
+
+### Does the motion repeat?
+
+Select a measurement under **Over time**. **Analyze** opens **Rhythm & return**. Inspect the main run, the control or their difference. Import a local CSV with columns `time,value` or export the spectrum. The same instrument reads plasma flow, the stellar cloud, R16 vortices and the open wake. These are distinct physical models.
+
+Try **Angular momentum X** with the precessing drive. In the included runs with no imposed fields, doubling the commanded rate from 0.13 to 0.26 doubled the strongest measured frequency in that component to within one frequency bin. That is a response to a known input. The directional spread did not consistently follow it.
+
+**Prime periods** and **Zeta tones** play mathematical examples through the analyzer only. They never steer a particle. A matching peak could reflect a forced rhythm, a choice of time units or a short measurement window. See **RESULTS.md** in [Source.zip](Source.zip) for the controls and exact tests.
 
 ## Follow the cloud beyond the old walls
 
